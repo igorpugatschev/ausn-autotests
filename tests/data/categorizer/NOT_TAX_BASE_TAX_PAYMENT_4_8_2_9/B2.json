@@ -1,0 +1,52 @@
+{
+  "description": "TC-NOT_TAX_BASE_TAX_PAYMENT_4_8_2_9-P-002: same as B1 (duplicate positive)",
+  "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_9",
+  "input": {
+    "type": "OPERATION",
+    "body": {
+      "id": "NTB-4-8-2-9-P1-001",
+      "traceId": "trace-ntb-4-8-2-9-001",
+      "inn": "900000000031",
+      "amount": 500000.0,
+      "cashFlowDirection": "OUTGOING",
+      "accountNumber": "40802810000870003498",
+      "docNo": "TAX001",
+      "drawDate": "2026-01-23",
+      "currencyCode": "RUB",
+      "operationType": "01",
+      "paymentPurpose": "Уплата налога на игорный бизнес за январь 2026 года. КБК 18210605000021000110",
+      "kbk": "18210605000021000110",
+      "categorySource": "ACCOUNTING",
+      "payer": {
+        "name": "ИП Тестовый Пользователь 05",
+        "inn": "900000000031",
+        "account": "40802810000870003498",
+        "bic": "044525225",
+        "bankName": "ПАО СБЕРБАНК",
+        "corAccount": "30101810400000000225"
+      },
+      "recipient": {
+        "name": "ИФНС России",
+        "inn": "9000000052",
+        "account": "03100643000000010000",
+        "bic": "004525988",
+        "bankName": "ГУ БАНКА РОССИИ ПО ЦФО"
+      }
+    }
+  },
+  "expected": {
+    "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_9",
+    "markupItems": [
+      { "taxBaseCode": "5", "taxBaseAmount": 0 }
+    ]
+  }
+}
+    }
+  },
+  "expected": {
+    "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_9",
+    "markupItems": [
+      { "taxBaseCode": "5", "taxBaseAmount": 0 }
+    ]
+  }
+}

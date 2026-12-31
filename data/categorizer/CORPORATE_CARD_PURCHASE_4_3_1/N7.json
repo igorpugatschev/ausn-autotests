@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "CORPORATE_CARD_PURCHASE_4_3_1-007",
+    "operationIdempotencyKey": "CORP-N7-001",
+    "operationDocId": "TEST-CORP-N7",
+    "traceId": "trace-corporate_card_purchase_4_3_1-N7",
+    "operationType": "01",
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "amount": 8000.0,
+    "currencyCode": "RUB",
+    "kbk": null,
+    "paymentPurpose": "Отражено по операции с картой №**** 4321 от 23.01.2026",
+    "drawDate": "2026-01-23",
+    "inn": "900000000031",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ПАО СБЕРБАНК (корпоративные карты)",
+      "inn": "9000000051",
+      "account": "30232810000000002222",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-CORPORATE_CARD_PURCHASE_4_3_1-N-007: paymentPurpose содержит 'отраж' но не полный набор маркеров",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

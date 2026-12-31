@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-sbp-out-n003",
+    "operationIdempotencyKey": "TEST-SBP-OUT-N003",
+    "operationDocId": "TEST-SBP-OUT-N003",
+    "inn": "900000000031",
+    "amount": 1000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата за услуги через СБП",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Клиент",
+      "inn": "900000000097",
+      "account": "30233900000000000045"
+    },
+    "recipient": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-SBP_OUTGOING_4_2_1-N-003: СБП но INCOMING вместо OUTGOING",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

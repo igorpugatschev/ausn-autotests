@@ -1,0 +1,1219 @@
+{
+  "info": {
+    "_postman_id": "manual-test_uc13_14_employees",
+    "name": "AUSN Manual Regression - UC13 14 EMPLOYEES",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestUC1314Employees",
+      "item": [
+        {
+          "name": "Create employee success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 201, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_create_employee_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_create_employee_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    201,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 201, 409)\",\n    \"isinstance(j, dict)\",\n    \"any((k in j for k in ('id', 'employeeId')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create employee duplicate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_create_employee_duplicate`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_create_employee_duplicate\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 409)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create employee missing fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_create_employee_missing_fields`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_create_employee_missing_fields\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 400\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create employee invalid email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 422];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_create_employee_invalid_email`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_create_employee_invalid_email\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    422\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 422)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create employee invalid inn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 422];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_create_employee_invalid_inn`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_create_employee_invalid_inn\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    422\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 422)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create employee invalid snils",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 422];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_create_employee_invalid_snils`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_create_employee_invalid_snils\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    422\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 422)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create employee invalid gender",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 422];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_create_employee_invalid_gender`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_create_employee_invalid_gender\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    422\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 422)\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List employees success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_list_employees_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_list_employees_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"isinstance(j, dict)\",\n    \"'content' in j\",\n    \"isinstance(j['content'], list)\",\n    \"field in j\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "List employees empty",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_list_employees_empty`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_list_employees_empty\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"'content' in j\",\n    \"isinstance(j['content'], list)\",\n    \"j.get('totalItems', 0) >= 0\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "List employees pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_list_employees_pagination`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_list_employees_pagination\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 404)\",\n    \"j.get('pageSize') == 5\",\n    \"j.get('currentPage') == 0\",\n    \"len(j.get('content', [])) <= 5\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/employee?page=0&pageSize=5\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee?page=0&pageSize=5\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Get employee by id success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 201, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_get_employee_by_id_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_get_employee_by_id_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    201,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"create_resp.status_code in (200, 201)\",\n    \"employee_id\",\n    \"response.status_code == 200\",\n    \"any((k in j for k in ('id', 'lastName', 'firstName')))\"\n  ],\n  \"extracted_test_data\": {\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    },\n    \"employee_id\": \"<create_resp.json().get('id')>\",\n    \"url\": \"/api/v1/employee/<create_resp.json().get('id')>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get employee not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee/00000000-0000-0000-0000-000000000000",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_get_employee_not_found`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_get_employee_not_found\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\",\n    \"any((k in j for k in ('message', 'error', 'detail')))\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Update employee success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 201, 400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_update_employee_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_update_employee_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    201,\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"create_resp.status_code in (200, 201)\",\n    \"employee_id\",\n    \"response.status_code in (200, 400, 404)\",\n    \"isinstance(j, dict)\"\n  ],\n  \"extracted_test_data\": {\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    },\n    \"employee_id\": \"<create_resp.json().get('id')>\",\n    \"url\": \"/api/v1/employee/<create_resp.json().get('id')>\",\n    \"update_body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update employee invalid data",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee/00000000-0000-0000-0000-000000000000",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_update_employee_invalid_data`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_update_employee_invalid_data\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"\",\n      \"firstName\": \"\",\n      \"birthDate\": \"not-a-date\",\n      \"gender\": \"UNKNOWN\",\n      \"snils\": \"000\",\n      \"inn\": \"123\",\n      \"citizenshipId\": \"not-a-uuid\",\n      \"documentTypeId\": \"not-a-uuid\",\n      \"documentSeriesNumber\": \"\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"\",\n  \"firstName\": \"\",\n  \"birthDate\": \"not-a-date\",\n  \"gender\": \"UNKNOWN\",\n  \"snils\": \"000\",\n  \"inn\": \"123\",\n  \"citizenshipId\": \"not-a-uuid\",\n  \"documentTypeId\": \"not-a-uuid\",\n  \"documentSeriesNumber\": \"\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update employee not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee/00000000-0000-0000-0000-000000000000",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_update_employee_not_found`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_update_employee_not_found\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete employee success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 201, 204, 400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_delete_employee_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_delete_employee_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    201,\n    204,\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"create_resp.status_code in (200, 201)\",\n    \"employee_id\",\n    \"response.status_code in (200, 204, 400, 404)\"\n  ],\n  \"extracted_test_data\": {\n    \"headers\": \"<_auth_headers(auth_token_ip)>\",\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    },\n    \"employee_id\": \"<create_resp.json().get('id')>\",\n    \"url\": \"/api/v1/employee/<create_resp.json().get('id')>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete employee not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee/00000000-0000-0000-0000-000000000000",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_delete_employee_not_found`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_delete_employee_not_found\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\",\n    \"any((k in j for k in ('message', 'error', 'detail')))\"\n  ],\n  \"http_request\": {\n    \"method\": \"DELETE\",\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Create employee no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_create_employee_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_create_employee_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List employees no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_list_employees_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_list_employees_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Get employee no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee/00000000-0000-0000-0000-000000000000",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_get_employee_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_get_employee_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Update employee no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee/00000000-0000-0000-0000-000000000000",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_update_employee_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_update_employee_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"lastName\": \"Иванов\",\n      \"firstName\": \"Иван\",\n      \"patronymic\": \"Иванович\",\n      \"birthDate\": \"1990-05-15\",\n      \"gender\": \"MALE\",\n      \"snils\": \"90000000021\",\n      \"inn\": \"900000000031\",\n      \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n      \"documentSeriesNumber\": \"1234 567890\",\n      \"specialStatus\": false\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lastName\": \"Иванов\",\n  \"firstName\": \"Иван\",\n  \"patronymic\": \"Иванович\",\n  \"birthDate\": \"1990-05-15\",\n  \"gender\": \"MALE\",\n  \"snils\": \"90000000021\",\n  \"inn\": \"900000000031\",\n  \"citizenshipId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentTypeId\": \"00000000-0000-0000-0000-000000000001\",\n  \"documentSeriesNumber\": \"1234 567890\",\n  \"specialStatus\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete employee no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee/00000000-0000-0000-0000-000000000000",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_delete_employee_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_delete_employee_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"DELETE\",\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee/00000000-0000-0000-0000-000000000000\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "List employees response structure",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_list_employees_response_structure`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_list_employees_response_structure\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"isinstance(j['content'], list)\",\n    \"isinstance(j['currentPage'], int)\",\n    \"isinstance(j['pageSize'], int)\",\n    \"isinstance(j['totalPages'], int)\",\n    \"isinstance(j['totalItems'], int)\",\n    \"field in j\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Employees content type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/employee?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_employees_content_type`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_employees_content_type\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"'application/json' in content_type\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/employee?page=0&pageSize=10\",\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

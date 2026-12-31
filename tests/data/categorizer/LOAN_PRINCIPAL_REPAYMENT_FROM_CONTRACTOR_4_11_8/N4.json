@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8-004",
+    "traceId": "trace-loan_principal_repayment_from_contractor_4_11_8-004",
+    "inn": "900000000031",
+    "amount": 510000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "LRFC001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "возврат займа по договору №З-010 от 01.02.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ЗАЁМЩИК",
+      "inn": "9000000032",
+      "account": "40702810000000001001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR-N-004: счёт получателя 408, а не 407",
+  "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

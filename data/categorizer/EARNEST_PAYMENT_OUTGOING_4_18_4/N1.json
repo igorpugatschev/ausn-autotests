@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "EARNEST_PAYMENT_OUTGOING_4_18_4-001",
+    "traceId": "trace-earnest_payment_outgoing_4_18_4-001",
+    "inn": "900000000031",
+    "amount": 255000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "EP001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "задаток по договору купли-продажи №1 от 18.03.2026",
+    "categorySource": "ACCOUNTING",
+    "recipient": {
+      "name": "ООО ПРОДАВЕЦ",
+      "inn": "9000000032",
+      "account": "40702810000000001001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-EARNEST_PAYMENT-N-001: INCOMING direction - rule does not apply, falls back to default",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": [
+      {
+        "taxBaseCode": null,
+        "categoryCode": null,
+        "taxBaseAmount": null
+      }
+    ]
+  }
+}

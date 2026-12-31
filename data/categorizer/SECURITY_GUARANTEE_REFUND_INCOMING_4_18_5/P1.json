@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-guarantee-refund-p001",
+    "operationIdempotencyKey": "TEST-GUARANTEE-REFUND-P001",
+    "operationDocId": "TEST-GUARANTEE-REFUND-P001",
+    "inn": "900000000031",
+    "amount": 75000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат обеспечения по госконтракту",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Контрагент",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-GUARANTEE_REFUND-P-001: Security guarantee refund incoming from counterparty",
+  "ruleName": "SECURITY_GUARANTEE_REFUND_INCOMING_4_18_5",
+  "expected": {
+    "ruleName": "SECURITY_GUARANTEE_REFUND_INCOMING_4_18_5",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 75000.0
+      }
+    ]
+  }
+}

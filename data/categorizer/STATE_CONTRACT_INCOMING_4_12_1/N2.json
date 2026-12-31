@@ -1,0 +1,41 @@
+{
+  "type": "OPERATION",
+  "description": "Negative: paymentPurpose contains negative keyword 'возвр' and 'грант'",
+  "body": {
+    "id": "STATE-CONTRACT-N2-001",
+    "traceId": "trace-state-contract-n2-001",
+    "inn": "9000000027",
+    "amount": 500000.00,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810200000000002",
+    "operationType": "17",
+    "docNo": "58011",
+    "chargeDate": "2026-01-27",
+    "drawDate": "2026-01-27",
+    "operationIdempotencyKey": "idem-state-contract-n2-001",
+    "operationDocId": "doc-state-contract-n2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат гранта",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ФОНД",
+      "inn": "9000000109",
+      "kpp": "770000014",
+      "account": "03200000000000000004",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "Общество с ограниченной ответственностью \"Отделенный страж\"",
+      "inn": "9000000027",
+      "account": "40702810200000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "fallback": "DEFAULT"
+  }
+}

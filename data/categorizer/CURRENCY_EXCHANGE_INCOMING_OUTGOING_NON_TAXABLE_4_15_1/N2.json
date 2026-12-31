@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  },
+  "body": {
+    "id": "CURRENCY-N2-001",
+    "traceId": "900000000031_N2-001",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50003",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "USD",
+    "operationType": "17",
+    "categorySource": "ACCOUNTING",
+    "paymentPurpose": "Перевод средств по заявке",
+    "foreignCurrencyAmount": 584.80,
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40702810500000001000",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "operationIdempotencyKey": "CURRENCY-N2-001",
+    "operationDocId": "N2-001"
+  }
+}

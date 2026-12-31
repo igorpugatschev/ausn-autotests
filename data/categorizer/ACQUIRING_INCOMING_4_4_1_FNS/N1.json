@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-acq-in-n001",
+    "operationIdempotencyKey": "TEST-ACQ-IN-N001",
+    "operationDocId": "TEST-ACQ-IN-N001",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Зачисление средств по терминалам эквайринга от клиентов",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Продавец",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232900000000000045"
+    },
+    "kbk": null
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1_FNS-N-001: OUTGOING вместо INCOMING",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

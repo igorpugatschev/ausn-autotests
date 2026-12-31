@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-sbp-out-n001",
+    "operationIdempotencyKey": "TEST-SBP-OUT-N001",
+    "operationDocId": "TEST-SBP-OUT-N001",
+    "inn": "900000000031",
+    "amount": 1000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата картой",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ИП Исполнитель",
+      "inn": "900000000096",
+      "account": "30232900000000000045"
+    },
+    "kbk": null
+  },
+  "description": "TC-SBP_OUTGOING_4_2_1-N-001: СБП но счёт 30232 без 'сбп' в назначении",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

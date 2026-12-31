@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-repay-p004",
+    "operationIdempotencyKey": "TEST-LOAN-REPAY-P004",
+    "operationDocId": "TEST-LOAN-REPAY-P004",
+    "inn": "900000000031",
+    "amount": 2000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100000000001",
+    "operationType": "17",
+    "drawDate": "2026-05-08",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Погашение овердрафта за май",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100000000001"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "45812810000000000003"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_REPAYMENT_4_11_3-P-004: Счёт 458 с овердрафтом — позитив",
+  "ruleName": "LOAN_REPAYMENT_4_11_3",
+  "expected": {
+    "ruleName": "LOAN_REPAYMENT_4_11_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 2000.0
+      }
+    ]
+  }
+}

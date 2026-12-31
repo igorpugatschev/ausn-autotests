@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "topic": "ausn.income-sums-in",
+    "description": "Запрос деталировки выручки по датам",
+    "direction": "in",
+    "message_count": 1
+  },
+  "messages": [
+    {
+      "test_key": "PKAUSN-T9",
+      "test_name": "INCOME_SUMS_REQUEST",
+      "message": {
+        "type": "INCOME_SUMS_REQUEST",
+        "body": {
+          "inn": "900000000122",
+          "year": 2023,
+          "month": 10
+        }
+      },
+      "expected_response_topic": "ausn.income-sums-out",
+      "taxpayer_source": "taxpayersItems.json"
+    }
+  ]
+}

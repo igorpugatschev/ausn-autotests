@@ -1,0 +1,32 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "N1-001",
+    "traceId": "900000000031_N1-001",
+    "inn": "900000000031",
+    "amount": 1000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50009",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "kbk": "18211208000016000120",
+    "paymentPurpose": "Возврат пошлины",
+    "categorySource": "ACCOUNTING",
+    "operationIdempotencyKey": "900000000031_N1-001",
+    "operationDocId": "N1-001"
+  },
+  "description": "N1: OUTGOING cashFlowDirection → NO MATCH",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 1000.0
+      }
+    ]
+  }
+}

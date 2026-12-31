@@ -1,0 +1,35 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQ-P003",
+    "traceId": "ACQ-P003-TRACE",
+    "operationDocId": "ACQ-P003",
+    "operationIdempotencyKey": "ACQ-P003-KEY",
+    "inn": "900000000031",
+    "amount": 3000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000000000001",
+    "operationType": "17",
+    "chargeDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "paymentPurpose": "сумма возмещения комиссия",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232900000000000045"
+    },
+    "recipient": {
+      "name": "Тест",
+      "inn": "900000000031",
+      "account": "40702810000000000001"
+    },
+    "kbk": null
+  },
+  "description": "ACQUIRING_INCOMING_4_4_1_FNS - contains сумма возмещения and комиссия, date=2026-01-25",
+  "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+  "expected": {
+    "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+    "markupItems": [{"taxBaseCode": "5", "categoryCode": "0", "taxBaseAmount": 3000.0}]
+  }
+}

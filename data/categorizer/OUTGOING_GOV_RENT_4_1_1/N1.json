@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-gov-rent-n001",
+    "operationIdempotencyKey": "TEST-OUTGOING_GOV_RENT-N001",
+    "operationDocId": "TEST-OUTGOING_GOV_RENT-N001",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Арендная плата",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "АДМИНИСТРАЦИЯ",
+      "inn": "9000000042",
+      "account": "03212643000000001845"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOV_RENT-N-001: INCOMING вместо OUTGOING",
+  "ruleName": "SIMPLE_INCOMING",
+  "expected": {
+    "ruleName": "SIMPLE_INCOMING",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-BUS-P7-007",
+    "traceId": "trace-inc-bus-p7-007",
+    "inn": "900000000031",
+    "amount": 120000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "41007",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата по акту выполненных работ №300 от 10.03.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ЗАКАЗЧИК",
+      "inn": "9000000055",
+      "kpp": "770000014",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "ruleName": "INCOMING_FROM_BUSINESS_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 120000.0
+      }
+    ]
+  },
+  "description": "TC-INCOMING_FROM_BUSINESS_4_1_2-P7",
+  "ruleName": "INCOMING_FROM_BUSINESS_4_1_2"
+}

@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef9000000002",
+    "traceId": "trace-return-advance-4162",
+    "inn": "9000000051",
+    "amount": "5000.23",
+    "drawDate": "2025-01-15",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "Иванов Иван Иванович",
+      "inn": "900000000031",
+      "account": "40817810099910004312",
+      "bic": "044525225",
+      "bankName": "ПАО Сбербанк"
+    },
+    "recipient": {
+      "name": "ООО Ромашка",
+      "inn": "9000000051",
+      "account": "40702810100000054321",
+      "bic": "044525225",
+      "bankName": "ПАО Сбербанк"
+    },
+    "chargeDate": null,
+    "paymentPurpose": "Возврат неизрасходованных подотчетных средств",
+    "kbk": null,
+    "accountNumber": "40702810100000054321",
+    "operationType": "S",
+    "cashFlowDirection": "Incoming",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "RETURN_ADVANCE_FROM_EMPLOYEE_4_16_2",
+  "expected": {
+    "ruleName": "RETURN_ADVANCE_FROM_EMPLOYEE_4_16_2",
+    "markupItems": [
+      {
+        "taxBaseCode": 5,
+        "taxBaseAmount": 5000.23
+      }
+    ]
+  }
+}

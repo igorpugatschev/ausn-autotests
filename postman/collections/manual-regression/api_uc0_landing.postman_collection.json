@@ -1,0 +1,139 @@
+{
+  "info": {
+    "_postman_id": "manual-application-listing",
+    "name": "Ручная регрессия — список заявлений",
+    "description": "Вторичная Postman-коллекция, синхронизированная с tests/api/test_application_listing.py.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const token = pm.environment.get('auth_token_unregistered') || pm.environment.get('auth_token');",
+          "const noAuth = pm.request.auth && pm.request.auth.type === 'noauth';",
+          "if (noAuth) { pm.variables.unset('application_listing_token'); }",
+          "else {",
+          "  if (!token) throw new Error('Не задан auth_token_unregistered или auth_token');",
+          "  pm.variables.set('application_listing_token', token);",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Список заявлений",
+      "description": "Предусловие для позитивных сценариев фильтрации и пагинации: на стенде должны существовать заявления типов POSSIBILITY_TAXPAYER и REGISTRATION_APPLICATION. Коллекция не создаёт тестовые данные; отсутствие подходящих заявлений должно завершать сценарий ошибкой.",
+      "item": [
+        {
+          "name": "Все заявления за период",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+            "pm.test('Корректная страница', () => { const body = pm.response.json(); pm.expect(body.content).to.be.an('array'); pm.expect(body).to.include.all.keys('content', 'currentPage', 'pageSize', 'totalItems', 'totalPages'); });"
+          ]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "{{application_listing_token}}"}, {"key": "X-Client-Data", "value": "{{application_listing_token}}"}],
+            "url": "{{base_url}}/api/v1/application?page=0&pageSize=20"
+          },
+          "response": []
+        },
+        {
+          "name": "Фильтр POSSIBILITY_TAXPAYER",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+            "pm.test('content — непустой массив', () => { const content = pm.response.json().content; pm.expect(content).to.be.an('array'); pm.expect(content.length).to.be.above(0); });",
+            "pm.test('Тип соответствует фильтру', () => pm.expect(pm.response.json().content.every(item => item.type === 'POSSIBILITY_TAXPAYER')).to.be.true);"
+          ]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "{{application_listing_token}}"}, {"key": "X-Client-Data", "value": "{{application_listing_token}}"}],
+            "url": "{{base_url}}/api/v1/application?page=0&pageSize=20&type=POSSIBILITY_TAXPAYER",
+            "description": "Предусловие: на стенде существует хотя бы одно заявление типа POSSIBILITY_TAXPAYER. Коллекция не создаёт тестовые данные."
+          },
+          "response": []
+        },
+        {
+          "name": "Фильтр REGISTRATION_APPLICATION",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+            "pm.test('content — непустой массив', () => { const content = pm.response.json().content; pm.expect(content).to.be.an('array'); pm.expect(content.length).to.be.above(0); });",
+            "pm.test('Тип соответствует фильтру', () => pm.expect(pm.response.json().content.every(item => item.type === 'REGISTRATION_APPLICATION')).to.be.true);"
+          ]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "{{application_listing_token}}"}, {"key": "X-Client-Data", "value": "{{application_listing_token}}"}],
+            "url": "{{base_url}}/api/v1/application?page=0&pageSize=20&type=REGISTRATION_APPLICATION",
+            "description": "Предусловие: на стенде существует хотя бы одно заявление типа REGISTRATION_APPLICATION. Коллекция не создаёт тестовые данные."
+          },
+          "response": []
+        },
+        {
+          "name": "Пагинация: первая страница",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+            "pm.test('content — непустой массив', () => { const content = pm.response.json().content; pm.expect(content).to.be.an('array'); pm.expect(content.length).to.be.above(0); });",
+            "pm.test('Тип соответствует фильтру', () => pm.expect(pm.response.json().content.every(item => item.type === 'POSSIBILITY_TAXPAYER')).to.be.true);",
+            "pm.test('Первая страница имеет размер 1', () => { const body = pm.response.json(); pm.expect(body.currentPage).to.equal(0); pm.expect(body.pageSize).to.equal(1); });"
+          ]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "{{application_listing_token}}"}, {"key": "X-Client-Data", "value": "{{application_listing_token}}"}],
+            "url": "{{base_url}}/api/v1/application?page=0&pageSize=1&type=POSSIBILITY_TAXPAYER",
+            "description": "Предусловие: на стенде существуют минимум два заявления типа POSSIBILITY_TAXPAYER. Коллекция не создаёт тестовые данные."
+          },
+          "response": []
+        },
+        {
+          "name": "Пагинация: вторая страница",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+            "pm.test('content — непустой массив', () => { const content = pm.response.json().content; pm.expect(content).to.be.an('array'); pm.expect(content.length).to.be.above(0); });",
+            "pm.test('Тип соответствует фильтру', () => pm.expect(pm.response.json().content.every(item => item.type === 'POSSIBILITY_TAXPAYER')).to.be.true);",
+            "pm.test('Вторая страница имеет размер 1', () => { const body = pm.response.json(); pm.expect(body.currentPage).to.equal(1); pm.expect(body.pageSize).to.equal(1); });"
+          ]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "{{application_listing_token}}"}, {"key": "X-Client-Data", "value": "{{application_listing_token}}"}],
+            "url": "{{base_url}}/api/v1/application?page=1&pageSize=1&type=POSSIBILITY_TAXPAYER",
+            "description": "Предусловие: на стенде существуют минимум два заявления типа POSSIBILITY_TAXPAYER. Коллекция не создаёт тестовые данные."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Негативные сценарии",
+      "item": [
+        {
+          "name": "Неизвестный тип → 400",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "pm.test('Статус: 400', () => pm.response.to.have.status(400));"
+          ]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}, {"key": "Authorization", "value": "{{application_listing_token}}"}, {"key": "X-Client-Data", "value": "{{application_listing_token}}"}],
+            "url": "{{base_url}}/api/v1/application?type=UNKNOWN_APPLICATION_TYPE"
+          },
+          "response": []
+        },
+        {
+          "name": "Без авторизации → 401",
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": [
+            "pm.test('Статус: 401', () => pm.response.to.have.status(401));"
+          ]}}],
+          "request": {
+            "method": "GET",
+            "auth": {"type": "noauth"},
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": "{{base_url}}/api/v1/application"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

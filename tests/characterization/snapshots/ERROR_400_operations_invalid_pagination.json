@@ -1,0 +1,15 @@
+{
+  "code": "INCORRECT_FIELD_VALUE_003",
+  "message": "must be greater than or equal to 1; must be greater than or equal to 0",
+  "detailedMessage": "must be greater than or equal to 1; must be greater than or equal to 0",
+  "validation": [
+    {
+      "field": "pageSize",
+      "message": "must be greater than or equal to 1"
+    },
+    {
+      "field": "page",
+      "message": "must be greater than or equal to 0"
+    }
+  ]
+}

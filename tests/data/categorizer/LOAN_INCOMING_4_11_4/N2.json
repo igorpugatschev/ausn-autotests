@@ -1,0 +1,27 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-IN-N2-001",
+    "traceId": "trace-loan-in-n2-001",
+    "inn": "900000000031",
+    "amount": 5000.00,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "docNo": "51005",
+    "chargeDate": "2026-01-27",
+    "drawDate": "2026-01-27",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат займа с процентами",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ДОЛЖНИК",
+      "inn": "9000000058",
+      "account": "40702810000000009999"
+    }
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

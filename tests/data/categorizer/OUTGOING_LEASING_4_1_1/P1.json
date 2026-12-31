@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-leasing-p001",
+    "operationIdempotencyKey": "TEST-LEASING-P001",
+    "operationDocId": "TEST-LEASING-P001",
+    "inn": "9000000100",
+    "amount": 120000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-20",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Лизинговый платеж за автомобиль",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Лизинговая компания",
+      "inn": "9000000094",
+      "account": "40702810000123456789"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_LEASING_4_1_1-P-001: Лизинговый платеж",
+  "ruleName": "OUTGOING_LEASING_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_LEASING_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 120000.0
+      }
+    ]
+  }
+}

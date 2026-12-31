@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-N5-005",
+    "traceId": "trace-outgoing-gs-n5-005",
+    "operationIdempotencyKey": "OUT-N5-005",
+    "operationDocId": "90020",
+    "inn": "900000000031",
+    "amount": 60000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90020",
+    "chargeDate": "2026-01-27",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата налогов по декларации",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИФНС",
+      "inn": "9000000074",
+      "kpp": "770000035",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-N-005: Оплата налогов по декларации (negative - contains налогов)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

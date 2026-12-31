@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "description": "Positive: payer.account starts with '03', paymentPurpose contains 'опл' and 'дог'",
+  "body": {
+    "id": "STATE-CONTRACT-P2-001",
+    "traceId": "trace-state-contract-p2-001",
+    "inn": "900000000031",
+    "amount": 1000000.00,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "docNo": "58002",
+    "chargeDate": "2026-01-24",
+    "drawDate": "2026-01-24",
+    "operationIdempotencyKey": "idem-state-contract-p2-001",
+    "operationDocId": "doc-state-contract-p2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата по договору поставки",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "МИНИСТЕРСТВО",
+      "inn": "9000000056",
+      "kpp": "770000015",
+      "account": "03200000000000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "ruleName": "STATE_CONTRACT_INCOMING_4_12_1",
+    "markupItems": [{"taxBaseCode": "1", "categoryCode": null}]
+  }
+}

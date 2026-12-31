@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-partial-p001",
+    "operationIdempotencyKey": "TEST-PARTIAL-V-IN-P001",
+    "operationDocId": "TEST-PARTIAL-V-IN-P001",
+    "inn": "900000000031",
+    "amount": 600.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат части ранее оплаченных услуг В500.00+",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Поставщик",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40802810000870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-PARTIAL-V-IN-001: Частичный возврат прихода с маркером В",
+  "ruleName": "SPECIAL_MARKUP_PARTIAL_REFUND_PLUS_V_INCOMING",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_PARTIAL_REFUND_PLUS_V_INCOMING",
+    "markupItems": [
+      {"taxBaseCode": "4", "categoryCode": null, "taxBaseAmount": 500.0},
+      {"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 100.0}
+    ]
+  }
+}

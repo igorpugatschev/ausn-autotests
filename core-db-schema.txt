@@ -1,0 +1,418 @@
+# core (ausn-core) database schema
+## Tables (30 total)
+
+### balance_accounts_v2
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| data | jsonb |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| status | character varying |
+
+### broken_operations
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| inn | character varying |
+| data | jsonb |
+| status | character varying |
+| created_date | timestamp without time zone |
+| updated_date | timestamp without time zone |
+| operation_id | character varying |
+
+### cancel_document
+| column_name | data_type |
+|-------------|-----------|
+| id | character varying |
+| inn | character varying |
+| cancel_request_date | timestamp with time zone |
+| document_id | character varying |
+| type | character varying |
+| status | character varying |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| refusal_to_accept | jsonb |
+
+### change_tax_regime_process
+| column_name | data_type |
+|-------------|-----------|
+| id | bigint |
+| inn | character varying |
+| outer_id | character varying |
+| status | character varying |
+| request_id | character varying |
+| refusal_to_accept | jsonb |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+
+### check_violations_process
+| column_name | data_type |
+|-------------|-----------|
+| id | character varying |
+| inn | character varying |
+| status | character varying |
+| violations | jsonb |
+| refusal_to_accept | jsonb |
+| expected_registration_date | date |
+| possible_registration_next_month_date_list | jsonb |
+| possible_registration_next_year_date | date |
+| taxpayer_fns_registration_date | date |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+
+### dates_payment_info
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| created_date | timestamp with time zone |
+| last_modified_date | timestamp with time zone |
+| year_payment | integer |
+| month_payment | integer |
+| employees_info_id | uuid |
+
+### dbo_chunks
+| column_name | data_type |
+|-------------|-----------|
+| message_id | character varying |
+| chunk_index | integer |
+| action | character varying |
+| inn_list | jsonb |
+| state | character varying |
+| created_at | timestamp without time zone |
+
+### dbo_chunks_out_errors
+| column_name | data_type |
+|-------------|-----------|
+| message_id | character varying |
+| chunk_index | integer |
+| inn | character varying |
+| code | character varying |
+| description | text |
+| created_at | timestamp without time zone |
+
+### employees_info
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| snils | character varying |
+| inn_organization | character varying |
+
+### ens_balance
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| lk_ens | jsonb |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+
+### ens_requisites
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| data | jsonb |
+| status | character varying |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+
+### fd_report_process
+| column_name | data_type |
+|-------------|-----------|
+| id | bigint |
+| inn | character varying |
+| outer_id | character varying |
+| status | character varying |
+| request_id | bigint |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| refusal_to_accept | jsonb |
+
+### flyway_schema_history
+| column_name | data_type |
+|-------------|-----------|
+| installed_rank | integer |
+| version | character varying |
+| description | character varying |
+| type | character varying |
+| script | character varying |
+| checksum | integer |
+| installed_by | character varying |
+| installed_on | timestamp without time zone |
+| execution_time | integer |
+| success | boolean |
+
+### message_requests
+| column_name | data_type |
+|-------------|-----------|
+| id | character varying |
+| created_date | timestamp with time zone |
+| status | character varying |
+| updated_date | timestamp with time zone |
+| type | character varying |
+| params | jsonb |
+
+### notification_process
+| column_name | data_type |
+|-------------|-----------|
+| id | character varying |
+| inn | character varying |
+| status | character varying |
+| type | character varying |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| message_id | character varying |
+
+### notification_requests
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| status | character varying |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| created_date_to | timestamp with time zone |
+| message_id | character varying |
+
+### notifications
+| column_name | data_type |
+|-------------|-----------|
+| message_id | character varying |
+| inn | character varying |
+| data | jsonb |
+| type | character varying |
+| status | character varying |
+| creation_date_time | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| id | bigint |
+
+### operations
+| column_name | data_type |
+|-------------|-----------|
+| id | character varying |
+| inn | character varying |
+| data | jsonb |
+| created_date | timestamp with time zone |
+| status | character varying |
+| message_id | character varying |
+| refusal_to_accept | jsonb |
+| error_reasons | jsonb |
+| updated_date | timestamp with time zone |
+| effective_date | date |
+| is_to_reprocess | boolean |
+
+### operations_cancel
+| column_name | data_type |
+|-------------|-----------|
+| id | bigint |
+| inn | character varying |
+| document_id | character varying |
+| message_id | character varying |
+| status | character varying |
+| status_message | character varying |
+| first_not_found_date | date |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+
+### payments_info
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| amount_payment | numeric |
+| code_payment | integer |
+| dates_payment_info_id | uuid |
+
+### permissions_process
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| granted_permission_id | character varying |
+| permission | character varying |
+| status | character varying |
+| stage | character varying |
+| processing_time | timestamp with time zone |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| outer_id | character varying |
+| id | bigint |
+| refusal_to_accept | jsonb |
+
+### pit_report
+| column_name | data_type |
+|-------------|-----------|
+| id | character varying |
+| data | jsonb |
+| created_date | timestamp without time zone |
+| status | character varying |
+| updated_date | timestamp without time zone |
+| status_changed_date | timestamp with time zone |
+| refusal_to_accept | jsonb |
+| retry_send_attempts | integer |
+
+### possibility_taxpayer_process
+| column_name | data_type |
+|-------------|-----------|
+| id | character varying |
+| inn | character varying |
+| ul_information | jsonb |
+| ip_information | jsonb |
+| status | character varying |
+| stage | character varying |
+| expected_registration_date | date |
+| taxpayer_fns_registration_date | date |
+| violations | jsonb |
+| refusal_to_accept | jsonb |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| possible_registration_next_month_date_list | jsonb |
+| possible_registration_next_year_date | date |
+
+### profiles
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| permission | character varying |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| registration_status | character varying |
+| expected_registration_date | date |
+| ip_information | jsonb |
+| ul_information | jsonb |
+| bind_partner_status | character varying |
+| bind_partner_date | timestamp with time zone |
+| expected_unregistration_date | date |
+| updated_permission_date | timestamp with time zone |
+| oss_payment_details_request_date | timestamp with time zone |
+| violation_last_requested_date | timestamp with time zone |
+| bind_partner_attempts | integer |
+| bind_partner_last_attempt_at | timestamp with time zone |
+
+### registration_process
+| column_name | data_type |
+|-------------|-----------|
+| id | bigint |
+| inn | character varying |
+| tax_object | character varying |
+| registration_request_date | timestamp with time zone |
+| status | character varying |
+| registration_id | character varying |
+| stage | character varying |
+| success_violations | jsonb |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| registration_uuid | character varying |
+| document_id | character varying |
+| refusal_to_accept | jsonb |
+| registration_expected_date | date |
+| expected_registration_date | date |
+| request | jsonb |
+
+### shedlock
+| column_name | data_type |
+|-------------|-----------|
+| name | character varying |
+| lock_until | timestamp without time zone |
+| locked_at | timestamp without time zone |
+| locked_by | character varying |
+
+### tax_calculation
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| inn | character varying |
+| status | character varying |
+| data | jsonb |
+| sent_at | timestamp with time zone |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+
+### tax_charge_history
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| inn | character varying |
+| data | jsonb |
+| status | character varying |
+| sent_at | timestamp with time zone |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+
+### taxpayer_registry
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| raw_periods | text |
+| periods | jsonb |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| status | character varying |
+
+### taxpayer_registry_history
+| column_name | data_type |
+|-------------|-----------|
+| id | character varying |
+| created_at | timestamp with time zone |
+
+### taxpayer_status
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| status | character varying |
+| data | jsonb |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+
+### taxpayers_on_dbo
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+
+### taxpayers_report_chunked_out
+| column_name | data_type |
+|-------------|-----------|
+| message_id | character varying |
+| chunk_index | integer |
+| state | character varying |
+| retries_count | integer |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+| total_chunks | integer |
+| report_date | date |
+
+### taxpayers_report_chunked_out_payload
+| column_name | data_type |
+|-------------|-----------|
+| message_id | character varying |
+| chunk_index | integer |
+| payload | jsonb |
+| created_at | timestamp without time zone |
+
+### unbind_partner_process
+| column_name | data_type |
+|-------------|-----------|
+| id | bigint |
+| inn | character varying |
+| outer_id | character varying |
+| status | character varying |
+| request_id | character varying |
+| refusal_to_accept | jsonb |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| unbind_date | timestamp with time zone |
+
+### unregistration_process
+| column_name | data_type |
+|-------------|-----------|
+| inn | character varying |
+| unregistration_id | character varying |
+| data | jsonb |
+| status | character varying |
+| stage | character varying |
+| created_date | timestamp with time zone |
+| updated_date | timestamp with time zone |
+| document_id | character varying |
+| refusal_to_accept | jsonb |
+
+## Summary
+- Total tables: 30 (including flyway_schema_history, shedlock)
+- Business tables: 28

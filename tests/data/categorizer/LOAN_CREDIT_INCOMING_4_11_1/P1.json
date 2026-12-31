@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-p001",
+    "operationIdempotencyKey": "TEST-LOAN-CREDIT-INCOMING-P001",
+    "operationDocId": "TEST-LOAN-CREDIT-INCOMING-P001",
+    "inn": "900000000031",
+    "amount": 500000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Поступление кредита от банка",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПАО Сбербанк",
+      "inn": "9000000051",
+      "account": "45202810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_CREDIT_INCOMING-P-001: Поступление кредита от кредитной организации",
+  "ruleName": "LOAN_CREDIT_INCOMING_4_11_1",
+  "expected": {
+    "ruleName": "LOAN_CREDIT_INCOMING_4_11_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 500000.0
+      }
+    ]
+  }
+}

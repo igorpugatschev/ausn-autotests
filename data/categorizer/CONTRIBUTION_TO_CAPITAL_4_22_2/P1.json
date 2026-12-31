@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-contrib-capital-p001",
+    "operationIdempotencyKey": "TEST-CONTRIB-CAPITAL-P001",
+    "operationDocId": "TEST-CONTRIB-CAPITAL-P001",
+    "inn": "9000000100",
+    "amount": 1000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-02-10",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Вклад в уставный капитал ООО Тест",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Учредитель",
+      "inn": "9000000094",
+      "account": "40817810800000001234"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-CONTRIBUTION_TO_CAPITAL_4_22_2-P-001: Вклад в уставный капитал от учредителя",
+  "ruleName": "CONTRIBUTION_TO_CAPITAL_4_22_2",
+  "expected": {
+    "ruleName": "CONTRIBUTION_TO_CAPITAL_4_22_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 1000000.0
+      }
+    ]
+  }
+}

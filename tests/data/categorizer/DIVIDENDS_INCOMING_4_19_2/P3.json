@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DIV-IN-P3-003",
+    "traceId": "trace-div-in-p3-003",
+    "inn": "900000000031",
+    "amount": 510000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "DI003",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "USD",
+    "operationType": "17",
+    "paymentPurpose": "dividend transfer Q4 2025",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "FOREIGN BANK",
+      "inn": null,
+      "account": "30111840200000000001",
+      "bic": "CITIUSX0",
+      "bankName": "CITIBANK N.A.",
+      "corAccount": null
+    }
+  },
+  "description": "TC-DIVIDENDS_INCOMING_4_19_2-P-003: Получение дивидендов через счёт 30111",
+  "ruleName": "DIVIDENDS_INCOMING_4_19_2",
+  "expected": {
+    "ruleName": "DIVIDENDS_INCOMING_4_19_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 510000.0
+      }
+    ]
+  }
+}

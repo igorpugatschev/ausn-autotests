@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "RFB-1-2-P1-001",
+    "traceId": "trace-rfb-1-2-p1-001",
+    "inn": "900000000031",
+    "amount": 17000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "B2001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "Штраф за налоговое правонарушение по требованию ИФНС",
+    "categorySource": "ACCOUNTING",
+    "kbk": "18211605160019000140",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИФНС России",
+      "inn": "9000000052",
+      "account": "03100643000000010000",
+      "bic": "004525988",
+      "bankName": "ГУ БАНКА РОССИИПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-RF_BUDGET_2-B-002: kbk substring(13,17)=9000 matches OR condition",
+  "ruleName": "RF_BUDGET_SYSTEM_PAYMENTS_4_14_1_2",
+  "expected": {
+    "ruleName": "RF_BUDGET_SYSTEM_PAYMENTS_4_14_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 17000.0
+      }
+    ]
+  }
+}

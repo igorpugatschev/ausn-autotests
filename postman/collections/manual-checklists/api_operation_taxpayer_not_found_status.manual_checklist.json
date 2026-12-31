@@ -1,0 +1,32 @@
+[
+  {
+    "source_file": "tests\\api\\test_operation_taxpayer_not_found_status.py",
+    "source_test": "TestOperationTaxpayerNotFoundStatus.Taxpayer not found inside ausn period awaits registration",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_operation_taxpayer_not_found_status.py",
+      "source_test": "TestOperationTaxpayerNotFoundStatus.test_taxpayer_not_found_inside_ausn_period_awaits_registration",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "in_period['effective_date_in_ausn_period'] is True",
+        "in_period['status'] == 'AWAITING_REGISTRATION'",
+        "in_period['refusal_to_accept'][0]['reasonCode'] == 'TAXPAYER_NOT_FOUND'",
+        "in_period['error_reasons']['TAXPAYER_NOT_FOUND'] == 'Taxpayer not found'",
+        "out_period['effective_date_in_ausn_period'] is False",
+        "out_period['status'] == 'FAILED'",
+        "out_period['refusal_to_accept'][0]['reasonCode'] == 'TAXPAYER_NOT_FOUND'"
+      ],
+      "extracted_test_data": {
+        "by_id": "<{row['id']: row for row in rows}>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_operation_taxpayer_not_found_status.py` -> `TestOperationTaxpayerNotFoundStatus.test_taxpayer_not_found_inside_ausn_period_awaits_registration`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ret-out-b001",
+    "operationIdempotencyKey": "TEST-RET-OUT-B001",
+    "operationDocId": "TEST-RET-OUT-B001",
+    "inn": "900000000031",
+    "amount": 100.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат денежных средств",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ИП Клиент",
+      "inn": "900000000098",
+      "account": "407"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_RETURN_OF_INCOME_4_5_1-B-001: Минимальный счёт 407",
+  "ruleName": "OUTGOING_RETURN_OF_INCOME_4_5_1",
+  "expected": {
+    "ruleName": "OUTGOING_RETURN_OF_INCOME_4_5_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 100.0
+      },
+      {
+        "taxBaseCode": "2",
+        "categoryCode": "0",
+        "taxBaseAmount": 100.0
+      }
+    ]
+  }
+}

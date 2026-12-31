@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-in-foreign-p001",
+    "operationIdempotencyKey": "TEST-IN-FOREIGN-P001",
+    "operationDocId": "TEST-IN-FOREIGN-P001",
+    "inn": "9000000100",
+    "amount": 150000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-18",
+    "currencyCode": "USD",
+    "paymentPurpose": "Payment reference invoice-2026-001",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Foreign Corp",
+      "inn": null,
+      "account": "DE89370400440532013000"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-P-001: Платеж от иностранного контрагента с reference",
+  "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+  "expected": {
+    "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 150000.0
+      }
+    ]
+  }
+}

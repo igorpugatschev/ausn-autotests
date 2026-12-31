@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-cash-p002",
+    "operationIdempotencyKey": "TEST-CASH-DEPOSIT-P001",
+    "operationDocId": "TEST-CASH-DEPOSIT-P001",
+    "inn": "900000000031",
+    "amount": 15000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Внесение наличных через банкомат",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "30233810800870003499"
+    },
+    "recipient": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-CASH_DEPOSIT-P-001: Внесение наличных на счет через банкомат",
+  "ruleName": "CASH_DEPOSIT_4_9_2",
+  "expected": {
+    "ruleName": "CASH_DEPOSIT_4_9_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 15000.0
+      }
+    ]
+  }
+}

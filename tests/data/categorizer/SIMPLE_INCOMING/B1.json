@@ -1,0 +1,32 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SIMPLE-INCOMING-B1-001",
+    "traceId": "trace-simple-incoming-b1-001",
+    "operationIdempotencyKey": "SIMPLE-B1-001",
+    "operationDocId": "60013",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "60013",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Поступление",
+    "categorySource": "ACCOUNTING",
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_INCOMING-B-001: Минимальное поступление (boundary)",
+  "ruleName": "SIMPLE_INCOMING",
+  "expected": {
+    "ruleName": "SIMPLE_INCOMING",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

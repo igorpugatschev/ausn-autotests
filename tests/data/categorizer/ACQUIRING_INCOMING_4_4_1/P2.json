@@ -1,0 +1,29 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQUIRING-P2-002",
+    "traceId": "trace-acquiring-p2-002",
+    "inn": "900000000031",
+    "amount": 2400.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "80002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Возмещение по договору, терминал №456",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1-P-002: Терминал № без комиссии",
+  "ruleName": "ACQUIRING_INCOMING_4_4_1",
+  "expected": {
+    "ruleName": "ACQUIRING_INCOMING_4_4_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 2400.0
+      }
+    ]
+  }
+}

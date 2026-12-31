@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ret-out-p002",
+    "operationIdempotencyKey": "TEST-RET-OUT-P002",
+    "operationDocId": "TEST-RET-OUT-P002",
+    "inn": "900000000031",
+    "amount": 5000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат по письму от покупателя",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ИП Клиент",
+      "inn": "900000000098",
+      "account": "40817810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_RETURN_OF_INCOME_4_5_1-P-002: Возврат по письму",
+  "ruleName": "OUTGOING_RETURN_OF_INCOME_4_5_1",
+  "expected": {
+    "ruleName": "OUTGOING_RETURN_OF_INCOME_4_5_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 5000.0
+      },
+      {
+        "taxBaseCode": "2",
+        "categoryCode": "0",
+        "taxBaseAmount": 5000.0
+      }
+    ]
+  }
+}

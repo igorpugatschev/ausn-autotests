@@ -1,0 +1,13 @@
+[
+  {
+    "source_file": "tests\\api\\test_role_permissions.py",
+    "source_test": "TestExBankClientPermissions.Ex bank cancel document forbidden",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/application/<str(uuid.uuid4())>/cancel-document",
+    "test_data": {
+      "reason": "TEST_CANCEL"
+    },
+    "description": "Источник pytest: `tests\\api\\test_role_permissions.py` -> `TestExBankClientPermissions.test_ex_bank_cancel_document_forbidden`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_role_permissions.py\",\n  \"source_test\": \"TestExBankClientPermissions.test_ex_bank_cancel_document_forbidden\",\n  \"fixtures_or_variables\": [\n    \"ex_bank_headers\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    403,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 403, 404)\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"<str(uuid.uuid4())>\",\n    \"url\": \"/api/v1/application/<str(uuid.uuid4())>/cancel-document\",\n    \"body\": {\n      \"reason\": \"TEST_CANCEL\"\n    }\n  }\n}\n```"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "inn": "900000000031",
+  "kpp": "123456789",
+  "orgName": "ИП под номером 900000000031",
+  "representative": "",
+  "account": "",
+  "bic": "",
+  "correspondent": "",
+  "roles": [
+    "AUSN_FULL"
+  ],
+  "permissions": [
+    "TAXES"
+  ]
+}

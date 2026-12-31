@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-deposit-interest-p001",
+    "operationIdempotencyKey": "TEST-DEPOSIT-INTEREST-P001",
+    "operationDocId": "TEST-DEPOSIT-INTEREST-P001",
+    "inn": "900000000101",
+    "amount": 3500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Проценты по вкладу за январь",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Банк",
+      "inn": "9000000051",
+      "account": "47426810800870003499"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000101",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-DEPOSIT_INTEREST-P-001: Deposit interest incoming (IP, 12-digit INN)",
+  "ruleName": "DEPOSIT_INTEREST_INCOMING_4_13_2",
+  "expected": {
+    "ruleName": "DEPOSIT_INTEREST_INCOMING_4_13_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 3500.0
+      }
+    ]
+  }
+}

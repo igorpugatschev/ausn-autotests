@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-FOREIGN-P3-003",
+    "traceId": "trace-inc-foreign-p3-003",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "37003",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "GBP",
+    "operationType": "17",
+    "paymentPurpose": "референс ABC-2026 за консультационные работы",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "UK COMPANY LTD",
+      "inn": null,
+      "account": "GB29NWBK60161331926819",
+      "bic": "BARCGB22",
+      "bankName": "BARCLAYS BANK PLC",
+      "corAccount": null
+    }
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-P-003: Платеж с референс от UK компании",
+  "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+  "expected": {
+    "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 250000.0
+      }
+    ]
+  }
+}

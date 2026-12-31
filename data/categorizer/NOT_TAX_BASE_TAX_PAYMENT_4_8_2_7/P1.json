@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ntb-p007",
+    "operationIdempotencyKey": "TEST-NTB-4-8-2-7-P001",
+    "operationDocId": "TEST-NTB-4-8-2-7-P001",
+    "inn": "900000000031",
+    "amount": 15000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Уплата налога по специальному налоговому режиму",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИФНС",
+      "inn": "9000000100",
+      "account": "40102810000870003401"
+    },
+    "kbk": "18210501000011000100"
+  },
+  "description": "TC-NOT_TAX_BASE_TAX_PAYMENT_4_8_2_7-P-001: Уплата налогов при применении специальных налоговых режимов",
+  "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_7",
+  "expected": {
+    "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_7",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 15000.0
+      }
+    ]
+  }
+}

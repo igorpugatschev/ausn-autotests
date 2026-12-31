@@ -1,0 +1,541 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-25-dictionaries",
+    "name": "UC-25_Dictionaries",
+    "description": "UC-25: Справочники системы АУСН (15 эндпоинтов)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "GET /dictionary/applicable-tax-object — Допустимые объекты налогообложения",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/applicable-tax-object: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/applicable-tax-object: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/applicable-tax-object: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/applicable-tax-object",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/bank-rights-group — Группы прав банка",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/bank-rights-group: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/bank-rights-group: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/bank-rights-group: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/bank-rights-group",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/citizenship — Гражданство",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/citizenship: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/citizenship: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/citizenship: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/citizenship",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/date-update-type — Типы дат обновления",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/date-update-type: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/date-update-type: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/date-update-type: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/date-update-type",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/deduction-code — Коды вычетов",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/deduction-code: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/deduction-code: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/deduction-code: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/deduction-code",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/document-type — Типы документов",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/document-type: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/document-type: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/document-type: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/document-type",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/integrator-error — Ошибки интегратора",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/integrator-error: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/integrator-error: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/integrator-error: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/integrator-error",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/payment-code — Коды выплат",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/payment-code: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/payment-code: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/payment-code: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/payment-code",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/plan-date-calendar — Календарь плановых дат",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/plan-date-calendar: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/plan-date-calendar: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/plan-date-calendar: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/plan-date-calendar",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/reason-code — Коды причин",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/reason-code: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/reason-code: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/reason-code: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/reason-code",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/reorganization-info-code — Коды реорганизации",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/reorganization-info-code: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/reorganization-info-code: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/reorganization-info-code: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/reorganization-info-code",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/tax-object — Объекты налогообложения",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/tax-object: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/tax-object: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/tax-object: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/tax-object",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/uninsured-payment-code — Коды незастрахованных выплат",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/uninsured-payment-code: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/uninsured-payment-code: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/uninsured-payment-code: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/uninsured-payment-code",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/usn-register — Реестр УСН",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/usn-register: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/usn-register: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/usn-register: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/usn-register",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /dictionary/violation-code — Коды нарушений",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('GET /dictionary/violation-code: HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('GET /dictionary/violation-code: Response is JSON', () => pm.response.to.be.json);",
+                  "pm.test('GET /dictionary/violation-code: Response is array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.be.an('array');",
+                  "  pm.expect(json.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/dictionary/violation-code",
+              "query": []
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

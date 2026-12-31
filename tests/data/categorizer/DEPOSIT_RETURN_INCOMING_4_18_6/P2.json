@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DEPOSIT-RETURN-P2-001",
+    "traceId": "trace-deposit-return-p2-001",
+    "inn": "900000000031",
+    "amount": 1000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "docNo": "52002",
+    "chargeDate": "2026-01-24",
+    "drawDate": "2026-01-24",
+    "operationIdempotencyKey": "idem-deposit-return-p2-001",
+    "operationDocId": "doc-deposit-return-p2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возвращен задаток по договору поставки",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПAO ПОСТАВЩИК",
+      "inn": "9000000056",
+      "kpp": "770000015",
+      "account": "40702810000000001235",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "Positive: возврат задатка, no exclusions",
+  "ruleName": "DEPOSIT_RETURN_INCOMING_4_18_6",
+  "expected": {
+    "ruleName": "DEPOSIT_RETURN_INCOMING_4_18_6",
+    "markupItems": [
+      {
+        "taxBaseCode": "4",
+        "categoryCode": null,
+        "taxBaseAmount": 1000000.0
+      }
+    ]
+  }
+}

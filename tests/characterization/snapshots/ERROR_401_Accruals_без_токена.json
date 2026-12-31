@@ -1,0 +1,4 @@
+{
+  "message": "Authorization header and cookie are missing!",
+  "status": 401
+}

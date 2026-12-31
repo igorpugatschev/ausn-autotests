@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-targeted-fin-p001",
+    "operationIdempotencyKey": "TEST-TARGETED-FIN-P001",
+    "operationDocId": "TEST-TARGETED-FIN-P001",
+    "inn": "9000000100",
+    "amount": 750000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-02-05",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Целевое финансирование на развитие производства",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Фонд развития",
+      "inn": "9000000094",
+      "account": "40703810000000001234"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-TARGETED_FINANCING_INCOMING_4_21_1-P-001: Зачисление целевого финансирования",
+  "ruleName": "TARGETED_FINANCING_INCOMING_4_21_1",
+  "expected": {
+    "ruleName": "TARGETED_FINANCING_INCOMING_4_21_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 750000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQUIRING-N2-002",
+    "traceId": "trace-acquiring-n2-002",
+    "inn": "900000000031",
+    "amount": 2400.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "80010",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Эквайринг, оплата услуг",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1-N-002: OUTGOING направление",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

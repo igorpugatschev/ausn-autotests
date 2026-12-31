@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DEPOSIT-TRANSFER-P4-001",
+    "traceId": "trace-deposit-transfer-p4-001",
+    "inn": "900000000031",
+    "amount": 75000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "42302810700000000001",
+    "operationType": "17",
+    "docNo": "55004",
+    "chargeDate": "2026-01-26",
+    "drawDate": "2026-01-26",
+    "operationIdempotencyKey": "idem-deposit-transfer-p4-001",
+    "operationDocId": "doc-deposit-transfer-p4-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Перевод между собственными счетами",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "42302810700000000001"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "42301810800870003500"
+    }
+  },
+  "description": "TC-DEPOSIT_TRANSFER-P-004: Deposit transfer OUTGOING with 423 account (non-taxable)",
+  "ruleName": "DEPOSIT_TRANSFER_INCOMING_OUTGOING_NON_TAXABLE_4_13_1",
+  "expected": {
+    "ruleName": "DEPOSIT_TRANSFER_INCOMING_OUTGOING_NON_TAXABLE_4_13_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "4",
+        "categoryCode": null,
+        "taxBaseAmount": 75000.0
+      }
+    ]
+  }
+}

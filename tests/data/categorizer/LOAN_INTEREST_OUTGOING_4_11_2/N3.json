@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-interest-outgoing-n003",
+    "operationIdempotencyKey": "TEST-LOAN-INTEREST-OUTGOING-N003",
+    "operationDocId": "TEST-LOAN-INTEREST-OUTGOING-N003",
+    "inn": "900000000031",
+    "amount": 100000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат кредита",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ПАО Сбербанк",
+      "inn": "9000000051",
+      "account": "45202810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_INTEREST_OUTGOING-N-003: Кредит без процентов - возврат основного долга",
+  "ruleName": "LOAN_INTEREST_OUTGOING_4_11_2",
+  "expected": {
+    "ruleName": "LOAN_REPAYMENT_4_11_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 100000.0
+      }
+    ]
+  }
+}

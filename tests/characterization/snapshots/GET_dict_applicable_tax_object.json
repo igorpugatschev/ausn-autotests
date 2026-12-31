@@ -1,0 +1,27 @@
+[
+  {
+    "id": "9e8cecbf-42f3-4066-ab60-7bef02180f3a",
+    "code": "osno",
+    "label": "ОСНО"
+  },
+  {
+    "id": "0d40254e-1662-4d5f-bb86-d2d8232892e4",
+    "code": "ysn",
+    "label": "УСН"
+  },
+  {
+    "id": "be741a98-fa30-4af9-a8b7-f843b1491f98",
+    "code": "psn",
+    "label": "ПСН"
+  },
+  {
+    "id": "8f5d6ac8-f537-4b9e-8de5-f72b941a8d4d",
+    "code": "npd",
+    "label": "НПД"
+  },
+  {
+    "id": "2c10b752-bcc4-4a51-87e0-09862e0f9a1f",
+    "code": "eshn",
+    "label": "ЕСХН"
+  }
+]

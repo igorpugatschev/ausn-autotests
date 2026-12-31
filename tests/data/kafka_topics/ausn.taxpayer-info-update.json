@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "topic": "ausn.taxpayer-info-update",
+    "description": "Обновление информации о налогоплательщике",
+    "direction": "in",
+    "message_count": 1
+  },
+  "messages": [
+    {
+      "test_key": "PKAUSN-T5",
+      "test_name": "TAXPAYER_INFO_UPDATE",
+      "message": {
+        "type": "TAXPAYER_INFO_UPDATE",
+        "body": {
+          "inn": "900000000008",
+          "lastName": "НЕРУШИМЫЙ",
+          "firstName": "ПЕПЕЛ",
+          "patronymic": "АВРЕЛИЕВИЧ"
+        }
+      },
+      "expected_response_topic": "ausn.taxpayer-info-out",
+      "taxpayer_source": "taxpayersItems.json"
+    }
+  ]
+}

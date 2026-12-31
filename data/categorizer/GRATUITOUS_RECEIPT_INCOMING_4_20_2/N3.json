@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "GRATUITOUS_RECEIPT_INCOMING_4_20_2-003",
+    "traceId": "trace-gratuitous_receipt_incoming_4_20_2-003",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "GR001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": null,
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "УЧРЕДИТЕЛЬ ИВАНОВ И.И.",
+      "inn": "900000000009",
+      "account": "40817810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-GRATUITOUS_RECEIPT_INCOMING_4_20_2-N-003: paymentPurpose=null — FALLBACK_TO_DEFAULT",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

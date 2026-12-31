@@ -1,0 +1,48 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQUIRING_INCOMING_4_4_1_FNS-N4",
+    "operationIdempotencyKey": "ACQ-N4-001",
+    "operationDocId": "TEST-ACQ-N4",
+    "traceId": "trace-acquiring_incoming_4_4_1_fns-N4",
+    "operationType": "01",
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "amount": 111550.0,
+    "currencyCode": "RUB",
+    "kbk": null,
+    "paymentPurpose": "paymentPurpose == null",
+    "chargeDate": "2026-01-23",
+    "inn": "900000000031",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "30232810000000001234",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1_FNS-N-004: paymentPurpose как строка 'paymentPurpose == null' (не null)",
+  "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+  "note": "negative case name is misleading - paymentPurpose != null проверяет SpEL выражение, строка 'paymentPurpose == null' не равна null, поэтому условие проходит проверку paymentPurpose != null. Результат зависит от реализации backend.",
+  "expected": {
+    "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 111550.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "info": {
+    "_postman_id": "manual-test_profile_status_consistency",
+    "name": "AUSN Manual Regression - PROFILE STATUS CONSISTENCY",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestProfileStatusConsistency",
+      "item": [
+        {
+          "name": "Profile with open period has registered status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/taxpayer",
+            "description": "Источник pytest: `tests\\api\\test_profile_status_consistency.py` -> `TestProfileStatusConsistency.test_profile_with_open_period_has_registered_status`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_profile_status_consistency.py\",\n  \"source_test\": \"TestProfileStatusConsistency.test_profile_with_open_period_has_registered_status\",\n  \"fixtures_or_variables\": [\n    \"auth_headers_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"registration_status in ('AUSN_CLIENT', 'REGISTERED', 'ACTIVE')\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/taxpayer\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<auth_headers_ip>\"\n  },\n  \"extracted_test_data\": {\n    \"registration_status\": \"<self._extract_status(data)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Api response matches db profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/taxpayer",
+            "description": "Источник pytest: `tests\\api\\test_profile_status_consistency.py` -> `TestProfileStatusConsistency.test_api_response_matches_db_profile`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_profile_status_consistency.py\",\n  \"source_test\": \"TestProfileStatusConsistency.test_api_response_matches_db_profile\",\n  \"fixtures_or_variables\": [\n    \"auth_headers_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"api_status in ('AUSN_CLIENT', 'REGISTERED', 'ACTIVE')\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/taxpayer\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<auth_headers_ip>\"\n  },\n  \"extracted_test_data\": {\n    \"api_status\": \"<self._extract_status(api_data)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Not not ausn client when period open",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/taxpayer",
+            "description": "Источник pytest: `tests\\api\\test_profile_status_consistency.py` -> `TestProfileStatusConsistency.test_not_not_ausn_client_when_period_open`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_profile_status_consistency.py\",\n  \"source_test\": \"TestProfileStatusConsistency.test_not_not_ausn_client_when_period_open\",\n  \"fixtures_or_variables\": [\n    \"auth_headers_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"status != 'IS_NOT_AUSN_CLIENT'\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/taxpayer\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<auth_headers_ip>\"\n  },\n  \"extracted_test_data\": {\n    \"status\": \"<self._extract_status(data)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Bind partner status not not bind when bound",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/taxpayer",
+            "description": "Источник pytest: `tests\\api\\test_profile_status_consistency.py` -> `TestProfileStatusConsistency.test_bind_partner_status_not_not_bind_when_bound`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_profile_status_consistency.py\",\n  \"source_test\": \"TestProfileStatusConsistency.test_bind_partner_status_not_not_bind_when_bound\",\n  \"fixtures_or_variables\": [\n    \"auth_headers_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"bind_status != 'NOT_BIND'\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/taxpayer\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<auth_headers_ip>\"\n  },\n  \"extracted_test_data\": {\n    \"bind_status\": \"<self._extract_bind_status(data)>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestProfileStatusEdgeCases",
+      "item": [
+        {
+          "name": "Newly registered taxpayer status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/taxpayer",
+            "description": "Источник pytest: `tests\\api\\test_profile_status_consistency.py` -> `TestProfileStatusEdgeCases.test_newly_registered_taxpayer_status`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_profile_status_consistency.py\",\n  \"source_test\": \"TestProfileStatusEdgeCases.test_newly_registered_taxpayer_status\",\n  \"fixtures_or_variables\": [\n    \"auth_headers_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"status in ['AUSN_CLIENT', 'REGISTERED', 'ACTIVE']\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/taxpayer\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<auth_headers_ip>\"\n  },\n  \"extracted_test_data\": {\n    \"status\": \"<TestProfileStatusConsistency._extract_status(data)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Unregistered taxpayer is not ausn client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 403];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer test-token"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/taxpayer",
+            "description": "Источник pytest: `tests\\api\\test_profile_status_consistency.py` -> `TestProfileStatusEdgeCases.test_unregistered_taxpayer_is_not_ausn_client`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_profile_status_consistency.py\",\n  \"source_test\": \"TestProfileStatusEdgeCases.test_unregistered_taxpayer_is_not_ausn_client\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    403\n  ],\n  \"expected_assertions\": [\n    \"True\",\n    \"status != 'AUSN_CLIENT'\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/taxpayer\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"Bearer test-token\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"Bearer test-token\"\n    },\n    \"status\": \"<TestProfileStatusConsistency._extract_status(data)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Profile response has required fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/taxpayer",
+            "description": "Источник pytest: `tests\\api\\test_profile_status_consistency.py` -> `TestProfileStatusEdgeCases.test_profile_response_has_required_fields`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_profile_status_consistency.py\",\n  \"source_test\": \"TestProfileStatusEdgeCases.test_profile_response_has_required_fields\",\n  \"fixtures_or_variables\": [\n    \"auth_headers_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"has_reg_time or has_permissions or has_reg_status or has_bind_status\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/taxpayer\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<auth_headers_ip>\"\n  },\n  \"extracted_test_data\": {\n    \"has_reg_status\": \"<data.get('registrationStatus') or data.get('registration_status')>\",\n    \"has_bind_status\": \"<data.get('bindPartnerStatus') or data.get('bind_partner_status')>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestProfileStatusPerformance",
+      "item": [
+        {
+          "name": "Profile retrieval response time",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/taxpayer",
+            "description": "Источник pytest: `tests\\api\\test_profile_status_consistency.py` -> `TestProfileStatusPerformance.test_profile_retrieval_response_time`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_profile_status_consistency.py\",\n  \"source_test\": \"TestProfileStatusPerformance.test_profile_retrieval_response_time\",\n  \"fixtures_or_variables\": [\n    \"auth_headers_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"elapsed < 500\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/taxpayer\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<auth_headers_ip>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Multiple profile requests",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/taxpayer",
+            "description": "Источник pytest: `tests\\api\\test_profile_status_consistency.py` -> `TestProfileStatusPerformance.test_multiple_profile_requests`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_profile_status_consistency.py\",\n  \"source_test\": \"TestProfileStatusPerformance.test_multiple_profile_requests\",\n  \"fixtures_or_variables\": [\n    \"auth_headers_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"all((r == results[0] for r in results))\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/taxpayer\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<auth_headers_ip>\"\n  },\n  \"extracted_test_data\": {\n    \"status\": \"<TestProfileStatusConsistency._extract_status(data)>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ALIMONY-4103-N1-001",
+    "traceId": "900000000031_ALIMONY-4103-N1-001",
+    "inn": "900000000031",
+    "amount": 15000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationIdempotencyKey": "ALIMONY-4103-N1-001",
+    "operationDocId": "ALIMONY-4103-N1-001",
+    "operationType": "01",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата за товар",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов Тест Тестович",
+      "inn": "900000000031",
+      "account": "40702810000870003499",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Получатель",
+      "inn": "9000000002",
+      "account": "40817810000012345678",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-ALIMONY-4103-N-001: Не срабатывает без слова 'алимент'",
+  "ruleName": "ALIMONY_TRANSFER_OUTGOING_4_10_3",
+  "expected": {
+    "ruleName": "NOT_MATCHED",
+    "markupItems": []
+  }
+}

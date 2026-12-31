@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "description": "Positive: payer.account starts with '03', paymentPurpose contains 'опл' and 'закуп'",
+  "body": {
+    "id": "STATE-CONTRACT-P3-001",
+    "traceId": "trace-state-contract-p3-001",
+    "inn": "9000000027",
+    "amount": 10000000.00,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810900000000003",
+    "operationType": "17",
+    "docNo": "58003",
+    "chargeDate": "2026-01-25",
+    "drawDate": "2026-01-25",
+    "operationIdempotencyKey": "idem-state-contract-p3-001",
+    "operationDocId": "doc-state-contract-p3-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата закупленных товаров",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ГОСУДАРСТВЕНН ЗАКАЗЧИК",
+      "inn": "9000000057",
+      "kpp": "770000016",
+      "account": "03200000000000000003",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "Общество с ограниченной ответственностью \"Отделенный страж\"",
+      "inn": "9000000027",
+      "account": "40702810900000000003",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "ruleName": "STATE_CONTRACT_INCOMING_4_12_1",
+    "markupItems": [{"taxBaseCode": "1", "categoryCode": null}]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-grat-in-p001",
+    "operationIdempotencyKey": "TEST-GRAT-IN-P001",
+    "operationDocId": "TEST-GRAT-IN-P001",
+    "inn": "9000000100",
+    "amount": 100000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Безвозмездное поступление средств",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Учредитель",
+      "inn": "9000000094",
+      "account": "40817810800012345678"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-GRATUITOUS_RECEIPT_INCOMING_4_20_2-P-001: Безвозмездное поступление средств",
+  "ruleName": "GRATUITOUS_RECEIPT_INCOMING_4_20_2",
+  "expected": {
+    "ruleName": "GRATUITOUS_RECEIPT_INCOMING_4_20_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 100000.0
+      }
+    ]
+  }
+}

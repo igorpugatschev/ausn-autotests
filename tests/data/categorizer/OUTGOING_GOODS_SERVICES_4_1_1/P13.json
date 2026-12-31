@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-P13-013",
+    "traceId": "trace-outgoing-gs-p13-013",
+    "operationIdempotencyKey": "OUT-P13-013",
+    "operationDocId": "90013",
+    "inn": "900000000031",
+    "amount": 45000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90013",
+    "chargeDate": "2026-02-03",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата за разработку ПО",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО СОФТ",
+      "inn": "9000000067",
+      "kpp": "770000028",
+      "account": "40802812600000010101",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-P-013: Оплата за разработку ПО",
+  "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 45000.0
+      }
+    ]
+  }
+}

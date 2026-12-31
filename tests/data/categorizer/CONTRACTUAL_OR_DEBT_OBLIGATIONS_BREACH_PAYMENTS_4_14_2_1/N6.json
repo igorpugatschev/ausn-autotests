@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "COBP-2-1-N6-006",
+    "traceId": "trace-cobp-2-1-n6-006",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "C1106",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "Оплата по договору поставки №78 от 01.06.2025",
+    "categorySource": "ACCOUNTING",
+    "kbk": null,
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ООО Качественный конек",
+      "inn": "9000000028",
+      "account": "40702810000000001001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-CONTRACT_BREACH_1-N-006: paymentPurpose without keywords",
+  "ruleName": "CONTRACTUAL_OR_DEBT_OBLIGATIONS_BREACH_PAYMENTS_4_14_2_1",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "GRAT-IN-P1-001",
+    "traceId": "trace-grat-in-p1-001",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "GR001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "безвозмездная финансовая помощь от учредителя для пополнения оборотных средств",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "УЧРЕДИТЕЛЬ ИВАНОВ И.И.",
+      "inn": "900000000009",
+      "account": "40817810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-GRATUITOUS_RECEIPT_INCOMING_4_20_2-S-001: Специальный тест — безвозмездная финансовая помощь (INCOMING)",
+  "ruleName": "GRATUITOUS_RECEIPT_INCOMING_4_20_2",
+  "expected": {
+    "ruleName": "GRATUITOUS_RECEIPT_INCOMING_4_20_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

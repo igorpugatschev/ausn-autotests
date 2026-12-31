@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-bank-comm-out-p001",
+    "operationIdempotencyKey": "TEST-BANK-COMM-OUT-P001",
+    "operationDocId": "TEST-BANK-COMM-OUT-P001",
+    "inn": "900000000031",
+    "amount": 500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Комиссия за обслуживание",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "70601900000000000045"
+    },
+    "kbk": null
+  },
+  "description": "TC-BANK_COMMISSION_OUTGOING_4_7_1-P-001: Комиссия банка",
+  "ruleName": "BANK_COMMISSION_OUTGOING_4_7_1",
+  "expected": {
+    "ruleName": "BANK_COMMISSION_OUTGOING_4_7_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 500.0
+      }
+    ]
+  }
+}

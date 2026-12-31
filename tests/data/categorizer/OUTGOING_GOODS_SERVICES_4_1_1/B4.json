@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-B4-004",
+    "traceId": "trace-outgoing-gs-b4-004",
+    "operationIdempotencyKey": "OUT-B4-004",
+    "operationDocId": "90029",
+    "inn": "900000000031",
+    "amount": 150000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90029",
+    "chargeDate": "2026-02-05",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата за товар",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО ТОВАР2",
+      "inn": "9000000083",
+      "kpp": "770000044",
+      "account": "40802813800000016161",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-B-004: Оплата за товар (boundary)",
+  "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 150000.0
+      }
+    ]
+  }
+}

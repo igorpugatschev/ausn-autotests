@@ -1,0 +1,43 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "VAT-SPLIT-P2-002",
+    "traceId": "trace-vat-split-p2-002",
+    "inn": "900000000031",
+    "amount": 2400.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "42002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата за услуги, сумма 12000р, в том числе НДС 2000р",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО КЛИЕНТ",
+      "inn": "9000000055",
+      "kpp": "770000014",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-INCOMING_VAT_SPLIT_4_1_2-P-002: Входящий платеж с НДС (выделение) - сумма 12000р, НДС 2000р",
+  "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+  "expected": {
+    "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 400.0
+      },
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 2000.0
+      }
+    ]
+  }
+}

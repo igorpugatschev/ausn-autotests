@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-FOREIGN-P5-005",
+    "traceId": "trace-inc-foreign-p5-005",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "37005",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "EUR",
+    "operationType": "17",
+    "paymentPurpose": "SWIFT payment for consulting services 2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "SOCIETE FRANCAISE SA",
+      "inn": null,
+      "account": "FR1420041010050500013M02606",
+      "bic": "BNPAFRPP",
+      "bankName": "BNP PARIBAS SA",
+      "corAccount": null
+    }
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-P-005: SWIFT платеж от французской компании",
+  "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+  "expected": {
+    "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 250000.0
+      }
+    ]
+  }
+}

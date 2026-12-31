@@ -1,0 +1,36 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "partial-v-out-b002",
+    "operationIdempotencyKey": "PARTIAL-V-OUT-B002",
+    "operationDocId": "PARTIAL-V-OUT-B002",
+    "inn": "900000000031",
+    "amount": 0.01,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат +В0.01+",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Покупатель",
+      "inn": "9000000100",
+      "account": "40802810000870003498"
+    }
+  },
+  "description": "B2: Минимальная сумма 0.01 в маркере",
+  "ruleName": "SPECIAL_MARKUP_PARTIAL_REFUND_PLUS_V_OUTGOING",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_PARTIAL_REFUND_PLUS_V_OUTGOING",
+    "markupItems": [
+      {"taxBaseCode": "2", "categoryCode": null, "taxBaseAmount": 0.01},
+      {"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 0.0}
+    ]
+  }
+}

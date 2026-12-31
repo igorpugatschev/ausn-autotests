@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "RET-ADV-P1-001",
+    "traceId": "trace-ret-adv-p1-001",
+    "inn": "900000000031",
+    "amount": 5950.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003498",
+    "docNo": "RA001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "возврат подотчет остаток командировочных расходов Иванов И.И.",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИВАНОВ ИВАН ИВАНОВИЧ",
+      "inn": "900000000009",
+      "account": "40717810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    }
+  },
+  "description": "TC-RETURN_ADVANCE-B-003: payer.account does NOT start with 30232/40817/40820/20202 - boundary",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 5950.0
+      }
+    ]
+  }
+}

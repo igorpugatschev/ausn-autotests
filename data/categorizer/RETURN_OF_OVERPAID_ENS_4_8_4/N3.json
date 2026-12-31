@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-return-ens-n003",
+    "operationIdempotencyKey": "TEST-RETURN-ENS-N003",
+    "operationDocId": "TEST-RETURN-ENS-N003",
+    "inn": "900000000031",
+    "amount": 5000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "возврат средств по делу об административном правонарушении",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Казначейство",
+      "inn": "9000000051",
+      "account": "40102810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": "18201061201010000510"
+  },
+  "description": "TC-RETURN_OF_OVERPAID_ENS-N-003: Возврат ENS без matchString паттерна",
+  "ruleName": "RETURN_OF_OVERPAID_ENS_4_8_4",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 5000.0
+      }
+    ]
+  }
+}

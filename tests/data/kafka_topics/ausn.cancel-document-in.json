@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "topic": "ausn.cancel-document-in",
+    "description": "Source-driven document cancellation cases",
+    "direction": "in",
+    "message_count": 2
+  },
+  "messages": [
+    {
+      "test_key": "TC-CD-MANAGED",
+      "test_name": "Cancel an owned source document",
+      "case_mode": "managed_output",
+      "message": {
+        "type": "CANCEL_DOCUMENT",
+        "body": {
+          "id": "cancel-document-request",
+          "type": "REGISTRATION",
+          "inn": "900000000000",
+          "cancelRequestDate": "2026-07-14T00:00:00Z",
+          "documentId": "${AUSN_QA_MANAGED_DOCUMENT_ID}"
+        }
+      }
+    },
+    {
+      "test_key": "TC-CD-CONTRACT-MISSING-DATE",
+      "test_name": "Missing cancellation request date is rejected locally",
+      "case_mode": "contract_invalid",
+      "expected_validation_error": "missing required field: cancelRequestDate",
+      "message": {
+        "type": "CANCEL_DOCUMENT",
+        "body": {
+          "id": "invalid-cancel-document-request",
+          "type": "REGISTRATION",
+          "inn": "900000000031",
+          "documentId": "source-document-id"
+        }
+      }
+    }
+  ]
+}

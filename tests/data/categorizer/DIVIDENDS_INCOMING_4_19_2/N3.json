@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DIV-IN-N3-003",
+    "traceId": "trace-div-in-n3-003",
+    "inn": "900000000031",
+    "amount": 510000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "DI103",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "EUR",
+    "operationType": "17",
+    "paymentPurpose": "дивиденды от иностранной компании",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "FOREIGN CO",
+      "inn": null,
+      "account": "DE89370400440532013000",
+      "bic": "DEUTDEDB",
+      "bankName": "DEUTSCHE BANK",
+      "corAccount": null
+    }
+  },
+  "description": "TC-DIVIDENDS_INCOMING_4_19_2-N-002: INCOMING счёт иностранный, но назначение на русском (SpEL проверяет только 'dividend')",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": [
+      {
+        "taxBaseCode": null,
+        "categoryCode": null,
+        "taxBaseAmount": null
+      }
+    ]
+  }
+}

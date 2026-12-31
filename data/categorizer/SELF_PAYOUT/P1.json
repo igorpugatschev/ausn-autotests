@@ -1,0 +1,48 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SELF-PAYOUT-P1-001",
+    "traceId": "900000000031_P1-001",
+    "inn": "900000000031",
+    "amount": 15000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "categorySource": "ACCOUNTING",
+    "paymentPurpose": "Перевод между собственными счетами",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "30232810000000009999",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "operationIdempotencyKey": "SELF-PAYOUT-P1-001",
+    "operationDocId": "P1-001"
+  },
+  "description": "TC-SELF_PAYOUT-P-001: Outgoing self-transfer between own accounts",
+  "ruleName": "SELF_PAYOUT",
+  "expected": {
+    "ruleName": "SELF_PAYOUT",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 15000.0
+      }
+    ]
+  }
+}

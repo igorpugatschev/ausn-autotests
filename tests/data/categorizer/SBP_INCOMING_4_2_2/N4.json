@@ -1,0 +1,30 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SBP_INCOMING_4_2_2-004",
+    "traceId": "trace-sbp_incoming_4_2_2-004",
+    "inn": "900000000031",
+    "amount": 8500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "64001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата через СБП от клиента за товары",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ФИЗИЧЕСКОЕ ЛИЦО",
+      "inn": null,
+      "account": "30233810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-SBP_INCOMING_4_2_2-N-004: СБП без card2card/sbol (содержит 'сбп' + счёт 30233 → попадает в SBP_INCOMING_4_2_2)",
+  "ruleName": "SBP_INCOMING_4_2_2",
+  "expected": {
+    "ruleName": "SBP_INCOMING_4_2_2"
+  }
+}

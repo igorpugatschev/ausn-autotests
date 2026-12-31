@@ -1,0 +1,36 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-acquiring-001",
+    "traceId": "trace-acquiring-001",
+    "inn": "900000000031",
+    "amount": 21000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "ACQ-001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "терминал №",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Качественный конек",
+      "inn": "9000000028",
+      "account": "40702810000000001001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "paymentPurpose содержит только «терминал №»",
+  "ruleName": "ACQUIRING",
+  "expected": {
+    "ruleName": "ACQUIRING",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "taxBaseAmount": 0
+      }
+    ]
+  }
+}

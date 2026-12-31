@@ -1,0 +1,167 @@
+# =============================================================================
+# AUSN QA Project — Git Ignore
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Виртуальные окружения
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# -----------------------------------------------------------------------------
+# IDE
+# -----------------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# PyCharm
+.iml
+
+# -----------------------------------------------------------------------------
+# Testing
+# -----------------------------------------------------------------------------
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Coverage reports
+.reports/coverage-html/
+.reports/mypy-report/
+
+# Allure
+.allure/
+allure-results/
+.reports/allure-results/*
+!.reports/allure-results/.gitkeep
+.reports/allure-report/
+
+# JUnit
+*.xml
+.junit/
+
+# -----------------------------------------------------------------------------
+# Logs
+# -----------------------------------------------------------------------------
+*.log
+logs/
+pytest-debug.log
+
+# -----------------------------------------------------------------------------
+# Database
+# -----------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+
+# -----------------------------------------------------------------------------
+# Environment Variables
+# -----------------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+
+# -----------------------------------------------------------------------------
+# Temporary Files
+# -----------------------------------------------------------------------------
+tmp/
+temp/
+.tmp/
+.temp/
+*.tmp
+*.temp
+
+# -----------------------------------------------------------------------------
+# Backup Files
+# -----------------------------------------------------------------------------
+*.bak
+*.backup
+*.old
+
+# -----------------------------------------------------------------------------
+# OS Generated Files
+# -----------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# -----------------------------------------------------------------------------
+# Project Specific
+# -----------------------------------------------------------------------------
+# Агентное управление хранится в C:\Users\qa\CodexCLI
+.agents/
+.promts/
+.claude/
+.socraticode*.json
+opencode.json
+SOCRATCODE_OLLAMA_CONFIG.md
+.env.bak
+.env.fixed
+
+# Audit reports (keep only latest)
+audit/results/
+
+# Cleanup artifacts
+cleanup/
+
+# Local Superpowers execution state
+.superpowers/
+
+
+# Keep These Files
+# -----------------------------------------------------------------------------
+# Do NOT ignore:
+# - requirements.txt
+# - pyproject.toml
+# - pytest.ini
+# - ruff.toml
+# - mypy.ini
+# - README.md
+# - .env.example
+# - postman/*.json (needed for manual tests)
+# - docs/test-cases/**/*.md (test cases)
+# Runtime reports and generated test outputs
+.reports/

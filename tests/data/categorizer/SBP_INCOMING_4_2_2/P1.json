@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-sbp-in-p001",
+    "operationIdempotencyKey": "TEST-SBP-IN-P001",
+    "operationDocId": "TEST-SBP-IN-P001",
+    "inn": "900000000031",
+    "amount": 1500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Поступление СБП за товар",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Покупатель",
+      "inn": "900000000097",
+      "account": "30233900000000000045"
+    },
+    "recipient": {
+      "name": "ООО Продавец",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-SBP_INCOMING_4_2_2-P-001: Поступление через СБП",
+  "ruleName": "SBP_INCOMING_4_2_2",
+  "expected": {
+    "ruleName": "SBP_INCOMING_4_2_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 1500.0
+      }
+    ]
+  }
+}

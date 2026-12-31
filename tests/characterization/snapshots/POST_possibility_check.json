@@ -1,0 +1,15 @@
+{
+  "code": "MISSING_REQUIRED_FIELD_001",
+  "message": "По крайней мере одно поле ИП или ЮЛ для ИНН: 900000000031 должно быть заполнено",
+  "detailedMessage": "Отсутствуют необходимые поля: [ ,, , ]",
+  "validation": [
+    {
+      "field": "ipInformation",
+      "message": ""
+    },
+    {
+      "field": "ulInformation",
+      "message": ""
+    }
+  ]
+}

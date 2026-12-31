@@ -1,0 +1,39 @@
+{
+  "description": "TC-CONTRACT_BREACH_2-N-004: KBK not matching, no контракт/договор in paymentPurpose",
+  "type": "OPERATION",
+  "body": {
+    "id": "CON-BR-GOV-N4-004",
+    "traceId": "trace-con-br-gov-n4-004",
+    "inn": "900000000031",
+    "amount": 100000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "CBG104",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "kbk": "18211160709001000140",
+    "paymentPurpose": "уплата штрафа по договору поставки",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ООО КОНТРАГЕНТ",
+      "inn": "9000000032",
+      "account": "40702810000000001001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

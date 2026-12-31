@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-corp-card-n001",
+    "operationIdempotencyKey": "TEST-CORP-CARD-N001",
+    "operationDocId": "TEST-CORP-CARD-N001",
+    "inn": "900000000031",
+    "amount": 3500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Покупка товара(терминал: 12345)",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Магазин",
+      "inn": "900000000096",
+      "account": "40722810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-CORPORATE_CARD_PURCHASE_4_3_1-N-001: Счёт не 30232",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

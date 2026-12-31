@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "EMPL-NON-DED-N1-001",
+    "traceId": "900000000031_N1-001",
+    "inn": "900000000031",
+    "amount": 30000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "categorySource": "ACCOUNTING",
+    "paymentPurpose": "Матпомощь работнику",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Иванов Иван Иванович",
+      "inn": "9000000018",
+      "account": "40802810500000005555",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "operationIdempotencyKey": "EMPL-NON-DED-N1-001",
+    "operationDocId": "N1-001"
+  },
+  "description": "Negative: recipient.account does not start with required prefixes (40817, 47422, 40820, 40702, 30232)",
+  "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+  "expected": {
+    "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+    "markupItems": []
+  }
+}

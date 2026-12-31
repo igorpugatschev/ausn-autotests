@@ -1,0 +1,24 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "B1-001",
+    "traceId": "900000000031_B1-001",
+    "inn": "900000000031",
+    "amount": 0.01,
+    "cashFlowDirection": "INCOMING",
+    "drawDate": "2026-01-23",
+    "chargeDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50013",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Гуманитарная помощь",
+    "categorySource": "ACCOUNTING",
+    "operationIdempotencyKey": "900000000031_B1-001",
+    "operationDocId": "B1-001"
+  },
+  "expected": {
+    "ruleName": "HUMANITARIAN_TECHNICAL_AID_INCOMING_4_23_7",
+    "markupItems": [{"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 0.01}]
+  }
+}

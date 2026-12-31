@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-cash-deposit-005",
+    "traceId": "trace-cash-deposit-005",
+    "inn": "900000000031",
+    "amount": 80000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "CD-005",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Взнос наличными через кассу банка",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "20202810000000005555",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-CASH_DEPOSIT-P-005: Взнос наличными через кассу банка (счёт 20202)",
+  "ruleName": "CASH_DEPOSIT_4_9_2",
+  "expected": {
+    "ruleName": "CASH_DEPOSIT_4_9_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 80000.0
+      }
+    ]
+  }
+}

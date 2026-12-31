@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-IND-P3-003",
+    "traceId": "trace-inc-ind-p3-003",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "31003",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Аренда квартиры, март 2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "СИДОРОВ СИДОР СИДОРОВИЧ",
+      "inn": "900000000113",
+      "account": "40817810000000007777",
+      "bic": "044525787",
+      "bankName": "АО АЛЬФА-БАНК",
+      "corAccount": "30101810200000000593"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3-P-003: Входящий от физлица, маркер 'аренд'",
+  "ruleName": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3",
+  "expected": {
+    "ruleName": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

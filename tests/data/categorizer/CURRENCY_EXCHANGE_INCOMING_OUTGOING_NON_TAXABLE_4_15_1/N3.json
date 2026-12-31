@@ -1,0 +1,34 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-currency-exchange-n003",
+    "operationIdempotencyKey": "TEST-CURRENCY-EXCHANGE-N003",
+    "operationDocId": "TEST-CURRENCY-EXCHANGE-N003",
+    "inn": "900000000031",
+    "amount": 30000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Перевод клиента по курсу 75.50",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-CURRENCY_EXCHANGE-N-003: Missing 'исполнена заявка' marker",
+  "ruleName": "CURRENCY_EXCHANGE_INCOMING_OUTGOING_NON_TAXABLE_4_15_1",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

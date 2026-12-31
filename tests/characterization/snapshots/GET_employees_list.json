@@ -1,0 +1,43 @@
+{
+  "content": [
+    {
+      "id": "565e1292-d8ae-4767-a3dc-3a10301806b3",
+      "lastName": "Новый",
+      "firstName": "ФАСАД",
+      "patronymic": "ИВАНОВИЧ",
+      "inn": "312312412312"
+    },
+    {
+      "id": "a8f6b594-d844-4524-af6d-ecbbde16544c",
+      "lastName": "Кузнецов ",
+      "firstName": "Петр",
+      "patronymic": "Павлович",
+      "inn": "412397864789"
+    },
+    {
+      "id": "bfd6bbe4-8eea-487b-bf38-5e41ab1d5eeb",
+      "lastName": "Правильнов",
+      "firstName": "Реквизит",
+      "patronymic": "Сотрудникович",
+      "inn": "571103813537"
+    },
+    {
+      "id": "0ede1739-bf34-4100-a0cc-c25fecd30ea1",
+      "lastName": "Ломовцева",
+      "firstName": "София",
+      "patronymic": "Тимофеевна",
+      "inn": "282860853901"
+    },
+    {
+      "id": "90803e82-374c-4a86-a370-36a1c04956c6",
+      "lastName": "Кэбина",
+      "firstName": "Анфиса",
+      "patronymic": "Фадеевна",
+      "inn": "382131299972"
+    }
+  ],
+  "currentPage": 0,
+  "pageSize": 5,
+  "totalPages": 2,
+  "totalItems": 7
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-sbp-out-b001",
+    "operationIdempotencyKey": "TEST-SBP-OUT-B001",
+    "operationDocId": "TEST-SBP-OUT-B001",
+    "inn": "900000000031",
+    "amount": 100.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "СБП оплата за товар",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Магазин",
+      "inn": "900000000098",
+      "account": "30232"
+    },
+    "kbk": null
+  },
+  "description": "TC-SBP_OUTGOING_4_2_1-B-001: Минимальная длина счёта 30232",
+  "ruleName": "SBP_OUTGOING_4_2_1",
+  "expected": {
+    "ruleName": "SBP_OUTGOING_4_2_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 100.0
+      }
+    ]
+  }
+}

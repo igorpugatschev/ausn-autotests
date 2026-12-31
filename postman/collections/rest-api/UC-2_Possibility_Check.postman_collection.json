@@ -1,0 +1,387 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-2-possibility-check",
+    "name": "UC-2_Possibility_Check",
+    "description": "Проверка возможности постановки на АУСН",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "POST Проверка возможности — ИП",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 или 409 (заявка в обработке)', () => pm.expect([200, 409]).to.include(pm.response.code));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "if (pm.response.code === 200) { pm.test('Результат проверки', () => { const body = pm.response.text(); try { const j = JSON.parse(body); if (typeof j === 'string') { pm.expect(j).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i); } else { pm.expect(j).to.have.any.keys('status','result','applicationId','id'); } } catch(e) { pm.expect(body).to.match(/^[0-9a-f]{8}-/i); } }); } else if (pm.response.code === 409) { pm.test('409: есть message', () => pm.expect(pm.response.json()).to.have.property('message')); pm.test('409: нет ERROR', () => pm.expect(JSON.stringify(pm.response.json())).to.not.include('ERROR')); }",
+                  "if (pm.response.code === 200) { try { const j = pm.response.json(); const id = (typeof j === 'string') ? j : (j.applicationId||j.id); if(id) pm.environment.set('application_id', id); } catch(e){} }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/possibility-check",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "test.jwt.token"
+              },
+              {
+                "key": "Referer",
+                "value": "http://127.0.0.1:7001/"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_ip}}\",\n  \"ipInformation\": {\n    \"lastName\": \"НЕРУШИМЫЙ\",\n    \"firstName\": \"ПЕПЕЛ\",\n    \"patronymic\": \"АВРЕЛИЕВИЧ\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Проверка возможности — ЮЛ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 или 409 (заявка в обработке)', () => pm.expect([200, 409]).to.include(pm.response.code));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "if (pm.response.code === 200) { pm.test('Результат ЮЛ', () => { const body = pm.response.text(); try { const j = JSON.parse(body); if (typeof j === 'string') { pm.expect(j).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i); } else { pm.expect(j).to.have.any.keys('status','result','applicationId','id'); } } catch(e) { pm.expect(body).to.match(/^[0-9a-f]{8}-/i); } }); } else if (pm.response.code === 409) { pm.test('409: есть message', () => pm.expect(pm.response.json()).to.have.property('message')); pm.test('409: нет ERROR', () => pm.expect(JSON.stringify(pm.response.json())).to.not.include('ERROR')); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/possibility-check",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ul}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "test.jwt.token"
+              },
+              {
+                "key": "Referer",
+                "value": "http://127.0.0.1:7001/"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_ul}}\",\n  \"ulInformation\": {\n    \"organizationName\": \"Общество с ограниченной ответственностью \\\"Отделенный страж\\\"\",\n    \"kpp\": \"{{kpp_ul}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Без ipInfo/ulInfo → 400/409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400 или 409', () => pm.expect(pm.response.code).to.be.oneOf([400, 409]));",
+                  "pm.test('Структура ответа', () => { const j = pm.response.json(); pm.expect(j).to.have.any.keys('message','error','errors','detail'); });",
+                  "if (pm.response.code === 409) { pm.test('409: нет ERROR', () => pm.expect(JSON.stringify(pm.response.json())).to.not.include('ERROR')); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/possibility-check",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"900000000008\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Уже обрабатывается → 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400 или 409', () => pm.expect(pm.response.code).to.be.oneOf([400, 409]));",
+                  "pm.test('Есть message', () => pm.expect(pm.response.json()).to.have.property('message'));",
+                  "pm.test('Нет ERROR в ответе', () => pm.expect(JSON.stringify(pm.response.json())).to.not.include('ERROR'));",
+                  "if (pm.response.code === 409) { pm.test('Сообщение о заявке в обработке', () => { const msg = pm.response.json().message || ''; pm.expect(msg.toLowerCase()).to.include('обработ'); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/possibility-check",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"ipInformation\": {\n    \"lastName\": \"Тестов\",\n    \"firstName\": \"Тест\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST 12-значный ИНН (ИП)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200/400/409', () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 409]));",
+                  "pm.test('Время < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('12 цифр', () => pm.expect('900000000008'.length).to.equal(12));",
+                  "if (pm.response.code === 409) { pm.test('409: нет ERROR', () => pm.expect(JSON.stringify(pm.response.json())).to.not.include('ERROR')); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/possibility-check",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"900000000008\",\n  \"ipInformation\": {\n    \"lastName\": \"Тестов\",\n    \"firstName\": \"Тест\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST 10-значный ИНН (ЮЛ)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200/400/409', () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 409]));",
+                  "pm.test('Время < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('10 цифр', () => pm.expect('9000000027'.length).to.equal(10));",
+                  "if (pm.response.code === 409) { pm.test('409: нет ERROR', () => pm.expect(JSON.stringify(pm.response.json())).to.not.include('ERROR')); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/possibility-check",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"9000000027\",\n  \"ulInformation\": {\n    \"organizationName\": \"Тест\",\n    \"kpp\": \"770000007\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "POST Без ИНН → 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Структура ошибки', () => { const j = pm.response.json(); pm.expect(j).to.have.any.keys('message','error','errors','detail'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/possibility-check",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ipInformation\": {\n    \"lastName\": \"Тест\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

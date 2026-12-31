@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-BUS-P3-003",
+    "traceId": "trace-inc-bus-p3-003",
+    "inn": "900000000031",
+    "amount": 120000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "41003",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата за товар по накладной №789",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ПОКУПАТЕЛЬ 2",
+      "inn": "9000000103",
+      "kpp": "770000051",
+      "account": "40802810000000009012",
+      "bic": "044525787",
+      "bankName": "АО АЛЬФА-БАНК",
+      "corAccount": "30101810200000000593"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "ruleName": "INCOMING_FROM_BUSINESS_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 120000.0
+      }
+    ]
+  },
+  "description": "TC-INCOMING_FROM_BUSINESS_4_1_2-P3",
+  "ruleName": "INCOMING_FROM_BUSINESS_4_1_2"
+}

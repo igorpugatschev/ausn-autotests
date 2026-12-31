@@ -1,0 +1,29 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQUIRING-P1-001",
+    "traceId": "trace-acquiring-p1-001",
+    "inn": "900000000031",
+    "amount": 2400.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "80001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Возм по дог ТЭ-32633 за 02.03.26, опер.25шт, сумма 16030.00р, ком.410.37р в т.ч. НДС, терминал №123",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1-B-005: Дубликат P1 - терминал №123 с комиссией (второй экземпляр)",
+  "ruleName": "ACQUIRING_INCOMING_4_4_1",
+  "expected": {
+    "ruleName": "ACQUIRING_INCOMING_4_4_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 2400.0
+      }
+    ]
+  }
+}

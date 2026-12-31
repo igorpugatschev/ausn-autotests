@@ -1,0 +1,62 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "corp-card-001",
+    "traceId": "trace-corp-card-001",
+    "inn": "9000000033",
+    "amount": "15000.00",
+    "docNo": "555",
+    "drawDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "9000000033",
+      "corAccount": "30101810400000000225",
+      "account": "40702810900000000002",
+      "bic": "044525999",
+      "kpp": "770000010",
+      "bankName": "АО Банк"
+    },
+    "recipient": {
+      "name": "ПАО Сбербанк",
+      "inn": "9000000051",
+      "corAccount": "30101810400000000225",
+      "account": "30232810500000012345",
+      "bic": "044525225",
+      "kpp": "770000052",
+      "bankName": "ПАО Сбербанк"
+    },
+    "chargeDate": "2026-01-25",
+    "uin": null,
+    "paymentPurpose": "Покупка товара(терминал: 12345678) по карте *1234",
+    "creatorStatus": null,
+    "kbk": null,
+    "oktmo": null,
+    "taxEvidence": null,
+    "taxPeriod": null,
+    "taxDocNumber": null,
+    "taxDocDate": null,
+    "accountNumber": "40702810900000000002",
+    "operationType": "CARD",
+    "cashFlowDirection": "OUTGOING",
+    "categorySource": null,
+    "markupItems": null,
+    "operationIdempotencyKey": "corp-card-001",
+    "operationDocId": "doc-corp-card-001"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "CORPORATE_CARD_PURCHASE_4_3_1",
+  "expected": {
+    "ruleName": "CORPORATE_CARD_PURCHASE_4_3_1",
+    "markupItems": [
+      {
+        "taxBaseCode": 5,
+        "categoryCode": null,
+        "taxBaseAmount": 15000.0,
+        "foreignCurrencyAmount": null
+      }
+    ]
+  }
+}

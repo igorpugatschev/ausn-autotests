@@ -1,0 +1,46 @@
+{
+  "content": [
+    {
+      "id": "eb58af7a-ded0-409e-8b8a-64a0a9e670fb",
+      "taxChargeId": 144807,
+      "periodMonth": 1,
+      "periodYear": 2026,
+      "taxAmount": 24.0,
+      "details": {
+        "effectiveTaxType": "INCOME",
+        "taxBaseAmount": 301.0,
+        "taxRateValue": 8.0,
+        "objectTaxAmount": 24.0,
+        "creationDate": "2026-03-12T07:14:10.911298Z"
+      }
+    },
+    {
+      "id": "c80e691b-b8bc-4fef-b931-e3060df3591a",
+      "taxChargeId": 202603061954,
+      "periodMonth": 4,
+      "periodYear": 2026,
+      "taxAmount": 1000.0,
+      "details": {
+        "effectiveTaxType": "INCOME",
+        "taxBaseAmount": 5000.0,
+        "taxRateValue": 2.0,
+        "objectTaxAmount": 1000.0,
+        "creationDate": "2026-03-06T03:54:43.031289Z"
+      }
+    },
+    {
+      "id": "cb1b8192-d593-4733-9d94-fad904e55a24",
+      "taxChargeId": 202603061955,
+      "periodMonth": 5,
+      "periodYear": 2026,
+      "taxAmount": 2000.0,
+      "details": {
+        "effectiveTaxType": "INCOME_MINUS_EXPENSES",
+        "taxBaseAmount": 8000.0,
+        "taxRateValue": 25.0,
+        "objectTaxAmount": 2000.0,
+        "creationDate": "2026-03-06T03:54:43.031289Z"
+      }
+    }
+  ]
+}

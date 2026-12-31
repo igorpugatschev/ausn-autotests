@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-P7-007",
+    "traceId": "trace-outgoing-gs-p7-007",
+    "operationIdempotencyKey": "OUT-P7-007",
+    "operationDocId": "90007",
+    "inn": "900000000031",
+    "amount": 150000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90007",
+    "chargeDate": "2026-01-28",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата за товар по счёту-фактуре",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО ТОРГ",
+      "inn": "9000000061",
+      "kpp": "770000022",
+      "account": "40802811400000004444",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-P-007: Оплата за товар по счёту-фактуре",
+  "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 150000.0
+      }
+    ]
+  }
+}

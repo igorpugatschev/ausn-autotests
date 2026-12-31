@@ -1,0 +1,38 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "EMPLOYEE_PAYMENTS_4_10-006",
+    "traceId": "trace-employee_payments_4_10-006",
+    "inn": "900000000031",
+    "amount": 80000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "EP-001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": null,
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Иванов Иван Иванович",
+      "inn": "900000000014",
+      "account": "40817810000000001111",
+      "bic": "044525974",
+      "bankName": "ПАО ВТБ",
+      "corAccount": "30101810700000000974"
+    }
+  },
+  "description": "TC-EMPLOYEE_PAYMENTS-N-006: paymentPurpose = null",
+  "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

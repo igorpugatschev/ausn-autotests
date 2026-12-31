@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-leasing-b002",
+    "operationIdempotencyKey": "TEST-OUTGOING_LEASING-B002",
+    "operationDocId": "TEST-OUTGOING_LEASING-B002",
+    "inn": "900000000031",
+    "amount": 75000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Лизинг",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Лизинг",
+      "inn": "9000000043",
+      "account": "80212000000000000"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_LEASING-B-002: Счёт 80212000000000000 (минимальный префикс 80212)",
+  "ruleName": "OUTGOING_LEASING_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_LEASING_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "taxBaseAmount": 75000.0
+      }
+    ]
+  }
+}

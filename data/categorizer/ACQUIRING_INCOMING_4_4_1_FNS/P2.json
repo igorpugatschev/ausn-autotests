@@ -1,0 +1,35 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQ-P002",
+    "traceId": "ACQ-P002-TRACE",
+    "operationDocId": "ACQ-P002",
+    "operationIdempotencyKey": "ACQ-P002-KEY",
+    "inn": "900000000031",
+    "amount": 2000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000000000001",
+    "operationType": "17",
+    "chargeDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "paymentPurpose": "комиссия терминал",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232900000000000045"
+    },
+    "recipient": {
+      "name": "Тест",
+      "inn": "900000000031",
+      "account": "40702810000000000001"
+    },
+    "kbk": null
+  },
+  "description": "ACQUIRING_INCOMING_4_4_1_FNS - contains комиссия and терминал, date=2026-01-25",
+  "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+  "expected": {
+    "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+    "markupItems": [{"taxBaseCode": "5", "categoryCode": "0", "taxBaseAmount": 2000.0}]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQUIRING_INCOMING_4_4_1_FNS-N5",
+    "operationIdempotencyKey": "ACQ-N5-001",
+    "operationDocId": "TEST-ACQ-N5",
+    "traceId": "trace-acquiring_incoming_4_4_1_fns-N5",
+    "operationType": "01",
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "amount": 111550.0,
+    "currencyCode": "RUB",
+    "kbk": null,
+    "paymentPurpose": "Перечисление по договору эквайринга №АЭ-12345 от 01.01.2025. Сумма комиссии: 1500.00 руб.",
+    "chargeDate": "2026-01-23",
+    "inn": "900000000031",
+    "categorySource": "ACCOUNTING",
+    "payer": null,
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1_FNS-N-005: payer == null (не проходит проверку payer != null)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SIMPLE_INCOMING-007",
+    "traceId": "trace-simple_incoming-007",
+    "operationIdempotencyKey": "SIMPLE-N7-007",
+    "operationDocId": "60001",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "60001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Поступление денежных средств за товар",
+    "categorySource": "ACCOUNTING",
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_INCOMING-N-007: INCOMING с оплатой за товар (всё равно попадает под fallback)",
+  "ruleName": "SIMPLE_INCOMING",
+  "note": "SIMPLE_INCOMING - fallback rule, matching ANY INCOMING regardless of paymentPurpose",
+  "expected": {
+    "ruleName": "SIMPLE_INCOMING",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

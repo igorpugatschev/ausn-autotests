@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-S5-005",
+    "traceId": "trace-outgoing-gs-s5-005",
+    "operationIdempotencyKey": "OUT-S5-005",
+    "operationDocId": "90035",
+    "inn": "900000000031",
+    "amount": 95000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90035",
+    "chargeDate": "2026-02-11",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Агентский договор на оплату услуг",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО СПЕЦ5",
+      "inn": "9000000089",
+      "kpp": "770000050",
+      "account": "40802815000000022222",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-S-005: Агентский договор на оплату услуг (negative - contains агентск + договор)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

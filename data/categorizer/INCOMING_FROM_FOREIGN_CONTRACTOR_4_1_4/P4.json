@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-FOREIGN-P4-004",
+    "traceId": "trace-inc-foreign-p4-004",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "37004",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "USD",
+    "operationType": "17",
+    "paymentPurpose": "Reference to contract №456 dated 01.03.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ANOTHER BANK CORP",
+      "inn": null,
+      "account": "30111840000000000099",
+      "bic": "BOFAUS3N",
+      "bankName": "BANK OF AMERICA",
+      "corAccount": null
+    }
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-P-004: Платеж с 30111 счетом и reference в назначении",
+  "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+  "expected": {
+    "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 250000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-bank-comm-out-n007",
+    "operationIdempotencyKey": "TEST-BANK-COMM-OUT-N007",
+    "operationDocId": "TEST-BANK-COMM-OUT-N007",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100000000001",
+    "operationType": "17",
+    "drawDate": "2026-05-08",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Платёж по кредиту",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100000000001"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "45812810000000000003"
+    },
+    "kbk": null
+  },
+  "description": "TC-BANK_COMMISSION_OUTGOING_4_7_1-N-007: Счёт 458 с маркером 'кредит' - исключение из условия",
+  "ruleName": "BANK_COMMISSION_OUTGOING_4_7_1",
+  "expected": "FALLBACK_TO_DEFAULT"
+}

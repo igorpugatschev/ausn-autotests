@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-special-plus-b-out-p002",
+    "operationIdempotencyKey": "TEST-SPECIAL-PLUS-B-OUT-P002",
+    "operationDocId": "TEST-SPECIAL-PLUS-B-OUT-P002",
+    "inn": "900000000031",
+    "amount": 15000.75,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "+Б+ перевод 15000 руб 75 коп",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ИП Сидоров",
+      "inn": "900000000098",
+      "account": "40817810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-SPECIAL_MARKUP_BASE_PLUS_B_OUTGOING-P-002: +Б+ исходящий с суммой",
+  "ruleName": "SPECIAL_MARKUP_BASE_PLUS_B_OUTGOING",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_BASE_PLUS_B_OUTGOING",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 15000.75
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SIMPLE-INCOMING-P6-006",
+    "traceId": "trace-simple-incoming-p6-006",
+    "operationIdempotencyKey": "SIMPLE-P6-006",
+    "operationDocId": "60006",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "60006",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Техническое зачисление",
+    "categorySource": "ACCOUNTING",
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_INCOMING-P-006: Техническое зачисление",
+  "ruleName": "SIMPLE_INCOMING",
+  "expected": {
+    "ruleName": "SIMPLE_INCOMING",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

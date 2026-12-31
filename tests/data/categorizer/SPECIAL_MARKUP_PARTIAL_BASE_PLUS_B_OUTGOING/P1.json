@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-partial-p001",
+    "operationIdempotencyKey": "TEST-PARTIAL-B-OUT-P001",
+    "operationDocId": "TEST-PARTIAL-B-OUT-P001",
+    "inn": "900000000031",
+    "amount": 120.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Выплата заработной платы Б100.00",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Работник",
+      "inn": "9000000100",
+      "account": "40802810000870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-PARTIAL-B-OUT-001: Частичный расход с маркером Б",
+  "ruleName": "SPECIAL_MARKUP_PARTIAL_BASE_PLUS_B_OUTGOING",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_PARTIAL_BASE_PLUS_B_OUTGOING",
+    "markupItems": [
+      {"taxBaseCode": "3", "categoryCode": null, "taxBaseAmount": 100.0},
+      {"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 20.0}
+    ]
+  }
+}

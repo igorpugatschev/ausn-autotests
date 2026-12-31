@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "operationId": "corp-refund-001",
+    "cashFlowDirection": "INCOMING",
+    "docNo": "TEST-001",
+    "operationType": "01",
+    "accountNumber": "40802810000870003498",
+    "amount": 5000.0,
+    "foreignCurrencyAmount": null,
+    "kbk": null,
+    "paymentPurpose": "Возврат по операции оплаты товара корпоративной картой от 20.01.2026",
+    "chargeDate": "2026-01-23",
+    "inn": "900000000031",
+    "payer": {
+      "name": "ПАО СБЕРБАНК (корпоративные карты)",
+      "inn": "9000000051",
+      "account": "30232810000000009999",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "id": "CORPORATE_CARD_REFUND_4_5_3-G2",
+    "traceId": "trace-corporate_card_refund_4_5_3-G2"
+  },
+  "description": "TC-CORPORATE_CARD_REFUND_4_5_3-G-002: Возврат (G→P)",
+  "ruleName": "CORPORATE_CARD_REFUND_4_5_3",
+  "expected": {
+    "ruleName": "CORPORATE_CARD_REFUND_4_5_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 5000.0
+      }
+    ]
+  }
+}

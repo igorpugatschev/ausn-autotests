@@ -1,0 +1,32 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SIMPLE-INCOMING-P8-008",
+    "traceId": "trace-simple-incoming-p8-008",
+    "operationIdempotencyKey": "SIMPLE-P8-008",
+    "operationDocId": "60008",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "60008",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Внесение наличных денежных средств на расчетный счет",
+    "categorySource": "ACCOUNTING",
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_INCOMING-P-008: Внесение наличных на расчетный счет",
+  "ruleName": "SIMPLE_INCOMING",
+  "expected": {
+    "ruleName": "SIMPLE_INCOMING",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

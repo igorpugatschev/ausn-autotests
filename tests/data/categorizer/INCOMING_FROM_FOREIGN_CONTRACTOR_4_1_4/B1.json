@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-FOREIGN-B1-001",
+    "traceId": "trace-inc-foreign-b1-001",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "37009",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "USD",
+    "operationType": "17",
+    "paymentPurpose": "reference №001",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "MINI COMPANY LLC",
+      "inn": null,
+      "account": "US90000000000004567890",
+      "bic": "CITIUSX0",
+      "bankName": "CITIBANK N.A.",
+      "corAccount": null
+    }
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-B-001: US счет с reference - boundary case",
+  "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+  "expected": {
+    "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 250000.0
+      }
+    ]
+  }
+}

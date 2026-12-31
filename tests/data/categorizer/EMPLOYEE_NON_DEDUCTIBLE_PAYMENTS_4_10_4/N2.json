@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "EMPL-NON-DED-N2-001",
+    "traceId": "900000000031_N2-001",
+    "inn": "900000000031",
+    "amount": 30000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50003",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "categorySource": "ACCOUNTING",
+    "paymentPurpose": "Оплата за товары",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Иванов Иван Иванович",
+      "inn": "9000000018",
+      "account": "40817810500000009999",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "operationIdempotencyKey": "EMPL-NON-DED-N2-001",
+    "operationDocId": "N2-001"
+  },
+  "description": "Negative: paymentPurpose does not match any pattern (account prefix matches)",
+  "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+  "expected": {
+    "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+    "markupItems": []
+  }
+}

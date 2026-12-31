@@ -1,0 +1,41 @@
+[
+  {
+    "source_file": "tests\\api\\test_admin_panel.py",
+    "source_test": "TestAuthLogin.Login success",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_panel.py",
+      "source_test": "TestAuthLogin.test_login_success",
+      "fixtures_or_variables": [
+        "admin_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_panel.py` -> `TestAuthLogin.test_login_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_panel.py",
+    "source_test": "TestAuthLogout.Logout success",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_panel.py",
+      "source_test": "TestAuthLogout.test_logout_success",
+      "fixtures_or_variables": [
+        "admin_auth_token",
+        "admin_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_panel.py` -> `TestAuthLogout.test_logout_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  }
+]

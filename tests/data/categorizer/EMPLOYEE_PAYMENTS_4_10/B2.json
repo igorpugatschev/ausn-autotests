@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-employee-payments-001",
+    "traceId": "trace-employee-payments-001",
+    "inn": "900000000031",
+    "amount": 80000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "EP-001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Заработная плата за январь 2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Иванов Иван Иванович",
+      "inn": "900000000014",
+      "account": "40817810000000001111",
+      "bic": "044525974",
+      "bankName": "ПАО ВТБ",
+      "corAccount": "30101810700000000974"
+    }
+  },
+  "description": "TC-EMPLOYEE_PAYMENTS-P-012: Заработная плата (duplicate of B1)",
+  "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+  "expected": {
+    "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 80000.0
+      }
+    ]
+  }
+}

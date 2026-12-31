@@ -1,0 +1,48 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DEFAULT_RULE-009",
+    "traceId": "trace-default_rule-009",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "kpp": null,
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО \"БАНК УРАЛСИБ\"",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО \"Контрагент\"",
+      "inn": "9000000027",
+      "kpp": "770000007",
+      "account": "40702810590000000021",
+      "bic": "044525787",
+      "bankName": "ПАО \"БАНК УРАЛСИБ\"",
+      "corAccount": "30101810100000000787"
+    },
+    "paymentPurpose": "Оплата за товары по сч. 12345"
+  },
+  "description": "DEFAULT_RULE-009: Fallback для нераспознанных операций",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

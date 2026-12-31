@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-acquiring-002",
+    "traceId": "trace-acquiring-002",
+    "inn": "900000000031",
+    "amount": 21000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "ACQ-002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "терминал №87654321 выручка 5150.00 комиссия 150.00 за день 22.01.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Качественный конек",
+      "inn": "9000000028",
+      "account": "40702810000000001001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "Терминал в нижнем регистре",
+  "ruleName": "ACQUIRING",
+  "expected": {
+    "ruleName": "ACQUIRING",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "taxBaseAmount": 5150.0
+      },
+      {
+        "taxBaseCode": "3",
+        "taxBaseAmount": 150.0
+      }
+    ]
+  }
+}

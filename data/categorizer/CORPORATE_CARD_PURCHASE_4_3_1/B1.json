@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-corp-card-b001",
+    "operationIdempotencyKey": "TEST-CORP-CARD-B001",
+    "operationDocId": "TEST-CORP-CARD-B001",
+    "inn": "900000000031",
+    "amount": 100.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Покупка товара (терминал: 1)",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Ларёк",
+      "inn": "900000000099",
+      "account": "30232"
+    },
+    "kbk": null
+  },
+  "description": "TC-CORPORATE_CARD_PURCHASE_4_3_1-B-001: Минимальный счёт 30232",
+  "ruleName": "CORPORATE_CARD_PURCHASE_4_3_1",
+  "expected": {
+    "ruleName": "CORPORATE_CARD_PURCHASE_4_3_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 100.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+[
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup edit success",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "traceId": "<self._get_trace_id(http_client, auth_token_ip)>",
+      "body": {
+        "markupItems": [
+          {
+            "taxBaseCode": "1",
+            "categoryCode": "ACQUIRING_INCOMING",
+            "taxBaseAmount": 10000.0
+          }
+        ]
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_edit_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_edit_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    201,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 201, 409)\",\n    \"any((k in resp_body for k in ('operationId', 'id')))\",\n    \"resp_body.get('categorySource') == 'MANUAL'\",\n    \"response.headers.get('Content-Type', '').find('application/json') != -1\",\n    \"response.elapsed.total_seconds() * 1000 < 1000\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"trace_id\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"traceId\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n      \"body\": {\n        \"markupItems\": [\n          {\n            \"taxBaseCode\": \"1\",\n            \"categoryCode\": \"ACQUIRING_INCOMING\",\n            \"taxBaseAmount\": 10000.0\n          }\n        ]\n      }\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup multiple items",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "traceId": "<self._get_trace_id(http_client, auth_token_ip)>",
+      "body": {
+        "markupItems": [
+          {
+            "taxBaseCode": "1",
+            "categoryCode": "ACQUIRING_INCOMING",
+            "taxBaseAmount": 5000.0
+          },
+          {
+            "taxBaseCode": "3",
+            "categoryCode": "LOAN_OUTGOING",
+            "taxBaseAmount": 5000.0
+          }
+        ]
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_multiple_items`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_multiple_items\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    201,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 201, 409)\",\n    \"len(markup_items) >= 2\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"trace_id\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"traceId\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n      \"body\": {\n        \"markupItems\": [\n          {\n            \"taxBaseCode\": \"1\",\n            \"categoryCode\": \"ACQUIRING_INCOMING\",\n            \"taxBaseAmount\": 5000.0\n          },\n          {\n            \"taxBaseCode\": \"3\",\n            \"categoryCode\": \"LOAN_OUTGOING\",\n            \"taxBaseAmount\": 5000.0\n          }\n        ]\n      }\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Operation details success",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_operation_details_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_operation_details_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"any((k in resp_body for k in ('operationId', 'id')))\",\n    \"response.headers.get('Content-Type', '').find('application/json') != -1\",\n    \"response.elapsed.total_seconds() * 1000 < 1000\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup amount mismatch",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "traceId": "<self._get_trace_id(http_client, auth_token_ip)>",
+      "body": {
+        "markupItems": [
+          {
+            "taxBaseCode": "1",
+            "categoryCode": "ACQUIRING_INCOMING",
+            "taxBaseAmount": 999999.99
+          }
+        ]
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_amount_mismatch`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_amount_mismatch\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 409)\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"trace_id\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"traceId\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n      \"body\": {\n        \"markupItems\": [\n          {\n            \"taxBaseCode\": \"1\",\n            \"categoryCode\": \"ACQUIRING_INCOMING\",\n            \"taxBaseAmount\": 999999.99\n          }\n        ]\n      }\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup invalid tax base code",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "traceId": "<self._get_trace_id(http_client, auth_token_ip)>",
+      "body": {
+        "markupItems": [
+          {
+            "taxBaseCode": "99",
+            "categoryCode": "ACQUIRING_INCOMING",
+            "taxBaseAmount": 10000.0
+          }
+        ]
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_invalid_tax_base_code`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_invalid_tax_base_code\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 409)\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"trace_id\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"traceId\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n      \"body\": {\n        \"markupItems\": [\n          {\n            \"taxBaseCode\": \"99\",\n            \"categoryCode\": \"ACQUIRING_INCOMING\",\n            \"taxBaseAmount\": 10000.0\n          }\n        ]\n      }\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup empty items",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "traceId": "<self._get_trace_id(http_client, auth_token_ip)>",
+      "body": {
+        "markupItems": []
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_empty_items`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_empty_items\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 409)\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"trace_id\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"traceId\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n      \"body\": {\n        \"markupItems\": []\n      }\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup missing trace id",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "body": {
+        "markupItems": [
+          {
+            "taxBaseCode": "1",
+            "categoryCode": "ACQUIRING_INCOMING",
+            "taxBaseAmount": 10000.0
+          }
+        ]
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_missing_trace_id`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_missing_trace_id\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 409)\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"body\": {\n        \"markupItems\": [\n          {\n            \"taxBaseCode\": \"1\",\n            \"categoryCode\": \"ACQUIRING_INCOMING\",\n            \"taxBaseAmount\": 10000.0\n          }\n        ]\n      }\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup response structure",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "traceId": "<self._get_trace_id(http_client, auth_token_ip)>",
+      "body": {
+        "markupItems": [
+          {
+            "taxBaseCode": "1",
+            "categoryCode": "ACQUIRING_INCOMING",
+            "taxBaseAmount": 10000.0
+          }
+        ]
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_response_structure`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_response_structure\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    201,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 201, 409)\",\n    \"any((k in resp_body for k in ('operationId', 'id')))\",\n    \"'categorySource' in resp_body\",\n    \"resp_body['categorySource'] == 'MANUAL'\",\n    \"'markupItems' in resp_body\",\n    \"isinstance(resp_body['markupItems'], list)\",\n    \"'amount' in resp_body\",\n    \"'updatedDate' in resp_body\",\n    \"'taxBaseCode' in item\",\n    \"'taxBaseAmount' in item\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"trace_id\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"traceId\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n      \"body\": {\n        \"markupItems\": [\n          {\n            \"taxBaseCode\": \"1\",\n            \"categoryCode\": \"ACQUIRING_INCOMING\",\n            \"taxBaseAmount\": 10000.0\n          }\n        ]\n      }\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup response time",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "traceId": "<self._get_trace_id(http_client, auth_token_ip)>",
+      "body": {
+        "markupItems": [
+          {
+            "taxBaseCode": "1",
+            "categoryCode": "ACQUIRING_INCOMING",
+            "taxBaseAmount": 10000.0
+          }
+        ]
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_response_time`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_response_time\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response_time_ms < 1000\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"trace_id\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"traceId\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n      \"body\": {\n        \"markupItems\": [\n          {\n            \"taxBaseCode\": \"1\",\n            \"categoryCode\": \"ACQUIRING_INCOMING\",\n            \"taxBaseAmount\": 10000.0\n          }\n        ]\n      }\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup content type",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "traceId": "<self._get_trace_id(http_client, auth_token_ip)>",
+      "body": {
+        "markupItems": [
+          {
+            "taxBaseCode": "1",
+            "categoryCode": "ACQUIRING_INCOMING",
+            "taxBaseAmount": 10000.0
+          }
+        ]
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_content_type`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_content_type\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    201,\n    400\n  ],\n  \"expected_assertions\": [\n    \"'application/json' in content_type\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"trace_id\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"traceId\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n      \"body\": {\n        \"markupItems\": [\n          {\n            \"taxBaseCode\": \"1\",\n            \"categoryCode\": \"ACQUIRING_INCOMING\",\n            \"taxBaseAmount\": 10000.0\n          }\n        ]\n      }\n    }\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_uc08_markup_edit.py",
+    "source_test": "TestUC8MarkupEdit.Markup missing tax base amount",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>",
+    "test_data": {
+      "traceId": "<self._get_trace_id(http_client, auth_token_ip)>",
+      "body": {
+        "markupItems": [
+          {
+            "taxBaseCode": "1",
+            "categoryCode": "ACQUIRING_INCOMING"
+          }
+        ]
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc08_markup_edit.py` -> `TestUC8MarkupEdit.test_markup_missing_tax_base_amount`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc08_markup_edit.py\",\n  \"source_test\": \"TestUC8MarkupEdit.test_markup_missing_tax_base_amount\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 409)\"\n  ],\n  \"extracted_test_data\": {\n    \"operation_id\": \"<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"trace_id\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n    \"url\": \"/api/v1/operation/<self._get_operation_id(http_client, auth_token_ip)>\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"traceId\": \"<self._get_trace_id(http_client, auth_token_ip)>\",\n      \"body\": {\n        \"markupItems\": [\n          {\n            \"taxBaseCode\": \"1\",\n            \"categoryCode\": \"ACQUIRING_INCOMING\"\n          }\n        ]\n      }\n    }\n  }\n}\n```"
+  }
+]

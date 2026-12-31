@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "RFB-1-1-P1-001",
+    "traceId": "trace-rfb-1-1-p1-001",
+    "inn": "900000000031",
+    "amount": 25898.75,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "B1001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "Пени по НДФЛ за 2025 год",
+    "categorySource": "ACCOUNTING",
+    "kbk": "18210102010012100110",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИФНС России",
+      "inn": "9000000052",
+      "account": "03100643000000010000",
+      "bic": "004525988",
+      "bankName": "ГУ БАНКА РОССИИПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-RF_BUDGET_1-B-003: Boundary - KBK contains 12100 (not in patterns list)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

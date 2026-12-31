@@ -1,0 +1,5 @@
+{
+  "status": "CALCULATING",
+  "message": "Запрос на расчет НДФЛ отправлен",
+  "pollingRecommended": true
+}

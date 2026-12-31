@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "topic": "ausn.unregistration-in",
+    "description": "Source-driven unregistration cases",
+    "direction": "in",
+    "message_count": 2
+  },
+  "messages": [
+    {
+      "test_key": "TC-UNR-MANAGED",
+      "test_name": "Valid unregistration for an owned taxpayer",
+      "case_mode": "managed_output",
+      "message": {
+        "type": "UNREGISTRATION",
+        "body": {
+          "inn": "900000000000",
+          "id": "unregistration-request",
+          "ulInformation": null,
+          "ipInformation": null,
+          "reason": "2",
+          "violationUnregistrationDate": null,
+          "violationCodes": null,
+          "usnRegister": 0,
+          "usnRequisites": null,
+          "eshnRegister": 0,
+          "eshnRequisites": null
+        }
+      }
+    },
+    {
+      "test_key": "TC-UNR-CONTRACT-MUTUALLY-EXCLUSIVE",
+      "test_name": "USN and ESHN transitions cannot both be enabled",
+      "case_mode": "contract_invalid",
+      "expected_validation_error": "usnRegister and eshnRegister cannot both equal 1",
+      "message": {
+        "type": "UNREGISTRATION",
+        "body": {
+          "inn": "900000000031",
+          "id": "invalid-unregistration-request",
+          "ulInformation": null,
+          "ipInformation": null,
+          "reason": "2",
+          "violationUnregistrationDate": null,
+          "violationCodes": null,
+          "usnRegister": 1,
+          "usnRequisites": null,
+          "eshnRegister": 1,
+          "eshnRequisites": null
+        }
+      }
+    }
+  ]
+}

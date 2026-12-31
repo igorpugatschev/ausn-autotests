@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-N10-010",
+    "traceId": "trace-outgoing-gs-n10-010",
+    "operationIdempotencyKey": "OUT-N10-010",
+    "operationDocId": "90025",
+    "inn": "900000000031",
+    "amount": 70000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90025",
+    "chargeDate": "2026-02-01",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Обеспечение по контракту",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО КОНТРАКТ",
+      "inn": "9000000079",
+      "kpp": "770000040",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-N-010: Обеспечение по контракту (negative - contains обеспеч)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-simple-in-p001",
+    "operationIdempotencyKey": "TEST-SIMPLE-IN-P001",
+    "operationDocId": "TEST-SIMPLE-IN-P001",
+    "inn": "9000000100",
+    "amount": 10000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-02",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Поступление от покупателя",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Покупатель",
+      "inn": "9000000094",
+      "account": "40702810000123456789"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_INCOMING-P-001: Простой приходный fallback",
+  "ruleName": "SIMPLE_INCOMING",
+  "expected": {
+    "ruleName": "SIMPLE_INCOMING",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 10000.0
+      }
+    ]
+  }
+}

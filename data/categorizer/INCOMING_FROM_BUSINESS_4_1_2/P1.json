@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-in-biz-p001",
+    "operationIdempotencyKey": "TEST-IN-BIZ-P001",
+    "operationDocId": "TEST-IN-BIZ-P001",
+    "inn": "9000000100",
+    "amount": 75000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-10",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата за товар по договору поставки",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Покупатель",
+      "inn": "9000000094",
+      "account": "40702810000123456789"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-INCOMING_FROM_BUSINESS_4_1_2-P-001: Поступление от российского юрлица за товары/услуги",
+  "ruleName": "INCOMING_FROM_BUSINESS_4_1_2",
+  "expected": {
+    "ruleName": "INCOMING_FROM_BUSINESS_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 75000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "N1-001",
+    "traceId": "900000000031_N1-001",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "chargeDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50009",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Гуманитарная помощь",
+    "categorySource": "ACCOUNTING",
+    "operationIdempotencyKey": "900000000031_N1-001",
+    "operationDocId": "N1-001"
+  },
+  "expected": {
+    "FALLBACK_TO_DEFAULT": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-tax-overpay-interest-p002",
+    "operationIdempotencyKey": "TEST-TAX-OVERPAY-INTEREST-P002",
+    "operationDocId": "TEST-TAX-OVERPAY-INTEREST-P002",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Проценты на возврате налога",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИФНС",
+      "inn": "9000000051",
+      "account": "40102810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": "18210605000021000500"
+  },
+  "description": "TC-TAX_OVERPAYMENT_INTEREST_INCOMING-P-002: Проценты на возврате с substring(13,17)=5000, сумма 50000",
+  "ruleName": "TAX_OVERPAYMENT_INTEREST_INCOMING_4_8_6",
+  "expected": {
+    "ruleName": "TAX_OVERPAYMENT_INTEREST_INCOMING_4_8_6",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

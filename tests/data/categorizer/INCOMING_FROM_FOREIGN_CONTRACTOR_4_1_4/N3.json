@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-FOREIGN-N3-003",
+    "traceId": "trace-inc-foreign-n3-003",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "37008",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "EUR",
+    "operationType": "17",
+    "paymentPurpose": "Payment for invoice №789 services",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "FOREIGN COMPANY",
+      "inn": null,
+      "account": "DE89370400440532013000",
+      "bic": "DEUTDEDB",
+      "bankName": "DEUTSCHE BANK",
+      "corAccount": null
+    }
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-N-003: Иностранный счет но без референс/reference/swift",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

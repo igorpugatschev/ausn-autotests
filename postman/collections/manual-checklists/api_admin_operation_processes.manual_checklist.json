@@ -1,0 +1,211 @@
+[
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationProcessesRegression.Awaiting registration without cancel sent restart possible",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestOperationProcessesRegression.test_awaiting_registration_without_cancel_sent_restart_possible",
+      "fixtures_or_variables": [
+        "admin_auth_headers",
+        "admin_client",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "model.isSentRestartPossible is True"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationProcessesRegression.test_awaiting_registration_without_cancel_sent_restart_possible`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationProcessesRegression.Failed with cancel sent restart not possible",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestOperationProcessesRegression.test_failed_with_cancel_sent_restart_not_possible",
+      "fixtures_or_variables": [
+        "admin_auth_headers",
+        "admin_client",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "model.isSentRestartPossible is False"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationProcessesRegression.test_failed_with_cancel_sent_restart_not_possible`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationProcessesRegression.Canceled operation sent process status success",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestOperationProcessesRegression.test_canceled_operation_sent_process_status_success",
+      "fixtures_or_variables": [
+        "admin_auth_headers",
+        "admin_client",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "model.sentProcess is not None",
+        "model.sentProcess.status == 'SUCCESS'"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationProcessesRegression.test_canceled_operation_sent_process_status_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationProcessesRegression.Cancel not found process status processing",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestOperationProcessesRegression.test_cancel_not_found_process_status_processing",
+      "fixtures_or_variables": [
+        "admin_auth_headers",
+        "admin_client",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "model.cancelProcess is not None",
+        "model.cancelProcess.status == 'PROCESSING'"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationProcessesRegression.test_cancel_not_found_process_status_processing`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestProcessHistory.Process history schema",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestProcessHistory.test_process_history_schema",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "{'id', 'entity_id', 'process_type', 'source_table', 'inn', 'event_type', 'previous_status', 'current_status', 'refusal_to_accept', 'metadata', 'protocol_fns_version', 'created_at', 'updated_at'}.issubset(columns)"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestProcessHistory.test_process_history_schema`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestProcessHistory.Unbind partner records exist in process history",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestProcessHistory.test_unbind_partner_records_exist_in_process_history",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "process_types <= {'UNBIND_PARTNER_MANUAL', 'UNBIND_PARTNER_AUTO'}",
+        "all((row['event_type'] == 'STATUS_CHANGING' for row in rows))"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestProcessHistory.test_unbind_partner_records_exist_in_process_history`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationSentRestart.Sent restart success",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{admin_url}}/api/v1/admin/operations/<_create_operation(core_db_session, 'FAILED', 'qa-sent-restart')>/processes/sent-restart",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationSentRestart.test_sent_restart_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_operation_processes.py\",\n  \"source_test\": \"TestOperationSentRestart.test_sent_restart_success\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\",\n    \"core_db_session\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"operation is not None\",\n    \"operation['status'] == 'INIT'\",\n    \"history is not None\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/operations/<_create_operation(core_db_session, 'FAILED', 'qa-sent-restart')>/processes/sent-restart\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"operation_id\": \"<_create_operation(core_db_session, 'FAILED', 'qa-sent-restart')>\"\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationSentRestart.Sent restart not allowed for init operation",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{admin_url}}/api/v1/admin/operations/<_create_operation(core_db_session, 'INIT', 'qa-sent-restart')>/processes/sent-restart",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationSentRestart.test_sent_restart_not_allowed_for_init_operation`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_operation_processes.py\",\n  \"source_test\": \"TestOperationSentRestart.test_sent_restart_not_allowed_for_init_operation\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\",\n    \"core_db_session\"\n  ],\n  \"expected_statuses\": [\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 409\",\n    \"SENT_RESTART_ERROR_MESSAGE in response.text\",\n    \"operation is not None\",\n    \"operation['status'] == 'INIT'\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/operations/<_create_operation(core_db_session, 'INIT', 'qa-sent-restart')>/processes/sent-restart\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"operation_id\": \"<_create_operation(core_db_session, 'INIT', 'qa-sent-restart')>\"\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationCancel.Cancel success",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{admin_url}}/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel')>/processes/cancel",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationCancel.test_cancel_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_operation_processes.py\",\n  \"source_test\": \"TestOperationCancel.test_cancel_success\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\",\n    \"core_db_session\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"cancel is not None\",\n    \"cancel['status'] == 'CREATED'\",\n    \"cancel['document_id'] == operation_id\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel')>/processes/cancel\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"operation_id\": \"<_create_operation(core_db_session, 'FINISHED', 'qa-cancel')>\"\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationCancel.Cancel not allowed for init operation",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{admin_url}}/api/v1/admin/operations/<_create_operation(core_db_session, 'INIT', 'qa-cancel')>/processes/cancel",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationCancel.test_cancel_not_allowed_for_init_operation`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_operation_processes.py\",\n  \"source_test\": \"TestOperationCancel.test_cancel_not_allowed_for_init_operation\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\",\n    \"core_db_session\"\n  ],\n  \"expected_statuses\": [\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 409\",\n    \"cancel is None\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/operations/<_create_operation(core_db_session, 'INIT', 'qa-cancel')>/processes/cancel\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"operation_id\": \"<_create_operation(core_db_session, 'INIT', 'qa-cancel')>\"\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationCancelRestart.Cancel restart success from failed cancel",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{admin_url}}/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>/processes/cancel-restart",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationCancelRestart.test_cancel_restart_success_from_failed_cancel`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_operation_processes.py\",\n  \"source_test\": \"TestOperationCancelRestart.test_cancel_restart_success_from_failed_cancel\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\",\n    \"core_db_session\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"cancel is not None\",\n    \"history transition FAILED -> CREATED exists\",\n    \"cancel['status'] in {'CREATED', 'SENT'}\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>/processes/cancel-restart\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"operation_id\": \"<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>\"\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationCancelRestart.Cancel restart success from final not found cancel",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{admin_url}}/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>/processes/cancel-restart",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationCancelRestart.test_cancel_restart_success_from_final_not_found_cancel`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_operation_processes.py\",\n  \"source_test\": \"TestOperationCancelRestart.test_cancel_restart_success_from_final_not_found_cancel\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\",\n    \"core_db_session\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"cancel is not None\",\n    \"history transition FINAL_NOT_FOUND -> CREATED exists\",\n    \"cancel['status'] in {'CREATED', 'SENT'}\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>/processes/cancel-restart\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"operation_id\": \"<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>\"\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationCancelRestart.Cancel restart not allowed without cancel record",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{admin_url}}/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>/processes/cancel-restart",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationCancelRestart.test_cancel_restart_not_allowed_without_cancel_record`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_operation_processes.py\",\n  \"source_test\": \"TestOperationCancelRestart.test_cancel_restart_not_allowed_without_cancel_record\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\",\n    \"core_db_session\"\n  ],\n  \"expected_statuses\": [\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 409\",\n    \"CANCEL_RESTART_ERROR_MESSAGE in response.text\",\n    \"cancel is None\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>/processes/cancel-restart\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"operation_id\": \"<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>\"\n  }\n}\n```"
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationCancelRestart.Cancel restart not allowed for created cancel",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{admin_url}}/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>/processes/cancel-restart",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationCancelRestart.test_cancel_restart_not_allowed_for_created_cancel`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_operation_processes.py\",\n  \"source_test\": \"TestOperationCancelRestart.test_cancel_restart_not_allowed_for_created_cancel\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\",\n    \"core_db_session\"\n  ],\n  \"expected_statuses\": [\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 409\",\n    \"CANCEL_RESTART_ERROR_MESSAGE in response.text\",\n    \"cancel is not None\",\n    \"cancel['status'] == 'CREATED'\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/operations/<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>/processes/cancel-restart\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"operation_id\": \"<_create_operation(core_db_session, 'FINISHED', 'qa-cancel-restart')>\"\n  }\n}\n```"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-P8-008",
+    "traceId": "trace-outgoing-gs-p8-008",
+    "operationIdempotencyKey": "OUT-P8-008",
+    "operationDocId": "90008",
+    "inn": "900000000031",
+    "amount": 95000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90008",
+    "chargeDate": "2026-01-29",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата за услуги по акту оказанных услуг",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО УСЛУГИ",
+      "inn": "9000000062",
+      "kpp": "770000023",
+      "account": "40802811600000005555",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-P-008: Оплата за услуги по акту оказанных услуг",
+  "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 95000.0
+      }
+    ]
+  }
+}

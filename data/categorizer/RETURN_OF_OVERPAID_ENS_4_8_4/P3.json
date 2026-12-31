@@ -1,0 +1,50 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ENS-RETURN-P3-001",
+    "traceId": "trace-ens-return-p3-001",
+    "inn": "9000000027",
+    "amount": 10000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810900000000003",
+    "operationType": "17",
+    "docNo": "56003",
+    "chargeDate": "2026-01-25",
+    "drawDate": "2026-01-25",
+    "operationIdempotencyKey": "idem-ens-return-p3-001",
+    "operationDocId": "doc-ens-return-p3-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "18201061201010000510 Возврат переплаты по ЕНС",
+    "categorySource": "ACCOUNTING",
+    "kbk": "18201061201010000510",
+    "payer": {
+      "name": "ИНСПЕКЦИЯ ФНС",
+      "inn": "9000000033",
+      "kpp": "770000012",
+      "account": "40102810000000000003",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "Общество с ограниченной ответственностью \"Отделенный страж\"",
+      "inn": "9000000027",
+      "account": "40702810900000000003",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-RETURN_OF_OVERPAID_ENS-P-003: Возврат переплаты по ЕНС",
+  "ruleName": "RETURN_OF_OVERPAID_ENS_4_8_4",
+  "expected": {
+    "ruleName": "RETURN_OF_OVERPAID_ENS_4_8_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 10000000.0
+      }
+    ]
+  }
+}

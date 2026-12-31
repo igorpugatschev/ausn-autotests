@@ -1,0 +1,38 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-bank-commission-001",
+    "traceId": "trace-bank-commission-001",
+    "inn": "900000000031",
+    "amount": 350.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "BCO-001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": null,
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "70601810000000009999",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-BANK_COMMISSION_OUTGOING_4_7_1-N-005: Назначение платежа отсутствует",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

@@ -1,0 +1,143 @@
+# =============================================================================
+# Ruff Configuration for AUSN QA Project
+# =============================================================================
+# Fast Python linter and formatter
+# https://docs.astral.sh/ruff/
+# =============================================================================
+
+# Python version target
+target-version = "py312"
+
+# Line length
+line-length = 120
+
+[lint]
+
+# Select rules
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "UP",   # pyupgrade
+    "N",    # pep8-naming
+    "SIM",  # flake8-simplify
+    "S",    # flake8-bandit (security)
+    "A",    # flake8-builtins
+    "COM",  # flake8-commas
+    "DTZ",  # flake8-datetimez
+    "T10",  # flake8-debugger
+    "EXE",  # flake8-executable
+    "ISC",  # flake8-implicit-str-concat
+    "ICN",  # flake8-import-conventions
+    "PIE",  # flake8-pie
+    "T20",  # flake8-print
+    "PT",   # flake8-pytest-style
+    "Q",    # flake8-quotes
+    "RSE",  # flake8-raise
+    "RET",  # flake8-return
+    "SLF",  # flake8-self
+    "PTH",  # flake8-use-pathlib
+    "ERA",  # eradicate (commented-out code)
+    "PL",   # Pylint
+    "TRY",  # tryceratops
+    "FLY",  # flynt
+    "PERF", # Perflint
+    "RUF",  # Ruff-specific rules
+]
+
+# Ignore specific rules
+ignore = [
+    "E501",     # line too long (handled by formatter)
+    "B008",     # do not perform function calls in argument defaults
+    "SIM118",   # dict.keys() usage
+    "S101",     # use of assert (needed for tests)
+    "S104",     # possible binding to all interfaces
+    "PLR0913",  # too many arguments
+    "PLR2004",  # magic value comparison
+    "TRY003",   # long exception messages
+    "RUF001",   # ambiguous Cyrillic (project uses Russian)
+    "RUF002",   # ambiguous Cyrillic in docstrings
+    "RUF003",   # ambiguous Cyrillic in comments
+    "PT006",    # parametrize string format (project style)
+    "COM812",   # trailing comma rule conflicts with Ruff formatter
+]
+
+# Per-file ignores
+[lint.per-file-ignores]
+"__init__.py" = ["F401", "F403"]  # Unused imports
+"conftest.py" = ["F401", "F403", "S101"]  # Fixtures, asserts
+"tests/**/*.py" = [
+    "S101",     # assert allowed in tests
+    "ARG",      # unused arguments (fixtures)
+    "PLR2004",  # magic values in tests
+    "PLR0912",  # too many branches (complex tests)
+    "PLR0915",  # too many statements (complex tests)
+    "ERA001",   # commented code in tests (used as documentation)
+    "T201",     # print allowed in tests for debug output
+    "N815",     # camelCase Pydantic fields map API responses
+    "N803",     # camelCase function args in kafka fixtures
+    "N801",     # non-CapWords class names (UC numbering)
+    "E402",     # env/file loading before module-level imports
+    "PLC0415",  # lazy imports inside fixtures
+    "S110",     # try/except/pass for optional response bodies
+    "PTH123",   # open() instead of Path.open() (test simplicity)
+    "RET504",   # unnecessary assignment before return
+    "F841",     # unused variable
+    "SIM108",   # ternary over if-else (readability preference)
+    "PLR1714",  # merge comparisons (readability preference)
+    "PT013",    # from pytest import FixtureRequest (project style)
+    "DTZ011",   # datetime.date.today() in tests
+    "SLF001",   # private helpers inside test classes
+    "S311",     # pseudo-random values are acceptable for test data
+    "S112",     # polling loops may skip malformed messages
+]
+"scripts/**/*.py" = ["T201"]  # print allowed in scripts
+
+
+# Source models — Pydantic fields match external API camelCase specs
+"src/models/**/*.py" = ["N815"]
+
+# Utility code — generators intentionally use random, date.today
+"src/utils/**/*.py" = ["S311", "DTZ011"]
+
+# Steps — date.today for timestamps, dict loop for clarity
+"src/steps/**/*.py" = ["DTZ011", "PERF403", "TRY300"]
+
+# Kafka client — Row._mapping is SQLAlchemy documented API, TRY300: keep pattern
+"src/clients/kafka.py" = ["SLF001", "TRY300", "W291"]
+
+# isort configuration
+[lint.isort]
+known-first-party = ["src", "tests"]
+force-single-line = true
+lines-after-imports = 2
+section-order = [
+    "future",
+    "standard-library",
+    "third-party",
+    "first-party",
+    "local-folder"
+]
+
+# Format configuration
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = true
+docstring-code-line-length = 80
+
+# Exclude patterns
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    ".reports",
+    "audit",
+    "cleanup",
+    "*.pyi",
+]

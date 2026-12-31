@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-bank-comm-out-p002",
+    "operationIdempotencyKey": "TEST-BANK-COMM-OUT-P002",
+    "operationDocId": "TEST-BANK-COMM-OUT-P002",
+    "inn": "900000000031",
+    "amount": 150.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Тариф за переводы",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "47423900000000000045"
+    },
+    "kbk": null
+  },
+  "description": "TC-BANK_COMMISSION_OUTGOING_4_7_1-P-002: Тариф за переводы",
+  "ruleName": "BANK_COMMISSION_OUTGOING_4_7_1",
+  "expected": {
+    "ruleName": "BANK_COMMISSION_OUTGOING_4_7_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 150.0
+      }
+    ]
+  }
+}

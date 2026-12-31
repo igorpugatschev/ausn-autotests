@@ -1,0 +1,29 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQUIRING-B4-004",
+    "traceId": "trace-acquiring-b4-004",
+    "inn": "900000000031",
+    "amount": 2400.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "80014",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Эквайринг, сумма 100р, ком.0.00р",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1-B-003: Граничный случай - нулевая комиссия 0.00р",
+  "ruleName": "ACQUIRING_INCOMING_4_4_1",
+  "expected": {
+    "ruleName": "ACQUIRING_INCOMING_4_4_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 2400.0
+      }
+    ]
+  }
+}

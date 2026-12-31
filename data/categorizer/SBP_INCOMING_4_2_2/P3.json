@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-sbp-in-p003",
+    "operationIdempotencyKey": "TEST-SBP-IN-P003",
+    "operationDocId": "TEST-SBP-IN-P003",
+    "inn": "900000000031",
+    "amount": 2000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Зачисление средств СБП mid12345 c2b зачислен id 67890",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Покупатель",
+      "inn": "900000000097",
+      "account": "30233900000000000045"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-SBP_INCOMING_4_2_2-P-003: СБП с c2b и mid",
+  "ruleName": "SBP_INCOMING_4_2_2",
+  "expected": {
+    "ruleName": "SBP_INCOMING_4_2_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 2000.0
+      }
+    ]
+  }
+}

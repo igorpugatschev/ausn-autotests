@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-corp-ref-b001",
+    "operationIdempotencyKey": "TEST-CORP-REF-B001",
+    "operationDocId": "TEST-CORP-REF-B001",
+    "inn": "900000000031",
+    "amount": 100.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-CORPORATE_CARD_REFUND_4_5_3-B-001: Минимальный счёт 30232",
+  "ruleName": "CORPORATE_CARD_REFUND_4_5_3",
+  "expected": {
+    "ruleName": "CORPORATE_CARD_REFUND_4_5_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 100.0
+      }
+    ]
+  }
+}

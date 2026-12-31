@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-gov-realty-p003",
+    "operationIdempotencyKey": "TEST-OUTGOING_GOV_REALTY_PURCHASE-P003",
+    "operationDocId": "TEST-OUTGOING_GOV_REALTY_PURCHASE-P003",
+    "inn": "900000000031",
+    "amount": 1500000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Приобретение нежилых помещений",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "МУП Город",
+      "inn": "9000000044",
+      "account": "03212643000000001999"
+    },
+    "kbk": "18211407020020000120"
+  },
+  "description": "TC-OUTGOING_GOV_REALTY_PURCHASE-P-003: Приобретение нежилого помещения",
+  "ruleName": "OUTGOING_GOV_REALTY_PURCHASE_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOV_REALTY_PURCHASE_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "taxBaseAmount": 1500000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-deposit-return-p001",
+    "operationIdempotencyKey": "TEST-DEPOSIT-RETURN-P001",
+    "operationDocId": "TEST-DEPOSIT-RETURN-P001",
+    "inn": "900000000031",
+    "amount": 30000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат задатка от контрагента",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Контрагент",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-DEPOSIT_RETURN-P-001: Earnest money deposit return incoming from counterparty",
+  "ruleName": "DEPOSIT_RETURN_INCOMING_4_18_6",
+  "expected": {
+    "ruleName": "DEPOSIT_RETURN_INCOMING_4_18_6",
+    "markupItems": [
+      {
+        "taxBaseCode": "4",
+        "categoryCode": null,
+        "taxBaseAmount": 30000.0
+      }
+    ]
+  }
+}

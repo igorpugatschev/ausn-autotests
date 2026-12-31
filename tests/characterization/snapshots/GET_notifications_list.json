@@ -1,0 +1,43 @@
+{
+  "content": [
+    {
+      "id": "e0ea63bd-fc53-47c6-abb5-7152f9e85943",
+      "sender": "ФНС России",
+      "title": "Тест Регресс 2",
+      "message": "БАНК Передает еще один пламенный привет.",
+      "status": "ACKNOWLEDGED"
+    },
+    {
+      "id": "8aed8347-c174-41f5-a083-3a99641ddf12",
+      "sender": "ФНС России",
+      "title": "Тест Регрес 1",
+      "message": "БАНК Передает пламенный привет.",
+      "status": "ACKNOWLEDGED"
+    },
+    {
+      "id": "119b6c7a-5000-44bc-8d37-8c7b107755f4",
+      "sender": "ФНС России",
+      "title": "Тест 2",
+      "message": "БАНК Передает еще один пламенный привет.",
+      "status": "ACKNOWLEDGED"
+    },
+    {
+      "id": "ffdd0388-a62f-462f-a149-7c56ea29adde",
+      "sender": "ФНС России",
+      "title": "Тест",
+      "message": "БАНК Передает пламенный привет.",
+      "status": "ACKNOWLEDGED"
+    },
+    {
+      "id": "8d2c7a3f-5e50-4b5f-b5d8-d0fdb4a61b0a",
+      "sender": "ФНС России",
+      "title": "Банк ExampleBank предоставлены полномочия",
+      "message": "Банк ExampleBank предоставлены полномочия на реализацию прав и обязанностей налогоплательщика.",
+      "status": "ACKNOWLEDGED"
+    }
+  ],
+  "currentPage": 0,
+  "pageSize": 5,
+  "totalPages": 2,
+  "totalItems": 7
+}

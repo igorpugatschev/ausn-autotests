@@ -1,0 +1,50 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "TAXES_FEES_DEDUCTIBLE_4_8_1-P5",
+    "traceId": "trace-taxes_fees_deductible_4_8_1-P5",
+    "operationIdempotencyKey": "TAX-P5-005",
+    "operationDocId": "TEST-001",
+    "operationId": "tax-fees-005",
+    "cashFlowDirection": "OUTGOING",
+    "docNo": "TEST-001",
+    "operationType": "01",
+    "accountNumber": "40802810000870003498",
+    "amount": 32500.0,
+    "foreignCurrencyAmount": null,
+    "kbk": null,
+    "creatorStatus": null,
+    "paymentPurpose": "Взнос на капитальный ремонт общего имущества МКД за январь 2026",
+    "drawDate": "2026-01-23",
+    "inn": "900000000031",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "03232810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Фонд капитального ремонта",
+      "inn": "9000000124",
+      "account": "40703810100000000123",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-TAXES_FEES_DEDUCTIBLE_4_8_1-P-005: Капремонт через account 03 без kbk",
+  "ruleName": "TAXES_FEES_DEDUCTIBLE_4_8_1",
+  "expected": {
+    "ruleName": "TAXES_FEES_DEDUCTIBLE_4_8_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 32500.0
+      }
+    ]
+  }
+}

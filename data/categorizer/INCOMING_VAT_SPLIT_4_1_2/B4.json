@@ -1,0 +1,43 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "VAT-SPLIT-P1-001",
+    "traceId": "trace-vat-split-p1-001",
+    "inn": "900000000031",
+    "amount": 2400.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "42001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата по договору услуг 1000р в т.ч. НДС 20% 166.67р",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО КЛИЕНТ",
+      "inn": "9000000055",
+      "kpp": "770000014",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-INCOMING_VAT_SPLIT_4_1_2-B-004: Boundary - все условия выполнены (счёт 407, есть маркер НДС)",
+  "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+  "expected": {
+    "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 400.0
+      },
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 2000.0
+      }
+    ]
+  }
+}

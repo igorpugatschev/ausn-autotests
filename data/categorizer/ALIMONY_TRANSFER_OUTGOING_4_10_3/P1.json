@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ALIMONY-4103-P1-001",
+    "traceId": "900000000031_ALIMONY-4103-P1-001",
+    "inn": "900000000031",
+    "amount": 15000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationIdempotencyKey": "ALIMONY-4103-P1-001",
+    "operationDocId": "ALIMONY-4103-P1-001",
+    "operationType": "01",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Перечисление алиментов на содержание ребенка",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов Тест Тестович",
+      "inn": "900000000031",
+      "account": "40702810000870003499",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Получатель алиментов",
+      "inn": "9000000002",
+      "account": "40817810000012345678",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-ALIMONY-4103-P-001: Алименты на счет 40817",
+  "ruleName": "ALIMONY_TRANSFER_OUTGOING_4_10_3",
+  "expected": {
+    "ruleName": "ALIMONY_TRANSFER_OUTGOING_4_10_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 15000.0
+      }
+    ]
+  }
+}

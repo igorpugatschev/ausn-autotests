@@ -1,0 +1,11 @@
+[
+  {
+    "source_file": "tests\\api\\test_uc13_14_employees.py",
+    "source_test": "TestUC1314Employees.Employees response time",
+    "kind": "http",
+    "reason": "unresolved_url_or_non_executable_request",
+    "url": "{{base_url}}<url>",
+    "test_data": null,
+    "description": "Источник pytest: `tests\\api\\test_uc13_14_employees.py` -> `TestUC1314Employees.test_employees_response_time`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc13_14_employees.py\",\n  \"source_test\": \"TestUC1314Employees.test_employees_response_time\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response_time_ms < 1000\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"<url>\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  },\n  \"extracted_test_data\": {\n    \"headers\": \"<_auth_headers(auth_token_ip)>\"\n  }\n}\n```"
+  }
+]

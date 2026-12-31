@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SIMPLE-INCOMING-P1-001",
+    "traceId": "trace-simple-incoming-p1-001",
+    "operationIdempotencyKey": "SIMPLE-B4-001",
+    "operationDocId": "60001",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "60001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": null,
+    "categorySource": "ACCOUNTING",
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_INCOMING-B-004: Поступление с null paymentPurpose (boundary)",
+  "ruleName": "SIMPLE_INCOMING",
+  "note": "SIMPLE_INCOMING - fallback rule, matching ANY INCOMING regardless of paymentPurpose",
+  "expected": {
+    "ruleName": "SIMPLE_INCOMING",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

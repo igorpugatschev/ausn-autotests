@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DEPOSIT-TRANSFER-P2-001",
+    "traceId": "trace-deposit-transfer-p2-001",
+    "inn": "900000000031",
+    "amount": 1000000.00,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "42107810000000000002",
+    "operationType": "17",
+    "docNo": "55002",
+    "chargeDate": "2026-01-24",
+    "drawDate": "2026-01-24",
+    "operationIdempotencyKey": "idem-deposit-transfer-p2-001",
+    "operationDocId": "doc-deposit-transfer-p2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Перевод между депозитными счетами",
+"categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "kpp": "770000007",
+      "account": "42107810500000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "42107810500000000003",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "markupItems": [
+      {
+        "taxBaseCode": "4"
+      }
+    ],
+    "ruleName": "DEPOSIT_TRANSFER_INCOMING_OUTGOING_NON_TAXABLE_4_13_1"
+  }
+}

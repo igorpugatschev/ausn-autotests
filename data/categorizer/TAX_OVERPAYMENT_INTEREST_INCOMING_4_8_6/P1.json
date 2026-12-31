@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-interest-p001",
+    "operationIdempotencyKey": "TEST-TAX-OVERPAYMENT-INTEREST-P001",
+    "operationDocId": "TEST-TAX-OVERPAYMENT-INTEREST-P001",
+    "inn": "900000000031",
+    "amount": 1250.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Проценты за несвоевременный возврат суммы излишне уплаченного налога",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИФНС",
+      "inn": "9000000100",
+      "account": "40102810000870003401"
+    },
+    "recipient": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": "18210501000011000510"
+  },
+  "description": "TC-TAX_OVERPAYMENT_INTEREST-P-001: Поступление процентов за несвоевременный возврат суммы излишне уплаченного налога",
+  "ruleName": "TAX_OVERPAYMENT_INTEREST_INCOMING_4_8_6",
+  "expected": {
+    "ruleName": "TAX_OVERPAYMENT_INTEREST_INCOMING_4_8_6",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 1250.0
+      }
+    ]
+  }
+}

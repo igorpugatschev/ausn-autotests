@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-gov-rent-p003",
+    "operationIdempotencyKey": "TEST-OUTGOING_GOV_RENT-P003",
+    "operationDocId": "TEST-OUTGOING_GOV_RENT-P003",
+    "inn": "900000000031",
+    "amount": 120000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата аренды земельного участка",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "АДМИНИСТРАЦИЯ",
+      "inn": "9000000042",
+      "account": "40702810000870003498"
+    },
+    "kbk": "18211204000000000112"
+  },
+  "description": "TC-OUTGOING_GOV_RENT-P-003: Аренда с KBK начинающимся с 11204",
+  "ruleName": "OUTGOING_GOV_RENT_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOV_RENT_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "taxBaseAmount": 120000.0
+      }
+    ]
+  }
+}

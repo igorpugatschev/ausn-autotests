@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-special-plus-r-b001",
+    "operationIdempotencyKey": "TEST-SPECIAL-PLUS-R-B001",
+    "operationDocId": "TEST-SPECIAL-PLUS-R-B001",
+    "inn": "900000000031",
+    "amount": 7500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "+Р+Р возврат товара",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Поставщик",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Покупатель",
+      "inn": "900000000096",
+      "account": "40702810100870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-SPECIAL_MARKUP_EXPENSE_REFUND_PLUS_R-B-001: Два маркера +Р+Р подряд",
+  "ruleName": "SPECIAL_MARKUP_EXPENSE_REFUND_PLUS_R",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_EXPENSE_REFUND_PLUS_R",
+    "markupItems": [
+      {
+        "taxBaseCode": "4",
+        "categoryCode": "0",
+        "taxBaseAmount": 7500.0
+      }
+    ]
+  }
+}

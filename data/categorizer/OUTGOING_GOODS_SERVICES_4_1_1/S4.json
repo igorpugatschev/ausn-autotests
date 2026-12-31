@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-S4-004",
+    "traceId": "trace-outgoing-gs-s4-004",
+    "operationIdempotencyKey": "OUT-S4-004",
+    "operationDocId": "90034",
+    "inn": "900000000031",
+    "amount": 85000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90034",
+    "chargeDate": "2026-02-10",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата по акту сверки взаиморасчетов",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО СПЕЦ4",
+      "inn": "9000000088",
+      "kpp": "770000049",
+      "account": "40802814800000021212",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-S-004: Оплата по акту сверки взаиморасчетов",
+  "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 85000.0
+      }
+    ]
+  }
+}

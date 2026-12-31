@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "NTB-4-8-2-5-P1-001",
+    "traceId": "trace-ntb-4-8-2-5-001",
+    "inn": "900000000031",
+    "amount": 100000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "TAX001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "01",
+    "paymentPurpose": "Страховые взносы на обязательное пенсионное страхование за декабрь 2025 года. КБК 18210202010061010160",
+    "kbk": "18210202010061010160",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИФНС России",
+      "inn": "9000000052",
+      "account": "03100643000000010000",
+      "bic": "004525988",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО"
+    }
+  },
+  "description": "TC-NOT_TAX_BASE_TAX_PAYMENT_4_8_2_5-P-004: Уплата страховых взносов на ОПС (дубликат Р3)",
+  "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_5",
+  "expected": {
+    "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_5",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 100000.0
+      }
+    ]
+  }
+}

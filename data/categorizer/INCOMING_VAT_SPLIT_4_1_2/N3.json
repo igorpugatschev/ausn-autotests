@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INCOMING_VAT_SPLIT_4_1_2-003",
+    "traceId": "trace-incoming_vat_split_4_1_2-003",
+    "inn": "900000000031",
+    "amount": 2400.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "42001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата по договору услуг 1000р в т.ч. НДС 20% 166.67р",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО КЛИЕНТ",
+      "inn": "9000000055",
+      "kpp": "770000014",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-INCOMING_VAT_SPLIT_4_1_2-N-003: Negative - cashFlowDirection=OUTGOING (не входящий)",
+  "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+  "expected": {
+    "ruleName": null,
+    "markupItems": []
+  }
+}

@@ -1,0 +1,22 @@
+﻿# EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4
+
+## Metadata
+| Field | Value |
+|-------|-------|
+| **DB ID** | 102 |
+| **Priority** | 5 |
+| **taxBaseCode** | 5 |
+| **categoryCode** | null |
+| **enabled** | true |
+| **FNS Section** | 4.10.4 |
+
+## Condition (SpEl)
+```
+cashFlowDirection.name == 'OUTGOING' and recipient != null and recipient.account != null and (recipient.account.startsWith('40817') or recipient.account.startsWith('47422') or recipient.account.startsWith('40820') or recipient.account.startsWith('40702') or recipient.account.startsWith('30232')) and paymentPurpose != null and ((paymentPurpose.containsAnyIgnoreCase('материальн') and paymentPurpose.containsAnyIgnoreCase('помощ')) or paymentPurpose.containsAnyIgnoreCase('матпомощ') or paymentPurpose.containsAnyIgnoreCase('мат.помощ') or paymentPurpose.containsAnyIgnoreCase('мат. помощь') or paymentPurpose.containsAnyIgnoreCase('прочие выплаты') or (paymentPurpose.containsAnyIgnoreCase('преми') and ((paymentPurpose.containsAnyIgnoreCase('спец') and paymentPurpose.containsAnyIgnoreCase('назнач')) or (paymentPurpose.containsAnyIgnoreCase('спец') and paymentPurpose.containsAnyIgnoreCase('фонд')) or (paymentPurpose.containsAnyIgnoreCase('поощрен') and paymentPurpose.containsAnyIgnoreCase('фонд')))) or (paymentPurpose.containsAnyIgnoreCase('дополн') and paymentPurpose.containsAnyIgnoreCase('отпуск')) or (((paymentPurpose.containsAnyIgnoreCase('надбавк') and paymentPurpose.containsAnyIgnoreCase('пенс')) or (paymentPurpose.containsAnyIgnoreCase('доплат') and paymentPurpose.containsAnyIgnoreCase('пенс'))) and !paymentPurpose.containsAnyIgnoreCase('компенсаци')) or ((paymentPurpose.containsAnyIgnoreCase('ветеран труда') or paymentPurpose.containsAnyIgnoreCase('ветерану труда')) and (paymentPurpose.containsAnyIgnoreCase('единовременное пособие') or paymentPurpose.containsAnyIgnoreCase('единовременного пособия') or paymentPurpose.containsAnyIgnoreCase('разовое пособие') or paymentPurpose.containsAnyIgnoreCase('разового пособия'))) or ((paymentPurpose.containsAnyIgnoreCase('дивиден') and paymentPurpose.containsAnyIgnoreCase('коллек')) or (paymentPurpose.containsAnyIgnoreCase('процент') and paymentPurpose.containsAnyIgnoreCase('коллек')) or (paymentPurpose.containsAnyIgnoreCase('доход') and paymentPurpose.containsAnyIgnoreCase('коллек')) or (paymentPurpose.containsAnyIgnoreCase('акци') and paymentPurpose.containsAnyIgnoreCase('коллек')) or (paymentPurpose.containsAnyIgnoreCase('вклад') and paymentPurpose.containsAnyIgnoreCase('коллек'))) or (paymentPurpose.containsAnyIgnoreCase('компенсаци') and ((paymentPurpose.containsAnyIgnoreCase('удорожания') and paymentPurpose.containsAnyIgnoreCase('питани')) or (paymentPurpose.containsAnyIgnoreCase('подорожания') and paymentPurpose.containsAnyIgnoreCase('питани')) or (paymentPurpose.containsAnyIgnoreCase('повышения цен') and paymentPurpose.containsAnyIgnoreCase('питани')) or (paymentPurpose.containsAnyIgnoreCase('роста цен') and paymentPurpose.containsAnyIgnoreCase('питани')))) or ((paymentPurpose.containsAnyIgnoreCase('вознагр') and paymentPurpose.containsAnyIgnoreCase('совет') and paymentPurpose.containsAnyIgnoreCase('директоров')) or (paymentPurpose.containsAnyIgnoreCase('выплат') and paymentPurpose.containsAnyIgnoreCase('совет') and paymentPurpose.containsAnyIgnoreCase('директоров'))) or paymentPurpose.containsAnyIgnoreCase('не в рамках трудового договора') or paymentPurpose.containsAnyIgnoreCase('не в рамках трудового контракта') or paymentPurpose.containsAnyIgnoreCase('вне рамок трудового договора') or paymentPurpose.containsAnyIgnoreCase('вне рамок трудового контракта') or paymentPurpose.containsAnyIgnoreCase('сверх условий трудового договора') or paymentPurpose.containsAnyIgnoreCase('сверх условий трудового контракта') or (paymentPurpose.containsAnyIgnoreCase('не предусмотрен') and paymentPurpose.containsAnyIgnoreCase('трудовым договором')) or (paymentPurpose.containsAnyIgnoreCase('не предусмотрен') and paymentPurpose.containsAnyIgnoreCase('трудовым контрактом')))
+```
+
+## Test Cases
+
+### Positive: TC-EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS-P-001
+**Input:** cashFlowDirection=OUTGOING, recipient.account="40817810800870003498", paymentPurpose="Материальная помощь к отпуску"
+**Expected:** ruleName="EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4", markupItems[0].taxBaseCode="5"

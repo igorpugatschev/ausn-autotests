@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-incoming-n003",
+    "operationIdempotencyKey": "TEST-LOAN-INCOMING-N003",
+    "operationDocId": "TEST-LOAN-INCOMING-N003",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат займа по договору",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Заемщик",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_INCOMING-N-003: Возврат займа - должен попасть в LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR",
+  "ruleName": "LOAN_INCOMING_4_11_4",
+  "expected": {
+    "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

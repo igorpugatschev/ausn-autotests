@@ -1,0 +1,62 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "incoming-business-001",
+    "traceId": "trace-incoming-business-001",
+    "inn": "9000000036",
+    "amount": "50000.00",
+    "docNo": "111",
+    "drawDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "ООО Покупатель",
+      "inn": "9000000040",
+      "corAccount": "30101810400000000225",
+      "account": "40702810900000000099",
+      "bic": "044525999",
+      "kpp": "770000010",
+      "bankName": "АО Банк"
+    },
+    "recipient": {
+      "name": "ООО Продавец",
+      "inn": "9000000036",
+      "corAccount": "30101810400000000225",
+      "account": "40702810900000000006",
+      "bic": "044525999",
+      "kpp": "770000010",
+      "bankName": "АО Банк"
+    },
+    "chargeDate": "2026-01-25",
+    "uin": null,
+    "paymentPurpose": "Оплата по счету №456 от 20.01.2026 за товары по договору №123",
+    "creatorStatus": null,
+    "kbk": null,
+    "oktmo": null,
+    "taxEvidence": null,
+    "taxPeriod": null,
+    "taxDocNumber": null,
+    "taxDocDate": null,
+    "accountNumber": "40702810900000000006",
+    "operationType": "S",
+    "cashFlowDirection": "INCOMING",
+    "categorySource": null,
+    "markupItems": null,
+    "operationIdempotencyKey": "incoming-business-001",
+    "operationDocId": "doc-incoming-business-001"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "INCOMING_FROM_BUSINESS_4_1_2",
+  "expected": {
+    "ruleName": "INCOMING_FROM_BUSINESS_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": 1,
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0,
+        "foreignCurrencyAmount": null
+      }
+    ]
+  }
+}

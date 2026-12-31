@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "inn": "900000000031",
+    "amount": 100000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "TEST-001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Тестовый платёж",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ООО Тестовый контрагент",
+      "inn": "9000000051",
+      "account": "40702810000000001234",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "id": "SPECIAL_MARKUP_NON_TAXABLE_PLUS_N-N3",
+    "traceId": "trace-special_markup_non_taxable_plus_n-N3"
+  },
+  "description": "TC-SPECIAL_MARKUP_NON_TAXABLE_PLUS_N-N-003: Без маркера +Н+",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

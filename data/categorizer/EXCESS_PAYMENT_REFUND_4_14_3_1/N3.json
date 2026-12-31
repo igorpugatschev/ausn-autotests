@@ -1,0 +1,32 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "EXCESS_PAYMENT_REFUND_4_14_3_1-003",
+    "traceId": "trace-excess_payment_refund_4_14_3_1-003",
+    "inn": "900000000031",
+    "amount": 8500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "ER1001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "kbk": "18210301000012100110",
+    "paymentPurpose": "18210301000012100110 возврат пеней по налогу на прибыль",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "УФК ПО МОСКОВСКОЙ ОБЛАСТИ",
+      "inn": "9000000046",
+      "account": "03100643000000017500",
+      "bic": "044525001",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-EXCESS_REFUND_1-N-003: Negative - paymentPurpose has 'возврат' but NOT '78 нк рф'",
+  "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_1",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

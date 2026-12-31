@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "partial-v-out-n003",
+    "operationIdempotencyKey": "PARTIAL-V-OUT-N003",
+    "operationDocId": "PARTIAL-V-OUT-N003",
+    "inn": "900000000031",
+    "amount": 600.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат товара +В300.00+ и возврат услуг +В200.00+",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Покупатель",
+      "inn": "9000000100",
+      "account": "40802810000870003498"
+    }
+  },
+  "description": "N3: Два маркера В в назначении — правило не должно применяться",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [{"taxBaseCode": "3", "categoryCode": null, "taxBaseAmount": 600.0}]
+  }
+}

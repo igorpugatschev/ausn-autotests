@@ -1,0 +1,34 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "partial-b-in-n002",
+    "operationIdempotencyKey": "PARTIAL-B-IN-N002",
+    "operationDocId": "PARTIAL-B-IN-N002",
+    "inn": "900000000031",
+    "amount": 100.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Получение заработной платы Б150.00+",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Работодатель",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40802810000870003498"
+    },
+    "kbk": null
+  },
+  "description": "N2: Сумма в кодировке > суммы операции - правило не должно применяться",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [{"taxBaseCode": "1", "categoryCode": null, "taxBaseAmount": 100.0}]
+  }
+}

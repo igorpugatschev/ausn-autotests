@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-N4-004",
+    "traceId": "trace-outgoing-gs-n4-004",
+    "operationIdempotencyKey": "OUT-N4-004",
+    "operationDocId": "90019",
+    "inn": "900000000031",
+    "amount": 80000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90019",
+    "chargeDate": "2026-01-26",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Лизинговый платеж",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО ЛИЗИНГ",
+      "inn": "9000000073",
+      "kpp": "770000034",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-N-004: Лизинговый платеж (negative - contains лизинг)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

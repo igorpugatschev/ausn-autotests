@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SECURITY_GUARANTEE_REFUND_INCOMING_4_18_5-003",
+    "traceId": "trace-security_guarantee_refund_incoming_4_18_5-003",
+    "inn": "900000000031",
+    "amount": 200000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "SGR001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "возврат залога по договору аренды №А-01 от 01.01.2025",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО АРЕНДОДАТЕЛЬ",
+      "inn": "9000000032",
+      "account": "40702810000000001001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-GUARANTEE_REFUND-N-003: возврат залога по договору аренды (аренда - не госзакупка)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

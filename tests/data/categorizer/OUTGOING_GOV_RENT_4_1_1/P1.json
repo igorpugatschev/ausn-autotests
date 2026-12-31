@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-gov-rent-p001",
+    "operationIdempotencyKey": "TEST-GOV-RENT-P001",
+    "operationDocId": "TEST-GOV-RENT-P001",
+    "inn": "9000000100",
+    "amount": 80000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-22",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Арендная плата за помещение",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Комитет имущества",
+      "inn": "9000000041",
+      "account": "03212610000000001845"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOV_RENT_4_1_1-P-001: Оплата аренды госимущества",
+  "ruleName": "OUTGOING_GOV_RENT_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOV_RENT_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 80000.0
+      }
+    ]
+  }
+}

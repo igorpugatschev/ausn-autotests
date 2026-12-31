@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-gov-realty-b003",
+    "operationIdempotencyKey": "TEST-OUTGOING_GOV_REALTY_PURCHASE-B003",
+    "operationDocId": "TEST-OUTGOING_GOV_REALTY_PURCHASE-B003",
+    "inn": "900000000031",
+    "amount": 200000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Платеж за имущество",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "АДМИНИСТРАЦИЯ",
+      "inn": "9000000042",
+      "account": "03212643000000001845"
+    },
+    "kbk": "18211507020020000120"
+  },
+  "description": "TC-OUTGOING_GOV_REALTY_PURCHASE-B-003: KBK=18211507020020000120 — substring(3,6)='115' (НЕ 114)",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "taxBaseAmount": 200000.0
+      }
+    ]
+  }
+}

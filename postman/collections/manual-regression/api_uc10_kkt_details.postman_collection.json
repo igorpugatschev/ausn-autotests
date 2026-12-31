@@ -1,0 +1,750 @@
+{
+  "info": {
+    "_postman_id": "manual-test_uc10_kkt_details",
+    "name": "AUSN Manual Regression - UC10 KKT DETAILS",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestUC10KktRequest",
+      "item": [
+        {
+          "name": "Kkt request success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktRequest.test_kkt_request_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktRequest.test_kkt_request_success\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"data_prep\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in [200, 201, 409]\",\n    \"'status' in body or ('result' in body and 'status' in body['result'][0])\",\n    \"'message' in body\",\n    \"'requestId' in first_result or 'reportId' in first_result\",\n    \"'requestId' in body or 'reportId' in body\",\n    \"model.status in ['NEW', 'PROCESSING', 'PENDING', 'SUCCESS', 'COMPLETED', 'ERROR']\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"begin_date\": \"<date(today.year, today.month, 1).isoformat()>\",\n    \"end_date\": \"<last_day.isoformat()>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"<date(today.year, today.month, 1).isoformat()>\",\n  \"endDate\": \"<last_day.isoformat()>\",\n  \"kktRegId\": \"0000000000000001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Kkt request no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktRequest.test_kkt_request_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktRequest.test_kkt_request_no_auth\",\n  \"fixtures_or_variables\": [\n    \"data_prep\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"begin_date\": \"{{begin_date}}\",\n    \"end_date\": \"{{end_date}}\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{begin_date}}\",\n  \"endDate\": \"{{end_date}}\",\n  \"kktRegId\": \"0000000000000001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Kkt request validation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktRequest.test_kkt_request_validation`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktRequest.test_kkt_request_validation\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"data_prep\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400\n  ],\n  \"expected_assertions\": [\n    \"response_no_date_from.status_code == 400\",\n    \"response_no_date_to.status_code == 400\",\n    \"response_no_rn_kkt.status_code == 400\",\n    \"response_invalid_date.status_code == 400\",\n    \"response_invalid_range.status_code == 400\",\n    \"response_invalid_rn.status_code == 400\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"begin_date\": \"{{begin_date}}\",\n    \"end_date\": \"{{end_date}}\",\n    \"response_no_date_from\": \"<http_client.post(url=url, headers=auth_headers, json={'endDate': end_date, 'rnKkt': '0000000000000001'})>\",\n    \"response_no_date_to\": \"<http_client.post(url=url, headers=auth_headers, json={'startDate': begin_date, 'rnKkt': '0000000000000001'})>\",\n    \"response_invalid_date\": \"<http_client.post(url=url, headers=auth_headers, json={'startDate': 'invalid', 'endDate': end_date, 'kktRegId': '0000000000000001'})>\",\n    \"response_invalid_range\": \"<http_client.post(url=url, headers=auth_headers, json={'startDate': '2099-01-01', 'endDate': '2020-01-01', 'kktRegId': '0000000000000001'})>\",\n    \"response_invalid_rn\": \"<http_client.post(url=url, headers=auth_headers, json={'startDate': begin_date, 'endDate': end_date, 'kktRegId': '123'})>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"endDate\": \"{{end_date}}\",\n  \"rnKkt\": \"0000000000000001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestUC10KktReports",
+      "item": [
+        {
+          "name": "Kkt reports list success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktReports.test_kkt_reports_list_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktReports.test_kkt_reports_list_success\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"isinstance(body['content'], list)\",\n    \"model.currentPage == 0\",\n    \"model.pageSize == 20\",\n    \"field in body\",\n    \"'reportId' in report or 'requestId' in report\",\n    \"'status' in report\",\n    \"report['status'] in ['SUCCESS', 'PROCESSING', 'ERROR', 'COMPLETED', 'NEW']\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": \"<auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Kkt reports filter by status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktReports.test_kkt_reports_filter_by_status`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktReports.test_kkt_reports_filter_by_status\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response_success.status_code == 200\",\n    \"response_processing.status_code == 200\",\n    \"response_error.status_code == 200\",\n    \"response_invalid.status_code in [200, 400]\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": \"<auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"response_invalid\": \"<http_client.get(url=url, headers=auth_headers, params=params)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Kkt reports filter by period rn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktReports.test_kkt_reports_filter_by_period_rn`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktReports.test_kkt_reports_filter_by_period_rn\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"data_prep\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400\n  ],\n  \"expected_assertions\": [\n    \"response_by_period.status_code == 200\",\n    \"response_by_rn.status_code == 200\",\n    \"response_combined.status_code == 200\",\n    \"response_invalid_date.status_code == 400\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": \"<auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"begin_date\": \"{{begin_date}}\",\n    \"end_date\": \"{{end_date}}\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"response_invalid_date\": \"<http_client.get(url=url, headers=auth_headers, params=params)>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestUC10KktDetails",
+      "item": [
+        {
+          "name": "Kkt check details success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=1&status=SUCCESS",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktDetails.test_kkt_check_details_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktDetails.test_kkt_check_details_success\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404\n  ],\n  \"expected_assertions\": [\n    \"'reportId' in body or 'requestId' in body\",\n    \"'checks' in body\",\n    \"isinstance(body['checks'], list)\",\n    \"isinstance(check['amount'], (int, float))\",\n    \"check['amount'] >= 0\",\n    \"field in check\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 1,\n      \"status\": \"SUCCESS\"\n    },\n    \"body\": null,\n    \"headers\": \"<auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"report_id\": \"<list_body['content'][0].get('reportId') or list_body['content'][0].get('requestId')>\",\n    \"body\": \"<details_response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestUC10KktDuplicateRequests",
+      "item": [
+        {
+          "name": "Duplicate request returns existing or 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktDuplicateRequests.test_duplicate_request_returns_existing_or_409`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktDuplicateRequests.test_duplicate_request_returns_existing_or_409\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"data_prep\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    409\n  ],\n  \"expected_assertions\": [\n    \"True\",\n    \"True\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"begin_date\": \"{{begin_date}}\",\n    \"end_date\": \"{{end_date}}\",\n    \"request_id_1\": \"<body1.get('requestId') or body1.get('reportId')>\",\n    \"request_id_2\": \"<body2.get('requestId') or body2.get('reportId')>\",\n    \"status1\": \"<details1.get('status')>\",\n    \"status2\": \"<details2.get('status')>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"{{begin_date}}\",\n  \"endDate\": \"{{end_date}}\",\n  \"kktRegId\": \"0004832870023998\",\n  \"isPeriodWithinSingleCalendarMonth\": true,\n  \"operationTaxBaseCode\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Different requests create separate records",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktDuplicateRequests.test_different_requests_create_separate_records`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktDuplicateRequests.test_different_requests_create_separate_records\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"data_prep\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response1.status_code in [200, 201, 409]\",\n    \"response2.status_code in [200, 201, 409]\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"begin_date_1\": \"<date(today.year, today.month, 1).isoformat()>\",\n    \"end_date_1\": \"<last_day.isoformat()>\",\n    \"begin_date_2\": \"<date(today.year, today.month - 1, 1).isoformat()>\",\n    \"end_date_2\": \"<last_day_prev.isoformat()>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startDate\": \"<date(today.year, today.month, 1).isoformat()>\",\n  \"endDate\": \"<last_day.isoformat()>\",\n  \"kktRegId\": \"0004832870023998\",\n  \"isPeriodWithinSingleCalendarMonth\": true,\n  \"operationTaxBaseCode\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestUC10KktDateValidation",
+      "item": [
+        {
+          "name": "Kkt document date not null",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=50&status=COMPLETED",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktDateValidation.test_kkt_document_date_not_null`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktDateValidation.test_kkt_document_date_not_null\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"checked_documents > 0\",\n    \"model.date.lower() != 'null'\",\n    \"model.date.strip() != ''\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 50,\n      \"status\": \"COMPLETED\"\n    },\n    \"body\": null,\n    \"headers\": \"<auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"report_id\": \"<report.get('reportId') or report.get('requestId')>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Kkt document date iso format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=50&status=COMPLETED",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktDateValidation.test_kkt_document_date_iso_format`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktDateValidation.test_kkt_document_date_iso_format\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"len(invalid_dates) == 0\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 50,\n      \"status\": \"COMPLETED\"\n    },\n    \"body\": null,\n    \"headers\": \"<auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"valid_dates\": {\n      \"with_seconds\": 0,\n      \"without_seconds\": 0\n    },\n    \"invalid_dates\": [],\n    \"report_id\": \"<report.get('reportId') or report.get('requestId')>\",\n    \"date_str\": \"<doc.get('date', '')>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Kkt request does not stuck in processing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=100",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktDateValidation.test_kkt_request_does_not_stuck_in_processing`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktDateValidation.test_kkt_request_does_not_stuck_in_processing\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"len(stuck_requests) == 0\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 100\n    },\n    \"body\": null,\n    \"headers\": \"<auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"status\": \"<req.get('status', '')>\",\n    \"request_id\": \"<req.get('requestId', 'unknown')>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Kkt document date iso8601 format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=50&status=COMPLETED",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktDateValidation.test_kkt_document_date_iso8601_format`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktDateValidation.test_kkt_document_date_iso8601_format\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"len(invalid_dates) == 0\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 50,\n      \"status\": \"COMPLETED\"\n    },\n    \"body\": null,\n    \"headers\": \"<auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"invalid_dates\": [],\n    \"request_id\": \"<report.get('requestId') or report.get('reportId')>\",\n    \"date_str\": \"<doc.get('date')>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Kkt document list structure",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=50&status=COMPLETED",
+            "description": "Источник pytest: `tests\\api\\test_uc10_kkt_details.py` -> `TestUC10KktDateValidation.test_kkt_document_list_structure`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc10_kkt_details.py\",\n  \"source_test\": \"TestUC10KktDateValidation.test_kkt_document_list_structure\",\n  \"fixtures_or_variables\": [\n    \"auth_headers\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"len(docs_with_missing_fields) == 0\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/kkt-detalization\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 50,\n      \"status\": \"COMPLETED\"\n    },\n    \"body\": null,\n    \"headers\": \"<auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"request_id\": \"<report.get('requestId') or report.get('reportId')>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

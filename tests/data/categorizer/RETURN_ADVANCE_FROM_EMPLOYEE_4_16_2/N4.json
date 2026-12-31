@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "RETURN_ADVANCE_FROM_EMPLOYEE_4_16_2-004",
+    "traceId": "trace-return_advance_from_employee_4_16_2-004",
+    "inn": "900000000031",
+    "amount": 5950.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "RA001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": null,
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИВАНОВ ИВАН ИВАНОВИЧ",
+      "inn": "900000000009",
+      "account": "40817810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    }
+  },
+  "description": "TC-RETURN_ADVANCE-N-004: paymentPurpose is null - should NOT match rule",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 5950.0
+      }
+    ]
+  }
+}

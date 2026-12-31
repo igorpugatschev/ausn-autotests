@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-cash-p001",
+    "operationIdempotencyKey": "TEST-CASH-WITHDRAWAL-P001",
+    "operationDocId": "TEST-CASH-WITHDRAWAL-P001",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Выдача наличных денег в банкомате",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000100",
+      "account": "20202810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-CASH_WITHDRAWAL-P-001: Снятие наличных средств со счета в банкомате",
+  "ruleName": "CASH_WITHDRAWAL_4_9_1",
+  "expected": {
+    "ruleName": "CASH_WITHDRAWAL_4_9_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 10000.0
+      }
+    ]
+  }
+}

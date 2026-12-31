@@ -1,0 +1,14 @@
+{
+  "id": "565e1292-d8ae-4767-a3dc-3a10301806b3",
+  "lastName": "Новый",
+  "firstName": "ФАСАД",
+  "patronymic": "ИВАНОВИЧ",
+  "birthDate": "1994-01-01",
+  "gender": "MALE",
+  "snils": "12312312312",
+  "inn": "312312412312",
+  "citizenshipId": "48e8604a-e0b6-41a3-a517-57f5e63ef164",
+  "documentTypeId": "fdad36a4-cc9d-4f9b-a31b-2b187b5c8f17",
+  "documentSeriesNumber": "12345678910",
+  "specialStatus": true
+}

@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-P9-009",
+    "traceId": "trace-outgoing-gs-p9-009",
+    "operationIdempotencyKey": "OUT-P9-009",
+    "operationDocId": "90009",
+    "inn": "900000000031",
+    "amount": 60000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90009",
+    "chargeDate": "2026-01-30",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Счёт на оплату товаров №111",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО КОММЕРЦ",
+      "inn": "9000000063",
+      "kpp": "770000024",
+      "account": "40802811800000006666",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-P-009: Счёт на оплату товаров",
+  "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 60000.0
+      }
+    ]
+  }
+}

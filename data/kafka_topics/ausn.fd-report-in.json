@@ -1,0 +1,158 @@
+{
+  "metadata": {
+    "topic": "ausn.fd-report-in",
+    "description": "Запрос детализации ККТ — тестовые сценарии для батч-раннера",
+    "direction": "in",
+    "version": "1.0",
+    "created": "2026-03-26",
+    "message_count": 5
+  },
+  "scenarios": [
+    {
+      "test_key": "P01",
+      "test_name": "Успешный запрос детализации — базовый сценарий",
+      "description": "Запрос детализации за полный месяц (январь) для ИП",
+      "request": {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "inn": "900000000031",
+        "dateFrom": "2025-01-01",
+        "dateTo": "2025-01-31",
+        "kktRegId": "0001234567891234",
+        "operationTaxBaseCode": null
+      },
+      "expected": {
+        "documentsCount": 3,
+        "documentList": [
+          {
+            "fdNum": "123",
+            "fnNum": "9999999901234567",
+            "kktRegId": "0001234567891234",
+            "date": "2025-01-05T14:30:00",
+            "sum": 1500.00,
+            "taxBaseAmount": 1200.00
+          },
+          {
+            "fdNum": "124",
+            "fnNum": "9999999901234567",
+            "kktRegId": "0001234567891234",
+            "date": "2025-01-10T09:15:00",
+            "sum": 2500.00,
+            "taxBaseAmount": 2000.00
+          },
+          {
+            "fdNum": "125",
+            "fnNum": "9999999901234567",
+            "kktRegId": "0001234567891234",
+            "date": "2025-01-15T16:45:00",
+            "sum": 800.00,
+            "taxBaseAmount": 650.00
+          }
+        ],
+        "refusalToAccept": null
+      }
+    },
+    {
+      "test_key": "P02",
+      "test_name": "Успешный запрос детализации — ЮЛ",
+      "description": "Запрос детализации за неделю для ЮЛ",
+      "request": {
+        "id": "660f9511-f3ac-52e5-b827-557766551111",
+        "inn": "9000000027",
+        "dateFrom": "2025-02-01",
+        "dateTo": "2025-02-07",
+        "kktRegId": "0009876543219876",
+        "operationTaxBaseCode": null
+      },
+      "expected": {
+        "documentsCount": 2,
+        "documentList": [
+          {
+            "fdNum": "201",
+            "fnNum": "9999999909876543",
+            "kktRegId": "0009876543219876",
+            "date": "2025-02-03T11:20:00",
+            "sum": 3000.00,
+            "taxBaseAmount": 2500.00
+          },
+          {
+            "fdNum": "202",
+            "fnNum": "9999999909876543",
+            "kktRegId": "0009876543219876",
+            "date": "2025-02-05T15:45:00",
+            "sum": 1500.00,
+            "taxBaseAmount": 1200.00
+          }
+        ],
+        "refusalToAccept": null
+      }
+    },
+    {
+      "test_key": "N01",
+      "test_name": "Ошибка ФНС — отказ валидации (INVALID_PERIOD)",
+      "description": "ФНС возвращает ошибку валидации периода",
+      "request": {
+        "id": "770a0622-g4bd-63f6-c938-668877662222",
+        "inn": "900000000031",
+        "dateFrom": "2025-01-01",
+        "dateTo": "2025-01-31",
+        "kktRegId": "0001234567891234",
+        "operationTaxBaseCode": null
+      },
+      "expected": {
+        "documentsCount": 0,
+        "documentList": null,
+        "refusalToAccept": [
+          {
+            "code": "INVALID_PERIOD",
+            "description": "Запрошенный период превышает допустимый лимит"
+          }
+        ]
+      }
+    },
+    {
+      "test_key": "N02",
+      "test_name": "Ошибка ФНС — нет данных (NO_DATA_AVAILABLE)",
+      "description": "ФНС возвращает пустой результат (нет чеков за период)",
+      "request": {
+        "id": "880b1733-h5ce-74g7-d049-779988773333",
+        "inn": "900000000031",
+        "dateFrom": "2025-03-01",
+        "dateTo": "2025-03-31",
+        "kktRegId": "0001234567891234",
+        "operationTaxBaseCode": null
+      },
+      "expected": {
+        "documentsCount": 0,
+        "documentList": [],
+        "refusalToAccept": null
+      }
+    },
+    {
+      "test_key": "B01",
+      "test_name": "Граничный тест — минимальный период (1 день)",
+      "description": "Запрос детализации за один день",
+      "request": {
+        "id": "990c2844-i6df-85h8-e150-880099884444",
+        "inn": "900000000031",
+        "dateFrom": "2025-01-15",
+        "dateTo": "2025-01-15",
+        "kktRegId": "0001234567891234",
+        "operationTaxBaseCode": null
+      },
+      "expected": {
+        "documentsCount": 1,
+        "documentList": [
+          {
+            "fdNum": "301",
+            "fnNum": "9999999901234567",
+            "kktRegId": "0001234567891234",
+            "date": "2025-01-15T12:00:00",
+            "sum": 500.00,
+            "taxBaseAmount": 400.00
+          }
+        ],
+        "refusalToAccept": null
+      }
+    }
+  ]
+}

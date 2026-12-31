@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "topic": "ausn.change-tax-regime-in",
+    "description": "Source-driven change tax regime cases",
+    "direction": "in",
+    "message_count": 2
+  },
+  "messages": [
+    {
+      "test_key": "TC-CTR-LIVE-DB",
+      "test_name": "Valid request creates a correlated core process",
+      "case_mode": "live_db",
+      "message": {
+        "type": "CHANGE_TAX_REGIME_REQUEST",
+        "body": {
+          "id": "change-tax-regime-request",
+          "inn": "900000000031",
+          "ipInformation": null,
+          "ulInformation": null,
+          "updateRequestDate": "2026-07-14T00:00:00Z",
+          "taxObject": "INCOME",
+          "dateUpdateType": "NEXT_YEAR"
+        }
+      }
+    },
+    {
+      "test_key": "TC-CTR-CONTRACT-DATE-TYPE",
+      "test_name": "Unsupported dateUpdateType is rejected locally",
+      "case_mode": "contract_invalid",
+      "expected_validation_error": "dateUpdateType must be IMMEDIATELY or NEXT_YEAR",
+      "message": {
+        "type": "CHANGE_TAX_REGIME_REQUEST",
+        "body": {
+          "id": "invalid-change-tax-regime-request",
+          "inn": "900000000031",
+          "ipInformation": null,
+          "ulInformation": null,
+          "updateRequestDate": "2026-07-14T00:00:00Z",
+          "taxObject": "INCOME",
+          "dateUpdateType": "CURRENT_MONTH"
+        }
+      }
+    }
+  ]
+}

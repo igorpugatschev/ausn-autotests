@@ -1,0 +1,38 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DEPOSIT_INTEREST_INCOMING_4_13_2_LE-002",
+    "traceId": "trace-deposit_interest_incoming_4_13_2_le-002",
+    "inn": "9000000027",
+    "amount": 35000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000000000001",
+    "docNo": "DLE001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "начисление вознаграждения по депозиту за март 2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "47426810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ООО ОРГАНИЗАЦИЯ",
+      "inn": "9000000027",
+      "account": "40702810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-DEPOSIT_INTEREST_LE-N-002: Recipient INN 10 digits but paymentPurpose not match",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

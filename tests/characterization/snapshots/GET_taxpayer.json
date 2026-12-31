@@ -1,0 +1,13 @@
+{
+  "inn": "900000000031",
+  "lastName": "ОТВАЖИВАЮЩИЙ",
+  "firstName": "ПЕРВОИСТОЧНИК",
+  "patronymic": "СОКРАТОВИЧ",
+  "name": "ОТВАЖИВАЮЩИЙ ПЕРВОИСТОЧНИК СОКРАТОВИЧ",
+  "registrationTime": "2026-01-22",
+  "oktmo": "45000000",
+  "taxObject": "INCOME",
+  "permissions": [
+    "TAXES"
+  ]
+}

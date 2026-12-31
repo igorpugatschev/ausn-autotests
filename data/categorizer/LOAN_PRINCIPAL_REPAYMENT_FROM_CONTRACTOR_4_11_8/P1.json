@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-p008",
+    "operationIdempotencyKey": "TEST-LOAN-PRINCIPAL-REPAY-FROM-CONTRACTOR-P001",
+    "operationDocId": "TEST-LOAN-PRINCIPAL-REPAY-FROM-CONTRACTOR-P001",
+    "inn": "900000000031",
+    "amount": 100000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат займа от контрагента",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Контрагент",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR-P-001: Возврат тела займа контрагентом",
+  "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+  "expected": {
+    "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 100000.0
+      }
+    ]
+  }
+}

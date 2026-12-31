@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "GRAT-IN-P3-003",
+    "traceId": "trace-grat-in-p3-003",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "GR003",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "финансовая помощь на развитие производства март 2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО МАТЕРИНСКАЯ КОМПАНИЯ",
+      "inn": "9000000034",
+      "account": "40702810000000003003",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-GRATUITOUS_RECEIPT_INCOMING_4_20_2-P-003: Финансовая помощь от учредителя",
+  "ruleName": "GRATUITOUS_RECEIPT_INCOMING_4_20_2",
+  "expected": {
+    "ruleName": "GRATUITOUS_RECEIPT_INCOMING_4_20_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

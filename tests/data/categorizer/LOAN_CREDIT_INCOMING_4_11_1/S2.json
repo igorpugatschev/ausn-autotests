@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-CR-P1-001",
+    "traceId": "trace-loan-cr-p1-001",
+    "inn": "900000000031",
+    "amount": 2000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "LC001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "выдача кредита по договору №К-2026-001 от 18.03.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "45206810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-LOAN_CREDIT_INCOMING-S-002: account 45206 (специальный)",
+  "ruleName": "LOAN_CREDIT_INCOMING_4_11_1",
+  "expected": {
+    "ruleName": "LOAN_CREDIT_INCOMING_4_11_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 2000000.0
+      }
+    ]
+  }
+}

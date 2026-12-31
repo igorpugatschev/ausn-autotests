@@ -1,0 +1,35 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-P002",
+    "traceId": "LOAN-P002-TRACE",
+    "operationDocId": "LOAN-P002",
+    "operationIdempotencyKey": "LOAN-P002-KEY",
+    "inn": "900000000031",
+    "amount": 2000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000000000001",
+    "operationType": "17",
+    "chargeDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "paymentPurpose": "заем уплата процентов",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Контрагент",
+      "inn": "900000000095",
+      "account": "40702810000000054321"
+    },
+    "recipient": {
+      "name": "Тест",
+      "inn": "900000000031",
+      "account": "40802810000000000001"
+    },
+    "kbk": null
+  },
+  "description": "LOAN_INTEREST_FROM_CONTRACTOR_INCOMING_4_11_9 - contains заем and уплата процентов, date=2026-01-25",
+  "ruleName": "LOAN_INTEREST_FROM_CONTRACTOR_INCOMING_4_11_9",
+  "expected": {
+    "ruleName": "LOAN_INTEREST_FROM_CONTRACTOR_INCOMING_4_11_9",
+    "markupItems": [{"taxBaseCode": "1", "categoryCode": null, "taxBaseAmount": 2000.0}]
+  }
+}

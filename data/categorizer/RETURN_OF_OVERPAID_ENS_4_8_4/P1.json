@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ens-p001",
+    "operationIdempotencyKey": "TEST-RETURN-OF-OVERPAID-ENS-P001",
+    "operationDocId": "TEST-RETURN-OF-OVERPAID-ENS-P001",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "90000000000004567890 возврат по ст. 78 НК РФ",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИФНС",
+      "inn": "9000000100",
+      "account": "40102810000870003401"
+    },
+    "recipient": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": "18201061201010000510"
+  },
+  "description": "TC-RETURN_OF_OVERPAID_ENS-P-001: Возврат переплаты ЕНС по ст. 78 НК РФ",
+  "ruleName": "RETURN_OF_OVERPAID_ENS_4_8_4",
+  "expected": {
+    "ruleName": "RETURN_OF_OVERPAID_ENS_4_8_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

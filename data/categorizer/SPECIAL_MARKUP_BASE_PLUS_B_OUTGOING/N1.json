@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-special-plus-b-out-n001",
+    "operationIdempotencyKey": "TEST-SPECIAL-PLUS-B-OUT-N001",
+    "operationDocId": "TEST-SPECIAL-PLUS-B-OUT-N001",
+    "inn": "900000000031",
+    "amount": 30000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Поступление +Б+",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Покупатель",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Продавец",
+      "inn": "900000000096",
+      "account": "40702810100870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-SPECIAL_MARKUP_BASE_PLUS_B_OUTGOING-N-001: +Б+ но INCOMING (должен fallbark)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

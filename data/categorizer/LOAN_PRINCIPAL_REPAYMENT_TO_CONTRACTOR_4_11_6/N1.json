@@ -1,0 +1,33 @@
+{
+  "description": "TC-LOAN_PRINCIPAL_REPAYMENT_TO_CONTRACTOR-P-001-N: Negative - INCOMING direction fails rule",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "input": {
+    "type": "OPERATION",
+    "body": {
+      "id": "LOAN_PRINCIPAL_REPAYMENT_TO_CONTRACTOR_4_11_6-001",
+      "traceId": "trace-loan_principal_repayment_to_contractor_4_11_6-001",
+      "inn": "900000000031",
+      "amount": 1000000.0,
+      "cashFlowDirection": "INCOMING",
+      "accountNumber": "40802810000870003498",
+      "docNo": "LRC001",
+      "chargeDate": "2026-01-23",
+      "currencyCode": "RUB",
+      "operationType": "06",
+      "paymentPurpose": "возврат займа по договору №З-001 от 01.02.2026",
+      "categorySource": "ACCOUNTING",
+      "recipient": {
+        "name": "ООО ЗАЙМОДАВЕЦ",
+        "inn": "9000000032",
+        "account": "40702810000000001001",
+        "bic": "044525225",
+        "bankName": "ПАО СБЕРБАНК",
+        "corAccount": "30101810400000000225"
+      }
+    }
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": [{"taxBaseCode": null, "categoryCode": null}]
+  }
+}

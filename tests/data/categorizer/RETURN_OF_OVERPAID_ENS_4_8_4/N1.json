@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ENS-RETURN-N1-001",
+    "traceId": "trace-ens-return-n1-001",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "docNo": "56010",
+    "chargeDate": "2026-01-26",
+    "drawDate": "2026-01-26",
+    "operationIdempotencyKey": "idem-ens-return-n1-001",
+    "operationDocId": "doc-ens-return-n1-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата за товары",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО КОНТРАГЕНТ",
+      "inn": "9000000055",
+      "kpp": "770000014",
+      "account": "40802810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-RETURN_OF_OVERPAID_ENS-N-001: Оплата за товары без признаков возврата",
+  "ruleName": "RETURN_OF_OVERPAID_ENS_4_8_4",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

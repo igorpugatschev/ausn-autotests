@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-out-goods-p001",
+    "operationIdempotencyKey": "TEST-OUT-GOODS-P001",
+    "operationDocId": "TEST-OUT-GOODS-P001",
+    "inn": "9000000100",
+    "amount": 35000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-05",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата за товар по договору поставки",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Поставщик",
+      "inn": "9000000094",
+      "account": "40702810000123456789"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-P-001: Оплата товаров/услуг российскому контрагенту",
+  "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 35000.0
+      }
+    ]
+  }
+}

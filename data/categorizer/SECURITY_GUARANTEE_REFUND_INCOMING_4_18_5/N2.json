@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SGR-IN-N2-002",
+    "traceId": "trace-sgr-in-n2-002",
+    "inn": "900000000031",
+    "amount": 200000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "SGR102",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "получение залога от контрагента",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО КОНТРАГЕНТ",
+      "inn": "9000000037",
+      "account": "40702810000000012012",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-GUARANTEE_REFUND-N-002: получение залога (не возврат)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

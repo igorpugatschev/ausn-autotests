@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-pkausn-1792-47422-tariff-uppercase",
+    "operationIdempotencyKey": "TEST-PKAUSN-1792-47422-TARIFF-UPPERCASE",
+    "operationDocId": "TEST-PKAUSN-1792-47422-TARIFF-UPPERCASE",
+    "inn": "900000000031",
+    "amount": 1792.02,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Списание по ТАРИФУ банка",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "47422810000000100699"
+    },
+    "kbk": null
+  },
+  "description": "PKAUSN-1792: тариф в верхнем регистре на счёт 47422",
+  "ruleName": "BANK_COMMISSION_OUTGOING_4_7_1",
+  "expected": {
+    "ruleName": "BANK_COMMISSION_OUTGOING_4_7_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 1792.02
+      }
+    ]
+  }
+}

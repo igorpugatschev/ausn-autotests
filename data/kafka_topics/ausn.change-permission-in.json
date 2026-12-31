@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "topic": "ausn.change-permission-in",
+    "description": "Запрос на изменение группы прав банка",
+    "direction": "in",
+    "message_count": 1
+  },
+  "messages": [
+    {
+      "test_key": "PKAUSN-T13",
+      "test_name": "CHANGE_PERMISSIONS_REQUEST",
+      "message": {
+        "type": "CHANGE_PERMISSIONS_REQUEST",
+        "body": {
+          "inn": "900000000031",
+          "permission": "AGGREGATES",
+          "id": "e2af838d-c062-45fb-9a7b-239058104452"
+        }
+      },
+      "expected_response_topic": "ausn.change-permission-out",
+      "expected_response": {
+        "type": "CHANGE_PERMISSIONS_STATUS",
+        "body": {
+          "id": "e2af838d-c062-45fb-9a7b-239058104452",
+          "result": "COMPLETED",
+          "inn": "900000000031",
+          "permission": "AGGREGATES",
+          "processingTime": "2025-04-08"
+        }
+      },
+      "taxpayer_source": "active-taxpayers.json"
+    }
+  ]
+}

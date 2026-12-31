@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-sbp-out-p002",
+    "operationIdempotencyKey": "TEST-SBP-OUT-P002",
+    "operationDocId": "TEST-SBP-OUT-P002",
+    "inn": "900000000031",
+    "amount": 500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "QR-оплата по счёту через СБП",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Магазин",
+      "inn": "900000000098",
+      "account": "30232900000012499999"
+    },
+    "kbk": null
+  },
+  "description": "TC-SBP_OUTGOING_4_2_1-P-002: QR-платеж через СБП",
+  "ruleName": "SBP_OUTGOING_4_2_1",
+  "expected": {
+    "ruleName": "SBP_OUTGOING_4_2_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 500.0
+      }
+    ]
+  }
+}

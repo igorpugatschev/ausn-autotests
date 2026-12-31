@@ -1,0 +1,21 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "FOREIGN-GOODS-N3-003",
+    "traceId": "trace-foreign-goods-n3-003",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "59008",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "USD",
+    "operationType": "17",
+    "paymentPurpose": "Payment for invoice №123",
+    "categorySource": "ACCOUNTING",
+    "recipientSwift": "CITIUSX0"
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

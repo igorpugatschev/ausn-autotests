@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-contract-breach-2-p001",
+    "operationIdempotencyKey": "TEST-CONTRACT-BREACH-2-P001",
+    "operationDocId": "TEST-CONTRACT-BREACH-2-P001",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Штраф по государственному контракту №123",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Заказчик",
+      "inn": "9000000051",
+      "account": "03900000000000045678"
+    },
+    "kbk": "18211607010010000130"
+  },
+  "description": "TC-CONTRACT_BREACH_2-P-001: Contractual breach penalty on state contract with KBK 1160701",
+  "ruleName": "CONTRACTUAL_OR_DEBT_OBLIGATIONS_BREACH_PAYMENTS_4_14_2_2",
+  "expected": {
+    "ruleName": "CONTRACTUAL_OR_DEBT_OBLIGATIONS_BREACH_PAYMENTS_4_14_2_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

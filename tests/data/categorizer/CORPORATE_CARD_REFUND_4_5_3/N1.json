@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-corp-ref-n001",
+    "operationIdempotencyKey": "TEST-CORP-REF-N001",
+    "operationDocId": "TEST-CORP-REF-N001",
+    "inn": "900000000031",
+    "amount": 4500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат по карте",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232900000000000045"
+    },
+    "kbk": null
+  },
+  "description": "TC-CORPORATE_CARD_REFUND_4_5_3-N-001: OUTGOING вместо INCOMING",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

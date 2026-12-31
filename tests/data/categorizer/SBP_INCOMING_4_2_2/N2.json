@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-sbp-in-n002",
+    "operationIdempotencyKey": "TEST-SBP-IN-N002",
+    "operationDocId": "TEST-SBP-IN-N002",
+    "inn": "900000000031",
+    "amount": 1500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Поступление СБП",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Клиент",
+      "inn": "900000000098",
+      "account": "40722810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-SBP_INCOMING_4_2_2-N-002: СБП но счёт не 30233",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

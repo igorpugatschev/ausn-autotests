@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-special-plus-b-out-b001",
+    "operationIdempotencyKey": "TEST-SPECIAL-PLUS-B-OUT-B001",
+    "operationDocId": "TEST-SPECIAL-PLUS-B-OUT-B001",
+    "inn": "900000000031",
+    "amount": 20000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "+Б+Б оплата",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Продавец",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Поставщик",
+      "inn": "900000000096",
+      "account": "40702810100870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-SPECIAL_MARKUP_BASE_PLUS_B_OUTGOING-B-001: +Б+Б два маркера",
+  "ruleName": "SPECIAL_MARKUP_BASE_PLUS_B_OUTGOING",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_BASE_PLUS_B_OUTGOING",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 20000.0
+      }
+    ]
+  }
+}

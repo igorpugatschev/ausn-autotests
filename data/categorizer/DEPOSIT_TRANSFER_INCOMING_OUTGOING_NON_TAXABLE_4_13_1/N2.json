@@ -1,0 +1,43 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DEPOSIT-TRANSFER-N2-001",
+    "traceId": "trace-deposit-transfer-n2-001",
+    "inn": "9000000027",
+    "amount": 500000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810200000000002",
+    "operationType": "17",
+    "docNo": "55011",
+    "chargeDate": "2026-01-27",
+    "drawDate": "2026-01-27",
+    "operationIdempotencyKey": "idem-deposit-transfer-n2-001",
+    "operationDocId": "doc-deposit-transfer-n2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата за услуги",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "АРЕНДОДАТЕЛЬ",
+      "inn": "9000000056",
+      "kpp": "770000015",
+      "account": "42302810200000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "Общество с ограниченной ответственностью \"Отделенный страж\"",
+      "inn": "9000000027",
+      "account": "40702810200000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "N2: recipient.account not in 42301-42307 list → FALLBACK",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "markupItems": [],
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

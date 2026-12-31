@@ -1,0 +1,27 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-IN-N1-001",
+    "traceId": "trace-loan-in-n1-001",
+    "inn": "900000000031",
+    "amount": 10000.00,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "docNo": "51004",
+    "chargeDate": "2026-01-26",
+    "drawDate": "2026-01-26",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат займа",
+    "categorySource": "ACCOUNTING",
+    "recipient": {
+      "name": "ООО КОНТРАГЕНТ",
+      "inn": "9000000055",
+      "account": "40702810000000001234"
+    }
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

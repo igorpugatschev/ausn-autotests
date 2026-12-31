@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "c3d4e5f6-a7b8-9012-cdef-090000000021",
+    "traceId": "trace-taxes_fees_refund_485",
+    "inn": "900000000031",
+    "amount": "500000.45",
+    "drawDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "УФК по г. Москве (ФНС России)",
+      "inn": "9000000092",
+      "account": "03100643000000017300",
+      "bic": "044525000",
+      "bankName": "ГУ Банка России по ЦФО"
+    },
+    "recipient": {
+      "name": "ООО Котельники",
+      "inn": "900000000031",
+      "account": "40702810100000054321",
+      "bic": "044525225",
+      "bankName": "ПАО Сбербанк"
+    },
+    "chargeDate": null,
+    "paymentPurpose": "90000000000004567890 Возврат излишне уплаченного налога по заявлению №123 от 01.03.2026",
+    "kbk": "15310401000011000110",
+    "accountNumber": "40702810100000054321",
+    "operationType": "C",
+    "cashFlowDirection": "Incoming",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "TAXES_FEES_REFUND_4_8_5",
+  "expected": {
+    "ruleName": "TAXES_FEES_REFUND_4_8_5",
+    "markupItems": [
+      {
+        "taxBaseCode": 4,
+        "taxBaseAmount": 500000.45
+      }
+    ]
+  }
+}

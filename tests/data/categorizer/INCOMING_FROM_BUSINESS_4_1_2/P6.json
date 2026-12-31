@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-BUS-P6-006",
+    "traceId": "trace-inc-bus-p6-006",
+    "inn": "900000000031",
+    "amount": 200000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "41006",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата по счёту",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ТОРГ",
+      "inn": "9000000119",
+      "kpp": "770000056",
+      "account": "60311810000000004567",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "ruleName": "INCOMING_FROM_BUSINESS_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 200000.0
+      }
+    ]
+  },
+  "description": "TC-INCOMING_FROM_BUSINESS_4_1_2-P6",
+  "ruleName": "INCOMING_FROM_BUSINESS_4_1_2"
+}

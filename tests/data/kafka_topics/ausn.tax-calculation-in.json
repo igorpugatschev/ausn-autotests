@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "topic": "ausn.tax-calculation-in",
+    "description": "Запрос расчёта налоговой базы",
+    "direction": "in",
+    "message_count": 1
+  },
+  "messages": [
+    {
+      "test_key": "PKAUSN-T8",
+      "test_name": "TAX_CALCULATION_REQUEST",
+      "message": {
+        "type": "TAX_CALCULATION_REQUEST",
+        "body": {
+          "inn": "900000000008",
+          "yearFrom": 2024,
+          "monthFrom": 12,
+          "yearTo": 2025,
+          "monthTo": 3
+        }
+      },
+      "expected_response_topic": "ausn.tax-calculation-out",
+      "taxpayer_source": "taxpayersItems.json"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "corp-card-refund-001",
+    "traceId": "trace-corp-card-refund-001",
+    "inn": "9000000034",
+    "amount": "5000.00",
+    "docNo": "666",
+    "drawDate": "2026-01-22",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "ПАО Сбербанк",
+      "inn": "9000000051",
+      "corAccount": "30101810400000000225",
+      "account": "30232810500000012345",
+      "bic": "044525225",
+      "kpp": "770000052",
+      "bankName": "ПАО Сбербанк"
+    },
+    "recipient": {
+      "name": "ООО Компания",
+      "inn": "9000000034",
+      "corAccount": "30101810400000000225",
+      "account": "40702810900000000003",
+      "bic": "044525999",
+      "kpp": "770000010",
+      "bankName": "АО Банк"
+    },
+    "chargeDate": "2026-01-22",
+    "uin": null,
+    "paymentPurpose": "Возврат по операции с картой *1234 от 20.01.2026",
+    "creatorStatus": null,
+    "kbk": null,
+    "oktmo": null,
+    "taxEvidence": null,
+    "taxPeriod": null,
+    "taxDocNumber": null,
+    "taxDocDate": null,
+    "accountNumber": "40702810900000000003",
+    "operationType": "CARD",
+    "cashFlowDirection": "INCOMING",
+    "categorySource": null,
+    "markupItems": null,
+    "operationIdempotencyKey": "corp-card-refund-001",
+    "operationDocId": "doc-corp-card-refund-001"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "CORPORATE_CARD_REFUND_4_5_3",
+  "expected": {
+    "ruleName": "CORPORATE_CARD_REFUND_4_5_3",
+    "markupItems": [
+      {
+        "taxBaseCode": 5,
+        "categoryCode": null,
+        "taxBaseAmount": 5000.0,
+        "foreignCurrencyAmount": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-hlynov-cash-withdrawal-n001",
+    "traceId": "trace-hlynov-cash-withdrawal-n001",
+    "operationIdempotencyKey": "TEST-HLYNOV-CASH-WITHDRAWAL-N001",
+    "operationDocId": "TEST-HLYNOV-CASH-WITHDRAWAL-DOC-N001",
+    "docNo": "HLYNOV-CASH-N001",
+    "inn": "900000000031",
+    "amount": 1250.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100000020001",
+    "operationType": "17",
+    "chargeDate": "2026-01-24",
+    "drawDate": "2026-01-24",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Комиссия за снятие наличных в чужом банкомате по операции клиента",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Налогоплательщик",
+      "inn": "900000000031",
+      "account": "40702810100000020001"
+    },
+    "recipient": {
+      "name": "ООО Получатель",
+      "inn": "9000000049",
+      "account": "40702810100000099999"
+    },
+    "kbk": null
+  },
+  "description": "N1: валидная фраза, но счет получателя не начинается с 30232",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

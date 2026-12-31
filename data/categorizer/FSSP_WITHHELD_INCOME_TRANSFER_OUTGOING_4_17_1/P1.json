@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "FSSP-4715-P1-001",
+    "traceId": "900000000031_FSSP-4715-P1-001",
+    "inn": "900000000031",
+    "amount": 3500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationIdempotencyKey": "FSSP-4715-P1-001",
+    "operationDocId": "FSSP-4715-P1-001",
+    "operationType": "01",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Удержание из заработной платы работника в счет оплаты",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов Тест Тестович",
+      "inn": "900000000031",
+      "account": "40702810000870003499",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "УФК по Нижегородской области (ЦЕНТРАЛЬНОЕ РОСП)",
+      "inn": "9000000005",
+      "account": "03212643000000013228",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-FSSP-4715-P-001: Удержание из заработной платы (operationType=01)",
+  "ruleName": "FSSP_WITHHELD_INCOME_TRANSFER_OUTGOING_4_17_1",
+  "expected": {
+    "ruleName": "FSSP_WITHHELD_INCOME_TRANSFER_OUTGOING_4_17_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 3500.0
+      }
+    ]
+  }
+}

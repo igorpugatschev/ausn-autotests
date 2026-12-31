@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "RFB-1-4-N8-008",
+    "traceId": "trace-rfb-1-4-n8-008",
+    "inn": "900000000031",
+    "amount": 10500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "B4108",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "Штраф по государственному контракту №456",
+    "categorySource": "ACCOUNTING",
+    "kbk": "18811601010016000140",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИФНС России",
+      "inn": "9000000052",
+      "account": "03100643000000010000",
+      "bic": "004525988",
+      "bankName": "ГУ БАНКА РОССИИПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-RF_BUDGET_4-N-008: paymentPurpose contains 'контракт' - rule not matched",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-pkausn-1792-47422-payment-only",
+    "operationIdempotencyKey": "TEST-PKAUSN-1792-47422-PAYMENT-ONLY",
+    "operationDocId": "TEST-PKAUSN-1792-47422-PAYMENT-ONLY",
+    "inn": "900000000031",
+    "amount": 1792.04,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Платеж за май",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "47422810000000100699"
+    },
+    "kbk": null
+  },
+  "description": "PKAUSN-1792: маркер платежа без комиссии или тарифа",
+  "ruleName": null,
+  "expected": {
+    "ruleName": null
+  }
+}

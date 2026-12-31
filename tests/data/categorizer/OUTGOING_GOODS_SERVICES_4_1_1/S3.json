@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-S3-003",
+    "traceId": "trace-outgoing-gs-s3-003",
+    "operationIdempotencyKey": "OUT-S3-003",
+    "operationDocId": "90033",
+    "inn": "900000000031",
+    "amount": 75000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90033",
+    "chargeDate": "2026-02-09",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Счёт-фактура на оплату товаров",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО СПЕЦ3",
+      "inn": "9000000087",
+      "kpp": "770000048",
+      "account": "40802814600000020202",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-S-003: Счёт-фактура на оплату товаров",
+  "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 75000.0
+      }
+    ]
+  }
+}

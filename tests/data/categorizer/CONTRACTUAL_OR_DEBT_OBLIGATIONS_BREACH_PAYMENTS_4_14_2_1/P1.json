@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-contract-breach-1-p001",
+    "operationIdempotencyKey": "TEST-CONTRACT-BREACH-1-P001",
+    "operationDocId": "TEST-CONTRACT-BREACH-1-P001",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Штраф за нарушение договора поставки",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Поставщик",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-CONTRACT_BREACH_1-P-001: Contractual breach penalty to non-government counterparty",
+  "ruleName": "CONTRACTUAL_OR_DEBT_OBLIGATIONS_BREACH_PAYMENTS_4_14_2_1",
+  "expected": {
+    "ruleName": "CONTRACTUAL_OR_DEBT_OBLIGATIONS_BREACH_PAYMENTS_4_14_2_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 10000.0
+      }
+    ]
+  }
+}

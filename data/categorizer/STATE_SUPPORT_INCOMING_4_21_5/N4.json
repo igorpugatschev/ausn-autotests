@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "STATE-SUP-N4-004",
+    "traceId": "trace-state-sup-n4-004",
+    "inn": "900000000031",
+    "amount": 1000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "SS104",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "субсидия целевое финансирование инвестиционного проекта",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "УФК",
+      "inn": "9000000046",
+      "account": "03100643000000017514",
+      "bic": "044525001",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-STATE_SUPPORT_INCOMING_4_21_5-N-004: Исключение - целевое финансирование",
+  "ruleName": "STATE_SUPPORT_INCOMING_4_21_5",
+  "expected": {
+    "ruleName": null,
+    "markupItems": []
+  }
+}

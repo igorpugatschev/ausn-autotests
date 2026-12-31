@@ -1,0 +1,29 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "GOV-RENT-N3-003",
+    "traceId": "trace-gov-rent-n3-003",
+    "inn": "900000000031",
+    "amount": 30000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "57008",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Аренда государственного имущества",
+    "categorySource": "ACCOUNTING",
+    "kbk": "18211105012010000120"
+  },
+  "description": "TC-OUTGOING_GOV_RENT_4_1_1-N-001: INCOMING cashFlow - should not match OUTGOING_GOV_RENT_4_1_1",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "taxBaseAmount": 30000.0
+      }
+    ]
+  }
+}

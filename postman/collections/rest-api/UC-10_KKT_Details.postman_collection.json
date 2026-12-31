@@ -1,0 +1,551 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-10-kkt-details",
+    "name": "UC-10_KKT_Details",
+    "description": "REST API тесты для UC-10_KKT_Details",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "TC-UC-10_01: Запрос детализации ККТ - успешное создание",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 202 Accepted', () => pm.response.to.have.status(202));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('requestId');",
+                  "  pm.expect(j).to.have.property('status');",
+                  "  pm.expect(j).to.have.property('message');",
+                  "});",
+                  "pm.test('Статус PROCESSING', () => pm.expect(pm.response.json().status).to.equal('PROCESSING'));",
+                  "pm.test('requestId UUID формат', () => {",
+                  "  const id = pm.response.json().requestId;",
+                  "  pm.expect(id).to.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);",
+                  "  pm.environment.set('kkt_request_id', id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"dateFrom\": \"2025-01-01\", \"dateTo\": \"2025-12-31\", \"rnKkt\": \"0000000000000001\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/kkt-detalization/request",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-10_02: Получение списка отчетов ККТ - успешный сценарий",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('content');",
+                  "  pm.expect(j).to.have.property('currentPage');",
+                  "  pm.expect(j).to.have.property('pageSize');",
+                  "  pm.expect(j).to.have.property('totalPages');",
+                  "  pm.expect(j).to.have.property('totalItems');",
+                  "});",
+                  "pm.test('content - массив', () => pm.expect(pm.response.json().content).to.be.an('array'));",
+                  "pm.test('Структура элементов', () => {",
+                  "  const c = pm.response.json().content;",
+                  "  if (c && c.length > 0) {",
+                  "    const item = c[0];",
+                  "    pm.expect(item).to.have.any.keys('requestId', 'kktRegId', 'name', 'status', 'requestSentDate', 'requestCompleteDate');",
+                  "    pm.expect(['SUCCESS', 'PROCESSING', 'ERROR']).to.include(item.status);",
+                  "    // Сохраняем requestId для использования в TC-UC-10_03",
+                  "    pm.environment.set('requestId', item.requestId);",
+                  "    console.log('requestId сохранён:', item.requestId);",
+                  "  } else {",
+                  "    console.warn('Список отчетов ККТ пуст - requestId не сохранён');",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/kkt-detalization?page=0&pageSize=20",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-10_03: Получение детализации чеков из отчета ККТ",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Проверка наличия переменной requestId",
+                  "const requestId = pm.environment.get('requestId');",
+                  "if (!requestId) {",
+                  "  console.error('requestId не найден! Запустите сначала TC-UC-10_02 для получения списка отчетов ККТ.');",
+                  "  // Пробуем получить первый requestId из списка отчетов",
+                  "  pm.sendRequest({",
+                  "    url: pm.environment.get('base_url') + '/api/v1/kkt-detalization?page=0&pageSize=1',",
+                  "    method: 'GET',",
+                  "    header: {",
+                  "      'Accept': 'application/json',",
+                  "      'Authorization': pm.environment.get('auth_token_registered_ip')",
+                  "    }",
+                  "  }, function (err, res) {",
+                  "    if (err) {",
+                  "      console.error('Ошибка получения списка ККТ:', err);",
+                  "    } else if (res.code === 200) {",
+                  "      const json = res.json();",
+                  "      if (json.content && json.content.length > 0) {",
+                  "        pm.environment.set('requestId', json.content[0].requestId);",
+                  "        console.log('requestId получен автоматически:', json.content[0].requestId);",
+                  "      } else {",
+                  "        console.error('Список отчетов ККТ пуст');",
+                  "      }",
+                  "    } else {",
+                  "      console.error('Ошибка получения списка ККТ:', res.code, res.reason);",
+                  "    }",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('reportKKT');",
+                  "  pm.expect(j.reportKKT).to.have.property('requestId');",
+                  "  pm.expect(j.reportKKT).to.have.property('name');",
+                  "  pm.expect(j.reportKKT).to.have.property('documentList');",
+                  "});",
+                  "pm.test('documentList - массив', () => pm.expect(pm.response.json().reportKKT.documentList).to.be.an('array'));",
+                  "pm.test('Структура документов (если есть)', () => {",
+                  "  const docs = pm.response.json().reportKKT.documentList;",
+                  "  if (docs && docs.length > 0) {",
+                  "    const doc = docs[0];",
+                  "    pm.expect(doc).to.have.any.keys('fdNumber', 'fnNumber', 'rnKkt', 'fiscalDateTime', 'amount', 'taxBase');",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/kkt-detalization/{{requestId}}/details",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-10_04: Фильтрация отчетов ККТ по статусу - SUCCESS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Все отчеты со статусом SUCCESS', () => {",
+                  "  const content = pm.response.json().content;",
+                  "  content.forEach(item => pm.expect(item.status).to.equal('SUCCESS'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/kkt-detalization?status=SUCCESS&page=0&pageSize=20",
+              "query": [
+                {
+                  "key": "status",
+                  "value": "SUCCESS"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-10_05: Фильтрация отчетов ККТ по периоду и РН ККТ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Фильтрация по периоду', () => {",
+                  "  const content = pm.response.json().content;",
+                  "  const dateFrom = new Date('2025-01-01');",
+                  "  const dateTo = new Date('2025-12-31');",
+                  "  content.forEach(item => {",
+                  "    const createdAt = new Date(item.createdAt);",
+                  "    pm.expect(createdAt >= dateFrom && createdAt <= dateTo).to.be.true;",
+                  "  });",
+                  "});",
+                  "pm.test('Фильтрация по РН ККТ', () => {",
+                  "  const content = pm.response.json().content;",
+                  "  content.forEach(item => pm.expect(item.rnKkt).to.equal('0000000000000001'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/kkt-detalization?dateFrom=2025-01-01&dateTo=2025-12-31&rnKkt=0000000000000001&page=0&pageSize=20",
+              "query": [
+                {
+                  "key": "dateFrom",
+                  "value": "2025-01-01"
+                },
+                {
+                  "key": "dateTo",
+                  "value": "2025-12-31"
+                },
+                {
+                  "key": "rnKkt",
+                  "value": "0000000000000001"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /kkt-detalization - Список запросов детализации",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/kkt-detalization",
+              "query": []
+            },
+            "description": "Получение списка запросов на детализацию ККТ"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Ответ содержит список\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('content');\n    pm.expect(jsonData.content).to.be.an('array');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /kkt-detalization/{requestId} - Детали запроса",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/kkt-detalization/{{request_id}}",
+              "query": []
+            },
+            "description": "Получение запроса на детализацию по ID"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Ответ содержит детали запроса\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('id');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /kkt-detalization - Запрос детализации ККТ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/kkt-detalization",
+              "query": []
+            },
+            "description": "Создание нового запроса на детализацию чеков",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rnKkt\": \"0000000000000001\", \"dateFrom\": \"2026-01-01\", \"dateTo\": \"2026-01-31\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 201\", function () {\n    pm.response.to.have.status(201);\n});\n\npm.test(\"Запрос создан\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('id');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "TC-UC-10_06: Запрос детализации ККТ - без авторизации",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401 Unauthorized', () => pm.response.to.have.status(401));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Тело ошибки', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.any.keys('code', 'message', 'error');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"dateFrom\": \"2025-01-01\", \"dateTo\": \"2025-12-31\", \"rnKkt\": \"0000000000000001\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/kkt-detalization/request",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-10_07: Запрос детализации ККТ - валидация полей",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Структура ошибки', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.any.keys('code', 'message', 'errors', 'validation');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"dateFrom\": \"invalid-date\", \"rnKkt\": \"123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/kkt-detalization/request",
+              "query": []
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

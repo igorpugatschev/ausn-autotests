@@ -1,0 +1,720 @@
+# front-module database schema
+## Tables (48 total)
+
+### applicable_tax_objects
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | character varying |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### application_history
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| fns_app_id | uuid |
+| application_id | uuid |
+| type | character varying |
+| direction | character varying |
+| data | jsonb |
+| created_at | timestamp with time zone |
+
+### applications
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| inn | character varying |
+| request_status | character varying |
+| application_type | character varying |
+| ul_information_id | uuid |
+| ip_information_id | uuid |
+| request | jsonb |
+| response | jsonb |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+| taxpayer_id | uuid |
+
+### applications_ip_information
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| inn | character varying |
+| last_name | character varying |
+| first_name | character varying |
+| patronymic | character varying |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+
+### applications_ul_information
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| organization_name | character varying |
+| kpp | character varying |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+| inn | character varying |
+
+### balance_accounts
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| tax_charge_id | bigint |
+| tax_period_month | integer |
+| tax_period_year | integer |
+| amount | numeric |
+| effective_tax_type | character varying |
+| tax_base_amount | numeric |
+| tax_rate_value | numeric |
+| object_tax_amount | numeric |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### bank_info
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| name | character varying |
+| inn | character varying |
+| phone | character varying |
+| email | character varying |
+| address | character varying |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+
+### bank_rights_groups
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | text |
+| info_rights | jsonb |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### categorized_buffer_operation
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| trace_id | character varying |
+| operation_id | character varying |
+| status | character varying |
+| status_message | text |
+| category_source | character varying |
+| markup_items | jsonb |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+| amount | numeric |
+| draw_date | date |
+| charge_date | date |
+
+### citizenships
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+| alpha2 | character varying |
+| alpha3 | character varying |
+| name_short | character varying |
+| name_full | character varying |
+
+### date_update_types
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | character varying |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+| code_int | integer |
+
+### deduction_codes
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | text |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### deductions_info
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| employee_income_info_id | uuid |
+| code | character varying |
+| amount | numeric |
+
+### document_types
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | character varying |
+| document_number_label | character varying |
+| document_number_pattern | character varying |
+| document_number_placeholder | character varying |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### employee_income_info
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| pit_report_employee_id | uuid |
+| payment_calculation_month | smallint |
+| payment_calculation_year | smallint |
+| payment_code | character varying |
+| payment_amount | numeric |
+| avans_plat_fix | numeric |
+| nomer_uved | character varying |
+| data_uved | character varying |
+| no_uved | character varying |
+| calculated_tax_amount | numeric |
+| withhold_tax_amount | numeric |
+| paid_tax_amount | numeric |
+
+### employees
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| last_name | character varying |
+| first_name | character varying |
+| patronymic | character varying |
+| birth_date | date |
+| gender | character varying |
+| snils | character varying |
+| inn | character varying |
+| citizenship_id | uuid |
+| document_type_id | uuid |
+| document_series_number | character varying |
+| phone | character varying |
+| email | character varying |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+| special_status | character varying |
+| deleted | boolean |
+
+### ens_balances
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| balance | numeric |
+| taxpayer_id | uuid |
+| change_date | timestamp without time zone |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### ens_requisites
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| field101 | text |
+| field8 | text |
+| field102 | text |
+| field61 | text |
+| field103 | text |
+| field13 | text |
+| field14 | text |
+| field15 | text |
+| field16 | text |
+| field17 | text |
+| field22 | text |
+| field24 | text |
+| field104 | text |
+| field105 | text |
+| field106 | text |
+| field107 | text |
+| field108 | text |
+| field109 | text |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### flyway_schema_history
+| column_name | data_type |
+|-------------|-----------|
+| installed_rank | integer |
+| version | character varying |
+| description | character varying |
+| type | character varying |
+| script | character varying |
+| checksum | integer |
+| installed_by | character varying |
+| installed_on | timestamp without time zone |
+| execution_time | integer |
+| success | boolean |
+
+### frontend_feature_flags
+| column_name | data_type |
+|-------------|-----------|
+| id | bigint |
+| inn | character varying |
+| ff_key | character varying |
+| ff_value | text |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+
+### help_items
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| question | text |
+| answer | text |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+| sort_order | integer |
+
+### income_sum_reports
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| year | integer |
+| month | integer |
+| total_income_bank_sum | numeric |
+| total_income_kkt_sum | numeric |
+| total_expense_bank_sum | numeric |
+| total_expense_kkt_sum | numeric |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### integrator_errors
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | text |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### kkt_detalization_documents
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| kkt_detalization_id | uuid |
+| fiscal_document_number | character varying |
+| fiscal_storage_number | character varying |
+| kkt_reg_id | character varying |
+| date_time | timestamp without time zone |
+| sum | numeric |
+| tax_base_amount | numeric |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### kkt_detalization_requests
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| request_uid | uuid |
+| name | text |
+| operation_taxbase_code | character varying |
+| kkt_reg_id | character varying |
+| start_date | date |
+| end_date | date |
+| status | character varying |
+| refusal_to_accept | text |
+| request_sent_date | timestamp without time zone |
+| request_complete_date | timestamp without time zone |
+| documents_count | bigint |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### markup_items
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| type | character varying |
+| operation_id | uuid |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### notifications
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| sender | character varying |
+| status | character varying |
+| title | text |
+| message | text |
+| received_at | timestamp with time zone |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+| external_id | character varying |
+| type | character varying |
+
+### operation_side
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| name | character varying |
+| inn | character varying |
+| cor_account | character varying |
+| account | character varying |
+| bic | character varying |
+| kpp | character varying |
+| bank_name | character varying |
+| is_recipient | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### operations
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| trace_id | character varying |
+| taxpayer_id | uuid |
+| operation_id | character varying |
+| doc_no | character varying |
+| amount | numeric |
+| payment_purpose | text |
+| category_source | character varying |
+| draw_date | date |
+| charge_date | date |
+| account_number | character varying |
+| status_message | text |
+| cash_flow_direction | character varying |
+| currency_code | character varying |
+| exchange_rate | numeric |
+| foreign_currency_amount | numeric |
+| uin | character varying |
+| creator_status | character varying |
+| kbk | character varying |
+| oktmo | character varying |
+| tax_evidence | character varying |
+| tax_period | character varying |
+| tax_doc_number | character varying |
+| tax_doc_date | character varying |
+| cancel_status_message | text |
+| payer_id | uuid |
+| recipient_id | uuid |
+| status | character varying |
+| cancel_status | character varying |
+| cancel_status_updated_at | timestamp without time zone |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+| operation_type | character varying |
+| integrator_errors | jsonb |
+
+### operations_to_reprocess
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| operation_id | uuid |
+| reason | character varying |
+| sent_status | character varying |
+| created_at | timestamp without time zone |
+
+### oss_balances
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| amount | numeric |
+| date | timestamp without time zone |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### oss_requisites
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| field5_payment_type | text |
+| payer_inn | text |
+| payer_kpp | text |
+| payer_name | text |
+| recipient_inn | text |
+| recipient_kpp | text |
+| recipient | text |
+| recipient_account | text |
+| recipient_bank_bik | text |
+| recipient_bank_account | text |
+| recipient_bank | text |
+| operation_type | text |
+| payment_order | text |
+| payment_purpose | text |
+| payer_status | text |
+| kbk | text |
+| oktmo | text |
+| field106_payment_reason | text |
+| field107_payment_reason | text |
+| field110_payment_type | text |
+| field108_document_number | text |
+| field109_document_date | text |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### payment_codes
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | text |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### payment_deduction_rules
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| payment_code_id | uuid |
+| deduction_code_id | uuid |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### pit_report_annulments
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| report_id | uuid |
+| status | text |
+| refusal_to_accept | jsonb |
+| created_at | timestamp without time zone |
+| sent_at | timestamp without time zone |
+| result_received_at | timestamp without time zone |
+| closed_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### pit_report_employees
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| pit_report_id | uuid |
+| employee_id | uuid |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+
+### pit_reports
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| name | character varying |
+| last_modified_date | timestamp with time zone |
+| bank_operation_id | character varying |
+| payment_date | date |
+| amount | numeric |
+| calculated_tax_amount | numeric |
+| status | character varying |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+
+### pit_reports_status_history
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| pit_report_id | uuid |
+| status | character varying |
+| status_changed_date | timestamp without time zone |
+| error_details | text |
+| requisites | jsonb |
+| refusal_to_accept | jsonb |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### production_calendar
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| date | date |
+| date_type | character varying |
+| description | character varying |
+
+### reason_codes
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | character varying |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### reorganization_info
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| inn | character varying |
+| kpp | character varying |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+| pit_report_id | uuid |
+
+### reorganization_info_codes
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | text |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+| code_int | integer |
+
+### shedlock
+| column_name | data_type |
+|-------------|-----------|
+| name | character varying |
+| lock_until | timestamp without time zone |
+| locked_at | timestamp without time zone |
+| locked_by | character varying |
+
+### sms_queue
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| notification_id | uuid |
+| address | character varying |
+| text | text |
+| theme_id | character varying |
+| status | character varying |
+| attempt_count | integer |
+| last_attempt_at | timestamp with time zone |
+| error_details | text |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+
+### specific_item
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| markup_item_id | uuid |
+| tax_base_code | character varying |
+| category_code | character varying |
+| tax_base_amount | numeric |
+| foreign_currency_amount | numeric |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### tax_charge_history
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| taxpayer_id | uuid |
+| tax_charge_id | bigint |
+| group_type_code | character varying |
+| amount | numeric |
+| due_date | date |
+| tax_period_year | integer |
+| tax_period_month | integer |
+| paid_sum | numeric |
+| balance_sum | numeric |
+| action_is_buf | character varying |
+| estimation | jsonb |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+
+### tax_objects
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | character varying |
+| code_int | integer |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### taxpayer_auto_violation_state
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| inn | character varying |
+| success_violations | jsonb |
+| has_violations | boolean |
+| message_id | character varying |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### taxpayers
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| inn | character varying |
+| last_name | character varying |
+| first_name | character varying |
+| patronymic | character varying |
+| kpp | character varying |
+| name | character varying |
+| registration_time | date |
+| unregistration_time | date |
+| unregistration_reason | character varying |
+| oktmo | character varying |
+| tax_object | character varying |
+| phone | character varying |
+| email | character varying |
+| update_time | timestamp with time zone |
+| contact_person_info_update_time | timestamp with time zone |
+| permissions | jsonb |
+| success_violations | jsonb |
+| created_at | timestamp with time zone |
+| updated_at | timestamp with time zone |
+| is_client_with_account | boolean |
+| was_client_of_this_partner | boolean |
+| status | character varying |
+| bank_phone | character varying |
+| unbind_date | timestamp without time zone |
+| income_sum_request_sent_at | timestamp with time zone |
+| contact_person_info_update_status | character varying |
+| will_be_in_ausn_start_date | date |
+
+### uninsured_payment_codes
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | text |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### uninsured_payment_info
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| employee_income_info_id | uuid |
+| code | character varying |
+| amount | numeric |
+
+### usn_registers
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | text |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+### violation_codes
+| column_name | data_type |
+|-------------|-----------|
+| id | uuid |
+| code | character varying |
+| label | text |
+| active | boolean |
+| created_at | timestamp without time zone |
+| updated_at | timestamp without time zone |
+
+## Summary
+- Total tables: 48 (including flyway_schema_history, shedlock)
+- Business tables: 46

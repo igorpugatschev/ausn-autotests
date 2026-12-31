@@ -1,0 +1,36 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "partial-v-out-b004",
+    "operationIdempotencyKey": "PARTIAL-V-OUT-B004",
+    "operationDocId": "PARTIAL-V-OUT-B004",
+    "inn": "900000000031",
+    "amount": 100.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат товара +В50.00+ (ровно половина)",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Покупатель",
+      "inn": "9000000100",
+      "account": "40802810000870003498"
+    }
+  },
+  "description": "B4: Ровно половина суммы в возврате",
+  "ruleName": "SPECIAL_MARKUP_PARTIAL_REFUND_PLUS_V_OUTGOING",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_PARTIAL_REFUND_PLUS_V_OUTGOING",
+    "markupItems": [
+      {"taxBaseCode": "2", "categoryCode": null, "taxBaseAmount": 50.0},
+      {"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 50.0}
+    ]
+  }
+}

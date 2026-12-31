@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-hlynov-cash-withdrawal-p001",
+    "traceId": "trace-hlynov-cash-withdrawal-p001",
+    "operationIdempotencyKey": "TEST-HLYNOV-CASH-WITHDRAWAL-P001",
+    "operationDocId": "TEST-HLYNOV-CASH-WITHDRAWAL-DOC-P001",
+    "docNo": "HLYNOV-CASH-P001",
+    "inn": "900000000031",
+    "amount": 1250.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100000010001",
+    "operationType": "17",
+    "drawDate": "2026-01-22",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Комиссия за снятие наличных в чужом банкомате по операции клиента",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Налогоплательщик",
+      "inn": "900000000031",
+      "account": "40702810100000010001"
+    },
+    "recipient": {
+      "name": "АО КБ Хлынов",
+      "inn": "9000000007",
+      "account": "30232810400000122089"
+    },
+    "kbk": null
+  },
+  "description": "P1: OUTGOING, счет получателя 30232, комиссия за снятие наличных в чужом банкомате",
+  "ruleName": "BANK_COMMISSION_CASH_WITHDRAWAL_4_7_1_HLYNOV",
+  "expected": {
+    "ruleName": "BANK_COMMISSION_CASH_WITHDRAWAL_4_7_1_HLYNOV",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 1250.0
+      }
+    ]
+  }
+}

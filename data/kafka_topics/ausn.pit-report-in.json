@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "topic": "ausn.pit-report-in",
+    "description": "Source-driven PIT report cases",
+    "direction": "in",
+    "message_count": 2
+  },
+  "messages": [
+    {
+      "test_key": "TC-PIT-LIVE",
+      "test_name": "Valid PIT report produces a correlated result",
+      "case_mode": "live_output",
+      "message": {
+        "type": "PIT_REPORT",
+        "body": {
+          "id": "pit-report-request",
+          "lastModifiedDate": "2026-07-14T00:00:00Z",
+          "bankOperationId": "qa-bank-operation",
+          "paymentDate": "2026-07-14",
+          "inn": "900000000031",
+          "amount": 1000,
+          "calculatedTaxAmount": 130,
+          "reorganizationInfo": null,
+          "employees": [
+            {
+              "employeeInn": null,
+              "snils": "96971478292",
+              "lastName": "TESTOV",
+              "firstName": "TEST",
+              "patronymic": null,
+              "birthdate": "2000-09-12",
+              "citizenship": "643",
+              "gender": 1,
+              "documentTypeCode": "21",
+              "documentNumber": "1234 567890",
+              "taxpayerStatus": "1",
+              "employeeIncomeInfo": [
+                {
+                  "paymentCalculationMonth": 7,
+                  "paymentCalculationYear": 2026,
+                  "paymentCode": "4902",
+                  "paymentAmount": 1000,
+                  "deductionsInfo": null,
+                  "uninsuredPaymentInfo": null,
+                  "avansPlatFix": null,
+                  "nomerUved": null,
+                  "dataUved": null,
+                  "noUved": null,
+                  "calculatedTaxAmount": 130,
+                  "withholdTaxAmount": 130,
+                  "paidTaxAmount": 130
+                }
+              ]
+            }
+          ],
+          "toBeAnnulled": false
+        }
+      }
+    },
+    {
+      "test_key": "TC-PIT-CONTRACT-MISSING-ID",
+      "test_name": "Missing report ID is rejected locally",
+      "case_mode": "contract_invalid",
+      "expected_validation_error": "missing required field: id",
+      "message": {
+        "type": "PIT_REPORT",
+        "body": {
+          "lastModifiedDate": "2026-07-14T00:00:00Z",
+          "bankOperationId": null,
+          "paymentDate": "2026-07-14",
+          "inn": "900000000031",
+          "amount": 1000,
+          "calculatedTaxAmount": null,
+          "reorganizationInfo": null,
+          "employees": [],
+          "toBeAnnulled": false
+        }
+      }
+    }
+  ]
+}

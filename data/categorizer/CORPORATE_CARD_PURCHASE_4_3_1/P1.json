@@ -1,0 +1,35 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "CCP-P001",
+    "traceId": "CCP-P001-TRACE",
+    "operationDocId": "CCP-P001",
+    "operationIdempotencyKey": "CCP-P001-KEY",
+    "inn": "900000000031",
+    "amount": 1000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000000000001",
+    "operationType": "17",
+    "drawDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "paymentPurpose": "покупка товара (терминал: 1234)",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тест",
+      "inn": "900000000031",
+      "account": "40702810000000000001"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232900000000000045"
+    },
+    "kbk": null
+  },
+  "description": "CORPORATE_CARD_PURCHASE_4_3_1 - contains покупка товара (терминал:), date=2026-01-25",
+  "ruleName": "CORPORATE_CARD_PURCHASE_4_3_1",
+  "expected": {
+    "ruleName": "CORPORATE_CARD_PURCHASE_4_3_1",
+    "markupItems": [{"taxBaseCode": "5", "categoryCode": "0", "taxBaseAmount": 1000.0}]
+  }
+}

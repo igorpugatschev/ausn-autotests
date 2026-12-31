@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-human-aid-p001",
+    "operationIdempotencyKey": "TEST-HUMAN-AID-P001",
+    "operationDocId": "TEST-HUMAN-AID-P001",
+    "inn": "9000000100",
+    "amount": 200000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-02-15",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Гуманитарная помощь для пострадавших",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Фонд помощи",
+      "inn": "9000000094",
+      "account": "40702810000123456789"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-HUMANITARIAN_TECHNICAL_AID_INCOMING_4_23_7-P-001: Получение гуманитарной помощи",
+  "ruleName": "HUMANITARIAN_TECHNICAL_AID_INCOMING_4_23_7",
+  "expected": {
+    "ruleName": "HUMANITARIAN_TECHNICAL_AID_INCOMING_4_23_7",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 200000.0
+      }
+    ]
+  }
+}

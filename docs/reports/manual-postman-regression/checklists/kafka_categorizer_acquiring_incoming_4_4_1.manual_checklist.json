@@ -1,0 +1,21 @@
+[
+  {
+    "source_file": "tests\\kafka\\categorizer\\test_acquiring_incoming_4_4_1.py",
+    "source_test": "Acquiring incoming 4 4 1 negative n2",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\kafka\\categorizer\\test_acquiring_incoming_4_4_1.py",
+      "source_test": "test_acquiring_incoming_4_4_1_negative_n2",
+      "fixtures_or_variables": [
+        "kafka_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\kafka\\categorizer\\test_acquiring_incoming_4_4_1.py` -> `test_acquiring_incoming_4_4_1_negative_n2`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  }
+]

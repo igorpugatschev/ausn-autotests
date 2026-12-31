@@ -1,0 +1,30 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "qa-pkausn-1877",
+    "traceId": "qa-pkausn-1877-trace",
+    "operationIdempotencyKey": "qa-pkausn-1877-key",
+    "operationDocId": "qa-pkausn-1877-doc",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-07-15",
+    "currencyCode": "USD",
+    "foreignCurrencyAmount": 123.45,
+    "paymentPurpose": "Зачисление средств после покупки безнал.инвал.",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "QA Владелец",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "QA Владелец",
+      "inn": "900000000031",
+      "account": "40702810500000001000"
+    },
+    "kbk": null
+  }
+}

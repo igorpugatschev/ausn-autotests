@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-special-plus-n-p001",
+    "operationIdempotencyKey": "TEST-SPECIAL-PLUS-N-P001",
+    "operationDocId": "TEST-SPECIAL-PLUS-N-P001",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Выдача подотчет +Н+",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ИП Подотчетник",
+      "inn": "900000000097",
+      "account": "40817810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-SPECIAL_MARKUP_NON_TAXABLE_PLUS_N-P-001: Операция не включается в налоговую базу +Н+",
+  "ruleName": "SPECIAL_MARKUP_NON_TAXABLE_PLUS_N",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_NON_TAXABLE_PLUS_N",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-8-markup-edit",
+    "name": "UC-8_Markup_Edit",
+    "description": "REST API тесты для UC-8_Markup_Edit",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "TC-UC-8_01: Редактирование разметки - успешно",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Проверка наличия переменной operation_id и traceId",
+                  "let operationId = pm.environment.get('operation_id');",
+                  "let traceId = pm.environment.get('traceId');",
+                  "",
+                  "if (!operationId || !traceId) {",
+                  "  console.warn('operation_id или traceId не найдены! Получаем первую операцию...');",
+                  "  pm.sendRequest({",
+                  "    url: pm.environment.get('base_url') + '/api/v1/operation?page=0&pageSize=1',",
+                  "    method: 'GET',",
+                  "    header: {",
+                  "      'Accept': 'application/json',",
+                  "      'Authorization': pm.environment.get('auth_token_registered_ip')",
+                  "    }",
+                  "  }, function (err, res) {",
+                  "    if (err) {",
+                  "      console.error('Ошибка получения списка операций:', err);",
+                  "    } else if (res.code === 200) {",
+                  "      const json = res.json();",
+                  "      if (json.content && json.content.length > 0) {",
+                  "        const op = json.content[0];",
+                  "        pm.environment.set('operation_id', op.operationId);",
+                  "        pm.environment.set('traceId', op.traceId);",
+                  "        console.log('operation_id получен:', op.operationId);",
+                  "        console.log('traceId получен:', op.traceId);",
+                  "      } else {",
+                  "        console.error('Список операций пуст');",
+                  "      }",
+                  "    } else {",
+                  "      console.error('Ошибка получения списка операций:', res.code, res.reason);",
+                  "    }",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Разметка обновлена', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('operationId').or.have.property('id');",
+                  "    pm.expect(j.categorySource).to.equal('MANUAL');",
+                  "});",
+                  "pm.test('taxBaseCode обновлен', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.markupItems && j.markupItems.length > 0) {",
+                  "        pm.expect(j.markupItems[0].taxBaseCode).to.equal('3');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/{{operation_id}}?traceId={{traceId}}",
+              "query": [
+                {
+                  "key": "traceId",
+                  "value": "{{traceId}}"
+                }
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"markupItems\": [\n    {\n      \"taxBaseCode\": \"3\",\n      \"category\": \"LOAN_*\",\n      \"amount\": 10000.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-8_02: Редактирование нескольких элементов разметки",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Несколько элементов разметки', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.markupItems) {",
+                  "        pm.expect(j.markupItems.length).to.be.at.least(2);",
+                  "    }",
+                  "});",
+                  "pm.test('Сумма элементов равна сумме операции', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.markupItems) {",
+                  "        const total = j.markupItems.reduce((sum, item) => sum + item.amount, 0);",
+                  "        pm.expect(total).to.equal(j.amount || 10000);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/{{operation_id}}?traceId={{traceId}}",
+              "query": [
+                {
+                  "key": "traceId",
+                  "value": "{{traceId}}"
+                }
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"markupItems\": [\n    {\n      \"taxBaseCode\": \"1\",\n      \"category\": \"ACQUIRING_*\",\n      \"amount\": 5000.0\n    },\n    {\n      \"taxBaseCode\": \"3\",\n      \"category\": \"LOAN_*\",\n      \"amount\": 5000.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "TC-UC-8_03: Валидация суммы - не равна сумме операции",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Ошибка: сумма разметки не равна сумме операции', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'validation');",
+                  "    const msg = JSON.stringify(j).toLowerCase();",
+                  "    pm.expect(msg).to.include('сумм');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/{{operation_id}}?traceId={{traceId}}",
+              "query": [
+                {
+                  "key": "traceId",
+                  "value": "{{traceId}}"
+                }
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"markupItems\": [\n    {\n      \"taxBaseCode\": \"1\",\n      \"category\": \"ACQUIRING_*\",\n      \"amount\": 40000.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-8_04: Валидация taxBaseCode - невалидное значение",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Ошибка: невалидный taxBaseCode', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'validation');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/{{operation_id}}?traceId={{traceId}}",
+              "query": [
+                {
+                  "key": "traceId",
+                  "value": "{{traceId}}"
+                }
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"markupItems\": [\n    {\n      \"taxBaseCode\": \"99\",\n      \"category\": \"ACQUIRING_*\",\n      \"amount\": 10000.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-8_05: Проверка прав доступа - BANK_CLIENT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 403 или 401', () => pm.expect(pm.response.code).to.be.oneOf([403, 401]));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Нет доступа к редактированию', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'detail');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/{{operation_id}}?traceId={{traceId}}",
+              "query": [
+                {
+                  "key": "traceId",
+                  "value": "{{traceId}}"
+                }
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"markupItems\": [\n    {\n      \"taxBaseCode\": \"1\",\n      \"category\": \"ACQUIRING_*\",\n      \"amount\": 10000.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-8_06: Отсутствие авторизации",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Сообщение об ошибке авторизации', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'detail');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/{{operation_id}}?traceId={{traceId}}",
+              "query": [
+                {
+                  "key": "traceId",
+                  "value": "{{traceId}}"
+                }
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"markupItems\": [\n    {\n      \"taxBaseCode\": \"1\",\n      \"category\": \"ACQUIRING_*\",\n      \"amount\": 10000.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-8_07: Несуществующий ID операции",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Сообщение: операция не найдена', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'detail');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/00000000-0000-0000-0000-000000000000/markup",
+              "query": []
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"markupItems\": [\n    {\n      \"taxBaseCode\": \"1\",\n      \"category\": \"ACQUIRING_*\",\n      \"amount\": 10000.0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

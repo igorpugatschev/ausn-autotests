@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-emp-nd-p001",
+    "operationIdempotencyKey": "TEST-EMPLOYEE-NON-DED-P001",
+    "operationDocId": "TEST-EMPLOYEE-NON-DED-P001",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Материальная помощь к отпуску",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Иванов Иван Иванович",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS-P-001: Материальная помощь работнику",
+  "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+  "expected": {
+    "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 10000.0
+      }
+    ]
+  }
+}

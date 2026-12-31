@@ -1,0 +1,1398 @@
+{
+  "total_test_cases": 722,
+  "http_test_cases": 398,
+  "kafka_test_cases": 283,
+  "manual_or_db_test_cases": 41,
+  "executable_test_cases": 660,
+  "checklist_only_test_cases": 62,
+  "collections_count": 136,
+  "collections": [
+    {
+      "file": "tests\\api\\test_admin_bank_rights.py",
+      "total": 19,
+      "http": 19,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 19,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_admin_bank_rights.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_admin_operation_processes.py",
+      "total": 27,
+      "http": 21,
+      "kafka": 0,
+      "manual": 6,
+      "executable": 13,
+      "checklist": 14,
+      "collection": "postman\\collections\\manual-regression\\api_admin_operation_processes.postman_collection.json",
+      "manual_checklist": "postman\\collections\\manual-checklists\\api_admin_operation_processes.manual_checklist.json"
+    },
+    {
+      "file": "tests\\api\\test_admin_panel.py",
+      "total": 22,
+      "http": 22,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 22,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_admin_panel.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_message_requests_response.py",
+      "total": 3,
+      "http": 3,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_message_requests_response.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_operation_taxpayer_not_found_status.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 0,
+      "manual": 1,
+      "executable": 0,
+      "checklist": 1,
+      "manual_checklist": "postman\\collections\\manual-checklists\\api_operation_taxpayer_not_found_status.manual_checklist.json"
+    },
+    {
+      "file": "tests\\api\\test_profile_status_consistency.py",
+      "total": 9,
+      "http": 9,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 9,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_profile_status_consistency.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_role_permissions.py",
+      "total": 33,
+      "http": 33,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 32,
+      "checklist": 1,
+      "collection": "postman\\collections\\manual-regression\\api_role_permissions.postman_collection.json",
+      "manual_checklist": "postman\\collections\\manual-checklists\\api_role_permissions.manual_checklist.json"
+    },
+    {
+      "file": "tests\\api\\test_taxpayer_contact_person_info_status.py",
+      "total": 2,
+      "http": 2,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_taxpayer_contact_person_info_status.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_taxpayers_on_dbo_profile_refresh.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 0,
+      "manual": 4,
+      "executable": 0,
+      "checklist": 4,
+      "manual_checklist": "postman\\collections\\manual-checklists\\api_taxpayers_on_dbo_profile_refresh.manual_checklist.json"
+    },
+    {
+      "file": "tests\\api\\test_uc01_dashboard.py",
+      "total": 5,
+      "http": 5,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 5,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc01_dashboard.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc02_possibility_check.py",
+      "total": 12,
+      "http": 12,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 12,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc02_possibility_check.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc03_registration.py",
+      "total": 16,
+      "http": 16,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 16,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc03_registration.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc04_cancel_application.py",
+      "total": 15,
+      "http": 15,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 15,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc04_cancel_application.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc05_messages.py",
+      "total": 15,
+      "http": 15,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 15,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc05_messages.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc06_notifications.py",
+      "total": 13,
+      "http": 13,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 13,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc06_notifications.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc07_operations.py",
+      "total": 22,
+      "http": 22,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 22,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc07_operations.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc08_markup_edit.py",
+      "total": 15,
+      "http": 15,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 11,
+      "collection": "postman\\collections\\manual-regression\\api_uc08_markup_edit.postman_collection.json",
+      "manual_checklist": "postman\\collections\\manual-checklists\\api_uc08_markup_edit.manual_checklist.json"
+    },
+    {
+      "file": "tests\\api\\test_uc0_landing.py",
+      "total": 6,
+      "http": 6,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 6,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc0_landing.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc10_kkt_details.py",
+      "total": 14,
+      "http": 14,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 14,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc10_kkt_details.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc11_accruals.py",
+      "total": 10,
+      "http": 10,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 10,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc11_accruals.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc12_payment.py",
+      "total": 7,
+      "http": 7,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 7,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc12_payment.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc13_14_employees.py",
+      "total": 25,
+      "http": 25,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 24,
+      "checklist": 1,
+      "collection": "postman\\collections\\manual-regression\\api_uc13_14_employees.postman_collection.json",
+      "manual_checklist": "postman\\collections\\manual-checklists\\api_uc13_14_employees.manual_checklist.json"
+    },
+    {
+      "file": "tests\\api\\test_uc15_16_ndfl.py",
+      "total": 25,
+      "http": 25,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 25,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc15_16_ndfl.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc17_profile.py",
+      "total": 17,
+      "http": 17,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 17,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc17_profile.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc18_profile_edit.py",
+      "total": 7,
+      "http": 7,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 7,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc18_profile_edit.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc19_unregistration.py",
+      "total": 7,
+      "http": 7,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 7,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc19_unregistration.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc20_tax_regime_change.py",
+      "total": 6,
+      "http": 6,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 6,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc20_tax_regime_change.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc22_permission_change.py",
+      "total": 7,
+      "http": 7,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 7,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc22_permission_change.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc24_auto_unbind.py",
+      "total": 15,
+      "http": 1,
+      "kafka": 0,
+      "manual": 14,
+      "executable": 1,
+      "checklist": 14,
+      "collection": "postman\\collections\\manual-regression\\api_uc24_auto_unbind.postman_collection.json",
+      "manual_checklist": "postman\\collections\\manual-checklists\\api_uc24_auto_unbind.manual_checklist.json"
+    },
+    {
+      "file": "tests\\api\\test_uc24_help.py",
+      "total": 7,
+      "http": 7,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 7,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\api_uc24_help.postman_collection.json"
+    },
+    {
+      "file": "tests\\api\\test_uc25_dictionaries.py",
+      "total": 16,
+      "http": 1,
+      "kafka": 0,
+      "manual": 15,
+      "executable": 1,
+      "checklist": 15,
+      "collection": "postman\\collections\\manual-regression\\api_uc25_dictionaries.postman_collection.json",
+      "manual_checklist": "postman\\collections\\manual-checklists\\api_uc25_dictionaries.manual_checklist.json"
+    },
+    {
+      "file": "tests\\tooling\\test_bind_partner_request.py",
+      "total": 11,
+      "http": 11,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 11,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\tooling_bind_partner_request.postman_collection.json"
+    },
+    {
+      "file": "tests\\tooling\\test_tooling_controller.py",
+      "total": 24,
+      "http": 24,
+      "kafka": 0,
+      "manual": 0,
+      "executable": 24,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\tooling_tooling_controller.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_acq_refund_outgoing_fns.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_acq_refund_outgoing_fns.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_acquiring.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_acquiring.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_acquiring_incoming_4_4_1.py",
+      "total": 5,
+      "http": 0,
+      "kafka": 4,
+      "manual": 1,
+      "executable": 4,
+      "checklist": 1,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_acquiring_incoming_4_4_1.postman_collection.json",
+      "manual_checklist": "postman\\collections\\manual-checklists\\kafka_categorizer_acquiring_incoming_4_4_1.manual_checklist.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_acquiring_incoming_4_4_1_fns.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_acquiring_incoming_4_4_1_fns.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_alimony_transfer_outgoing_4_10_3.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_alimony_transfer_outgoing_4_10_3.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_bank_commission_outgoing_4_7_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_bank_commission_outgoing_4_7_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_broker_bond_interest_incoming_4_23_6.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_broker_bond_interest_incoming_4_23_6.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_cash_deposit_4_9_2.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_cash_deposit_4_9_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_cash_withdrawal_4_9_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_cash_withdrawal_4_9_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_contractual_or_debt_obligations_breach_payments_4_14_2_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_contractual_or_debt_obligations_breach_payments_4_14_2_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_contractual_or_debt_obligations_breach_payments_4_14_2_2.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_contractual_or_debt_obligations_breach_payments_4_14_2_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_contribution_to_capital_4_22_2.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_contribution_to_capital_4_22_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_corporate_card_purchase_4_3_1.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_corporate_card_purchase_4_3_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_corporate_card_refund_4_5_3.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_corporate_card_refund_4_5_3.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_currency_exchange_incoming_outgoing_non_taxable_4_15_1.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_currency_exchange_incoming_outgoing_non_taxable_4_15_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_default_rule.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_default_rule.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_deposit_interest_incoming_4_13_2.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_deposit_interest_incoming_4_13_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_deposit_interest_incoming_4_13_2_le.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_deposit_interest_incoming_4_13_2_le.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_deposit_return_incoming_4_18_6.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_deposit_return_incoming_4_18_6.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_deposit_transfer_incoming_outgoing_non_taxable_4_13_1.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_deposit_transfer_incoming_outgoing_non_taxable_4_13_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_dividends_incoming_4_19_2.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_dividends_incoming_4_19_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_dividends_outgoing_4_19_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_dividends_outgoing_4_19_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_earnest_payment_outgoing_4_18_4.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_earnest_payment_outgoing_4_18_4.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_employee_non_deductible_payments_4_10_4.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_employee_non_deductible_payments_4_10_4.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_employee_payments_4_10.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_employee_payments_4_10.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_ens_payment.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_ens_payment.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_excess_payment_refund_4_14_3_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_excess_payment_refund_4_14_3_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_excess_payment_refund_4_14_3_2.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_excess_payment_refund_4_14_3_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_excess_payment_refund_4_14_3_3.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_excess_payment_refund_4_14_3_3.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_excess_payment_refund_4_14_3_4.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_excess_payment_refund_4_14_3_4.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_expense_refund_incoming_4_5_2.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_expense_refund_incoming_4_5_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_fssp_enforcement_debt_write_off_outgoing_4_17_2.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_fssp_enforcement_debt_write_off_outgoing_4_17_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_fssp_third_party_debt_payment_outgoing_4_17_3.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_fssp_third_party_debt_payment_outgoing_4_17_3.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_fssp_withheld_income_transfer_outgoing_4_17_1.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_fssp_withheld_income_transfer_outgoing_4_17_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_gratuitous_receipt_incoming_4_20_2.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_gratuitous_receipt_incoming_4_20_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_humanitarian_technical_aid_incoming_4_23_7.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_humanitarian_technical_aid_incoming_4_23_7.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_incoming_from_business_4_1_2.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_incoming_from_business_4_1_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_incoming_from_foreign_contractor_4_1_4.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_incoming_from_foreign_contractor_4_1_4.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_incoming_from_individual_with_tru_markers_4_1_3.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_incoming_from_individual_with_tru_markers_4_1_3.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_incoming_refund.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_incoming_refund.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_incoming_vat_split_4_1_2.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_incoming_vat_split_4_1_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_issuing_advance_to_employee_4_16_1.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_issuing_advance_to_employee_4_16_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_loan_credit_incoming_4_11_1.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_loan_credit_incoming_4_11_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_loan_incoming_4_11_4.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_loan_incoming_4_11_4.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_loan_interest_from_contractor_incoming_4_11_9.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_loan_interest_from_contractor_incoming_4_11_9.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_loan_interest_outgoing_4_11_2.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_loan_interest_outgoing_4_11_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_loan_interest_to_contractor_outgoing_4_11_5.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_loan_interest_to_contractor_outgoing_4_11_5.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_loan_issuance_to_contractor_4_11_7.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_loan_issuance_to_contractor_4_11_7.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_loan_principal_repayment_from_contractor_4_11_8.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_loan_principal_repayment_from_contractor_4_11_8.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_loan_principal_repayment_to_contractor_4_11_6.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_loan_principal_repayment_to_contractor_4_11_6.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_loan_repayment_4_11_3.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_loan_repayment_4_11_3.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_10.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_10.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_2.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_3.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_3.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_4.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_4.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_5.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_5.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_6.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_6.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_7.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_7.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_8.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_8.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_not_tax_base_tax_payment_4_8_2_9.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_not_tax_base_tax_payment_4_8_2_9.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_outgoing_foreign_goods_services_4_1_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_outgoing_foreign_goods_services_4_1_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_outgoing_free_transfer_4_20_1.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_outgoing_free_transfer_4_20_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_outgoing_goods_services_4_1_1.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_outgoing_goods_services_4_1_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_outgoing_gov_realty_purchase_4_1_1.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_outgoing_gov_realty_purchase_4_1_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_outgoing_gov_rent_4_1_1.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_outgoing_gov_rent_4_1_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_outgoing_government_goods_services_4_1_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_outgoing_government_goods_services_4_1_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_outgoing_leasing_4_1_1.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_outgoing_leasing_4_1_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_outgoing_refund.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_outgoing_refund.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_outgoing_return_of_income_4_5_1.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_outgoing_return_of_income_4_5_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_return_advance_from_employee_4_16_2.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_return_advance_from_employee_4_16_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_return_of_overpaid_ens_4_8_4.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_return_of_overpaid_ens_4_8_4.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_rf_budget_system_payments_4_14_1_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_rf_budget_system_payments_4_14_1_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_rf_budget_system_payments_4_14_1_2.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_rf_budget_system_payments_4_14_1_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_rf_budget_system_payments_4_14_1_3.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_rf_budget_system_payments_4_14_1_3.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_rf_budget_system_payments_4_14_1_4.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_rf_budget_system_payments_4_14_1_4.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_sbp_incoming_4_2_2.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_sbp_incoming_4_2_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_sbp_outgoing_4_2_1.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_sbp_outgoing_4_2_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_security_deposit_incoming_4_18_1.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_security_deposit_incoming_4_18_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_security_deposit_outgoing_4_18_3.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_security_deposit_outgoing_4_18_3.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_security_deposit_refund_outgoing_4_18_2.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_security_deposit_refund_outgoing_4_18_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_security_guarantee_refund_incoming_4_18_5.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_security_guarantee_refund_incoming_4_18_5.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_self_payout.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_self_payout.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_simple_incoming.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_simple_incoming.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_simple_outgoing.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_simple_outgoing.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_base_plus_b_incoming.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_base_plus_b_incoming.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_base_plus_b_outgoing.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_base_plus_b_outgoing.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_expense_refund_plus_r.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_expense_refund_plus_r.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_expenses_refund.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_expenses_refund.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_income_refund_plus_p.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_income_refund_plus_p.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_non_taxable_plus_n.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_non_taxable_plus_n.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_partial_base_plus_b_incoming.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_partial_base_plus_b_incoming.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_partial_base_plus_b_outgoing.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_partial_base_plus_b_outgoing.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_partial_refund_plus_v_incoming.py",
+      "total": 1,
+      "http": 0,
+      "kafka": 1,
+      "manual": 0,
+      "executable": 1,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_partial_refund_plus_v_incoming.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_partial_refund_plus_v_outgoing.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_partial_refund_plus_v_outgoing.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_special_markup_payment_refund.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_special_markup_payment_refund.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_state_contract_incoming_4_12_1.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_state_contract_incoming_4_12_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_state_support_incoming_4_21_5.py",
+      "total": 4,
+      "http": 0,
+      "kafka": 4,
+      "manual": 0,
+      "executable": 4,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_state_support_incoming_4_21_5.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_targeted_financing_incoming_4_21_1.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_targeted_financing_incoming_4_21_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_tax_overpayment_interest_incoming_4_8_6.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_tax_overpayment_interest_incoming_4_8_6.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_taxes_fees_deductible_4_8_1.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_taxes_fees_deductible_4_8_1.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_taxes_fees_deductible_4_8_2.py",
+      "total": 2,
+      "http": 0,
+      "kafka": 2,
+      "manual": 0,
+      "executable": 2,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_taxes_fees_deductible_4_8_2.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\categorizer\\test_taxes_fees_refund_4_8_5.py",
+      "total": 3,
+      "http": 0,
+      "kafka": 3,
+      "manual": 0,
+      "executable": 3,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_categorizer_taxes_fees_refund_4_8_5.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\test_smoke.py",
+      "total": 5,
+      "http": 0,
+      "kafka": 5,
+      "manual": 0,
+      "executable": 5,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_smoke.postman_collection.json"
+    },
+    {
+      "file": "tests\\kafka\\topics\\test_topics_integration.py",
+      "total": 10,
+      "http": 1,
+      "kafka": 9,
+      "manual": 0,
+      "executable": 10,
+      "checklist": 0,
+      "collection": "postman\\collections\\manual-regression\\kafka_topics_topics_integration.postman_collection.json"
+    }
+  ]
+}

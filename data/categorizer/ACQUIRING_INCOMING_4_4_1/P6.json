@@ -1,0 +1,29 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQUIRING-P6-006",
+    "traceId": "trace-acquiring-p6-006",
+    "inn": "900000000031",
+    "amount": 2400.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "80006",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Эквайринг, торговая уступка 250р",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1-P-006: Торговая уступка",
+  "ruleName": "ACQUIRING_INCOMING_4_4_1",
+  "expected": {
+    "ruleName": "ACQUIRING_INCOMING_4_4_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 2400.0
+      }
+    ]
+  }
+}

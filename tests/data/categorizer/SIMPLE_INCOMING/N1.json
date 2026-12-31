@@ -1,0 +1,25 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SIMPLE-INCOMING-N1-001",
+    "traceId": "trace-simple-incoming-n1-001",
+    "operationIdempotencyKey": "SIMPLE-N1-001",
+    "operationDocId": "60009",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "60009",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата товаров и услуг",
+    "categorySource": "ACCOUNTING",
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_INCOMING-N-001: OUTGOING не попадает под SIMPLE_INCOMING (только INCOMING)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

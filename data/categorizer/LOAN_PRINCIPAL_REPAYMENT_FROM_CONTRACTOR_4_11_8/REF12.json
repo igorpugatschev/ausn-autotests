@@ -1,0 +1,62 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-loan-repay-from-1",
+    "traceId": "tr-loan-repay-from-1",
+    "inn": "9000000032",
+    "amount": 500000.0,
+    "docNo": "321",
+    "drawDate": "2026-01-28",
+    "chargeDate": "2026-01-28",
+    "currencyCode": "RUB",
+    "exchangeRate": 1.0,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "ООО Заёмщик",
+      "inn": "9000000033",
+      "corAccount": "30101810400000000225",
+      "account": "40702810900000000002",
+      "bic": "044525225",
+      "kpp": "770000011",
+      "bankName": "ПАО Сбербанк"
+    },
+    "recipient": {
+      "name": "ООО Займодавец",
+      "inn": "9000000032",
+      "corAccount": "30101810400000000225",
+      "account": "40702810900000000001",
+      "bic": "044525225",
+      "kpp": "770000010",
+      "bankName": "ПАО Сбербанк"
+    },
+    "uin": null,
+    "paymentPurpose": "Погашение займа по договору №123 от 01.01.2026",
+    "creatorStatus": null,
+    "kbk": null,
+    "oktmo": null,
+    "taxEvidence": null,
+    "taxPeriod": null,
+    "taxDocNumber": null,
+    "taxDocDate": null,
+    "accountNumber": "40702810900000000001",
+    "operationType": "S",
+    "cashFlowDirection": "INCOMING",
+    "categorySource": "ACCOUNTING",
+    "markupItems": null,
+    "operationIdempotencyKey": "key-loan-repay-from-1",
+    "operationDocId": "doc-loan-repay-from-1"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+  "expected": {
+    "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+    "markupItems": [
+      {
+        "taxBaseCode": 5,
+        "categoryCode": null,
+        "taxBaseAmount": 500000.0,
+        "foreignCurrencyAmount": null
+      }
+    ]
+  }
+}

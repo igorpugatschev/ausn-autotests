@@ -1,0 +1,40 @@
+{
+  "description": "TC-CONTRACT_BREACH_2-N-001: INCOMING direction should not match",
+  "type": "OPERATION",
+  "body": {
+    "id": "CONTRACTUAL_OR_DEBT_OBLIGATIONS_BREACH_PAYMENTS_4_14_2_2-001",
+    "traceId": "trace-contractual_or_debt_obligations_breach_payments_4_14_2_2-001",
+    "inn": "900000000031",
+    "amount": 100000.0,
+    "cashFlowDirection": "INCOMING",
+    "chargeDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "CBG001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "kbk": "18211160701010000140",
+    "paymentPurpose": "уплата штрафа по государственному контракту №ГК-001",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "УФК ПО МОСКОВСКОЙ ОБЛАСТИ",
+      "inn": "9000000046",
+      "account": "03100643000000017500",
+      "bic": "044525001",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО",
+      "corAccount": null
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

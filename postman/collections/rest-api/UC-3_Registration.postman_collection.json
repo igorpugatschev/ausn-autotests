@@ -1,0 +1,254 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-3-registration",
+    "name": "UC-3_Registration",
+    "description": "Регистрация на АУСН",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "POST Регистрация",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200, 400 или 409', () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 409]));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "if (pm.response.code === 200) { pm.test('Заявка создана', () => { const body = pm.response.text(); try { const j = JSON.parse(body); if (typeof j === 'string') { pm.expect(j).to.match(/^[0-9a-f]{8}-/i); } else { pm.expect(j).to.have.any.keys('id','applicationId','status'); } } catch(e) { pm.expect(body.length).to.be.above(0); } }); } else if (pm.response.code === 409) { pm.test('409: есть message', () => pm.expect(pm.response.json()).to.have.property('message')); pm.test('409: нет ERROR', () => pm.expect(JSON.stringify(pm.response.json())).to.not.include('ERROR')); } else if (pm.response.code === 400) { pm.test('400: есть ошибка валидации', () => pm.expect(pm.response.json()).to.have.any.keys('message','error','errors','validation')); }",
+                  "if (pm.response.code === 200) { try { const j = pm.response.json(); const id = (typeof j === 'string') ? j : j.id; if(id) pm.environment.set('registration_app_id', id); } catch(e){} }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/registration",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_ip}}\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "POST Без taxObject → 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Структура ошибки', () => { const j = pm.response.json(); pm.expect(j).to.have.any.keys('message','error','errors','detail'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/registration",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_ip}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Невалидный ИНН → 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Структура ошибки', () => { const j = pm.response.json(); pm.expect(j).to.have.any.keys('message','error','errors','detail'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/registration",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"000\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Без авторизации → 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "",
+                  "pm.test('Нет доступа', () => {",
+                  "  pm.expect([400, 401, 403]).to.include(pm.response.code);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/registration",
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_ip}}\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Регистрация → 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Нет доступа', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/registration",
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

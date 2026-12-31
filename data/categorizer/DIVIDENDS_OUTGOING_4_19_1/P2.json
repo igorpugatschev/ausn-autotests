@@ -1,0 +1,47 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DIV-OUT-P2-002",
+    "traceId": "trace-div-out-p2-002",
+    "inn": "9000000027",
+    "amount": 700000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40702810000000000001",
+    "docNo": "DO002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "дивиденды за Q4 2025 по решению совета директоров от 15.03.2026",
+    "categorySource": "ACCOUNTING",
+    "kbk": null,
+    "payer": {
+      "name": "ООО ОРГАНИЗАЦИЯ",
+      "inn": "9000000027",
+      "account": "40702810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ООО ОРГАНИЗАЦИЯ УЧРЕДИТЕЛЬ",
+      "inn": "9000000027",
+      "account": "40702810000000000002",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-DIVIDENDS_OUTGOING_4_19_1-P-002: дивиденды за Q4 2025",
+  "ruleName": "DIVIDENDS_OUTGOING_4_19_1",
+  "expected": {
+    "ruleName": "DIVIDENDS_OUTGOING_4_19_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 700000.0
+      }
+    ]
+  }
+}

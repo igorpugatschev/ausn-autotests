@@ -1,0 +1,139 @@
+[
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationProcessesRegression.Awaiting registration without cancel sent restart possible",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestOperationProcessesRegression.test_awaiting_registration_without_cancel_sent_restart_possible",
+      "fixtures_or_variables": [
+        "admin_client",
+        "auth_headers",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "model.isSentRestartPossible is True"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationProcessesRegression.test_awaiting_registration_without_cancel_sent_restart_possible`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationProcessesRegression.Failed with cancel sent restart not possible",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestOperationProcessesRegression.test_failed_with_cancel_sent_restart_not_possible",
+      "fixtures_or_variables": [
+        "admin_client",
+        "auth_headers",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "model.isSentRestartPossible is False"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationProcessesRegression.test_failed_with_cancel_sent_restart_not_possible`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationProcessesRegression.Canceled operation sent process status success",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestOperationProcessesRegression.test_canceled_operation_sent_process_status_success",
+      "fixtures_or_variables": [
+        "admin_client",
+        "auth_headers",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "model.sentProcess is not None",
+        "model.sentProcess.status == 'SUCCESS'"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationProcessesRegression.test_canceled_operation_sent_process_status_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestOperationProcessesRegression.Cancel not found process status processing",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestOperationProcessesRegression.test_cancel_not_found_process_status_processing",
+      "fixtures_or_variables": [
+        "admin_client",
+        "auth_headers",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "model.cancelProcess is not None",
+        "model.cancelProcess.status == 'PROCESSING'"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestOperationProcessesRegression.test_cancel_not_found_process_status_processing`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestProcessHistory.Process history schema",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestProcessHistory.test_process_history_schema",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "{'id', 'entity_id', 'process_type', 'source_table', 'inn', 'event_type', 'previous_status', 'current_status', 'refusal_to_accept', 'metadata', 'protocol_fns_version', 'created_at', 'updated_at'}.issubset(columns)"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestProcessHistory.test_process_history_schema`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_admin_operation_processes.py",
+    "source_test": "TestProcessHistory.Unbind partner records exist in process history",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_admin_operation_processes.py",
+      "source_test": "TestProcessHistory.test_unbind_partner_records_exist_in_process_history",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "process_types <= {'UNBIND_PARTNER_MANUAL', 'UNBIND_PARTNER_AUTO'}",
+        "all((row['event_type'] == 'STATUS_CHANGING' for row in rows))"
+      ]
+    },
+    "description": "Источник pytest: `tests\\api\\test_admin_operation_processes.py` -> `TestProcessHistory.test_unbind_partner_records_exist_in_process_history`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  }
+]

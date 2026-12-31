@@ -1,0 +1,47 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ACQUIRING_INCOMING_4_4_1_FNS-P5",
+    "operationIdempotencyKey": "ACQ-P5-001",
+    "operationDocId": "TEST-ACQ-P5",
+    "traceId": "trace-acquiring_incoming_4_4_1_fns-P5",
+    "operationType": "17",
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "amount": 187995.46,
+    "currencyCode": "RUB",
+    "kbk": null,
+    "paymentPurpose": "Зачисление суммы возмещения по операциям с платежными картами. Сумма 187995.46 руб. Комиссия банка 3621.54 руб.",
+    "chargeDate": "2026-01-23",
+    "inn": "900000000031",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "30232810000000001234",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1_FNS-P-005: Возмещение с суммы (genitive case, PKAUSN-1639)",
+  "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+  "expected": {
+    "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 187995.46
+      }
+    ]
+  }
+}

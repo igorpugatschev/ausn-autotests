@@ -1,0 +1,459 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-20-tax-regime-change",
+    "name": "UC-20_Tax_Regime_Change",
+    "description": "Смена объекта налогообложения",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "POST Смена налогового режима",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200, 400 или 409', () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 409]));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "if (pm.response.code === 200) { pm.test('Заявка создана', () => { try { const j = pm.response.json(); pm.expect(j).to.have.any.keys('id','status','type'); } catch(e) { pm.expect(pm.response.text().length).to.be.above(0); } }); } else if (pm.response.code === 409) { pm.test('409: есть message', () => pm.expect(pm.response.json()).to.have.property('message')); pm.test('409: нет ERROR', () => pm.expect(JSON.stringify(pm.response.json())).to.not.include('ERROR')); } else if (pm.response.code === 400) { pm.test('400: ошибка валидации', () => pm.expect(pm.response.json()).to.have.any.keys('message','error','validation')); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-tax-regime",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taxObject\": \"INCOME_MINUS_EXPENSES\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-20_03: Смена объекта для ИП < 30 дней (IMMEDIATELY)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200, 201 или 409', () => pm.expect(pm.response.code).to.be.oneOf([200, 201, 409]));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Ответ содержит UUID заявки или 409', () => { const j = pm.response.json(); if (pm.response.code !== 409) { pm.expect(j).to.have.property('uuid_conditional') || pm.expect(j).to.have.property('id'); } });",
+                  "pm.test('Сохраняем application_id', () => { const j = pm.response.json(); const id = j.uuid || j.id; if(id) pm.environment.set('application_id', id); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"inn\": \"900000000031\", \"ipInformation\": {\"lastName\": \"Первоисточник\", \"firstName\": \"Сократ\", \"middleName\": \"Сократович\"}, \"updateRequestDate\": \"2026-03-23T10:00:00Z\", \"taxObject\": \"INCOME_MINUS_EXPENSES\", \"dateUpdateType\": \"IMMEDIATELY\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-tax-regime",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "POST Смена режима → 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Нет доступа', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-tax-regime",
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-20_04: Невалидный taxObject - ошибка валидации 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поле error = VALIDATION_ERROR', () => { const j = pm.response.json(); pm.expect(j.error).to.equal('VALIDATION_ERROR'); });",
+                  "pm.test('Поле details присутствует', () => { const j = pm.response.json(); pm.expect(j.details).to.be.an('array'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"inn\": \"900000000031\", \"ipInformation\": {\"lastName\": \"Первоисточник\", \"firstName\": \"Сократ\", \"middleName\": \"Сократович\"}, \"updateRequestDate\": \"2026-03-23T10:00:00Z\", \"taxObject\": \"INVALID_VALUE\", \"dateUpdateType\": \"NEXT_YEAR\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-tax-regime",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-20_05: Невалидный dateUpdateType - ошибка валидации 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поле error = VALIDATION_ERROR', () => { const j = pm.response.json(); pm.expect(j.error).to.equal('VALIDATION_ERROR'); });",
+                  "pm.test('Поле details присутствует', () => { const j = pm.response.json(); pm.expect(j.details).to.be.an('array'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"inn\": \"900000000031\", \"ipInformation\": {\"lastName\": \"Первоисточник\", \"firstName\": \"Сократ\", \"middleName\": \"Сократович\"}, \"updateRequestDate\": \"2026-03-23T10:00:00Z\", \"taxObject\": \"INCOME\", \"dateUpdateType\": \"INVALID_TYPE\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-tax-regime",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-20_06: Смена объекта без авторизации - 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поле error = UNAUTHORIZED', () => { const j = pm.response.json(); pm.expect(j.error).to.equal('UNAUTHORIZED'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": ""
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"inn\": \"900000000031\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-tax-regime",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Boundary",
+      "item": [
+        {
+          "name": "TC-20_01: Смена объекта налогообложения (INCOME → INCOME_MINUS_EXPENSES)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200, 201 или 409', () => pm.expect(pm.response.code).to.be.oneOf([200, 201, 409]));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Ответ содержит UUID заявки или 409', () => { const j = pm.response.json(); if (pm.response.code !== 409) { pm.expect(j).to.have.property('uuid_conditional') || pm.expect(j).to.have.property('id'); } });",
+                  "pm.test('Сохраняем application_id', () => { const j = pm.response.json(); const id = j.uuid || j.id; if(id) pm.environment.set('application_id', id); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"inn\": \"900000000031\", \"ipInformation\": {\"lastName\": \"Первоисточник\", \"firstName\": \"Сократ\", \"middleName\": \"Сократович\"}, \"updateRequestDate\": \"2026-03-23T10:00:00Z\", \"taxObject\": \"INCOME_MINUS_EXPENSES\", \"dateUpdateType\": \"NEXT_YEAR\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-tax-regime",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-20_02: Смена объекта налогообложения (INCOME_MINUS_EXPENSES → INCOME)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200, 201 или 409', () => pm.expect(pm.response.code).to.be.oneOf([200, 201, 409]));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Ответ содержит UUID заявки или 409', () => { const j = pm.response.json(); if (pm.response.code !== 409) { pm.expect(j).to.have.property('uuid_conditional') || pm.expect(j).to.have.property('id'); } });",
+                  "pm.test('Сохраняем application_id', () => { const j = pm.response.json(); const id = j.uuid || j.id; if(id) pm.environment.set('application_id', id); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ul}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"inn\": \"9000000027\", \"ulInformation\": {\"kpp\": \"770000007\", \"organizationName\": \"Общество с ограниченной ответственностью \\\"Отделенный страж\\\"\"}, \"updateRequestDate\": \"2026-03-23T10:00:00Z\", \"taxObject\": \"INCOME\", \"dateUpdateType\": \"NEXT_YEAR\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-tax-regime",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

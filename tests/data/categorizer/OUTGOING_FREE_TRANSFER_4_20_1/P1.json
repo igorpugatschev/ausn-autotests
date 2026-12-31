@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-free-out-p001",
+    "operationIdempotencyKey": "TEST-FREE-OUT-P001",
+    "operationDocId": "TEST-FREE-OUT-P001",
+    "inn": "9000000100",
+    "amount": 50000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-22",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Безвозмездная передача денежных средств",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Благотворительный фонд",
+      "inn": "9000000094",
+      "account": "40702810000123456789"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_FREE_TRANSFER_4_20_1-P-001: Безвозмездная передача денежных средств",
+  "ruleName": "OUTGOING_FREE_TRANSFER_4_20_1",
+  "expected": {
+    "ruleName": "OUTGOING_FREE_TRANSFER_4_20_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

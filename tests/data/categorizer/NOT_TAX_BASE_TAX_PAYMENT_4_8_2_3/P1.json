@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ntb-p003",
+    "operationIdempotencyKey": "TEST-NTB-4-8-2-3-P001",
+    "operationDocId": "TEST-NTB-4-8-2-3-P001",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Уплата налога на прибыль организаций",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИФНС",
+      "inn": "9000000100",
+      "account": "40102810000870003401"
+    },
+    "kbk": "18210101000011000100"
+  },
+  "description": "TC-NOT_TAX_BASE_TAX_PAYMENT_4_8_2_3-P-001: Уплата налога на прибыль",
+  "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_3",
+  "expected": {
+    "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

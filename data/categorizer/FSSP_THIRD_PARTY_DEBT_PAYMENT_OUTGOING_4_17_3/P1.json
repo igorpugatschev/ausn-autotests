@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "FSSP-4717-P1-001",
+    "traceId": "900000000031_FSSP-4717-P1-001",
+    "inn": "900000000031",
+    "amount": 5000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationIdempotencyKey": "FSSP-4717-P1-001",
+    "operationDocId": "FSSP-4717-P1-001",
+    "operationType": "01",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата задолженности по ИП №12345 в пользу третьего лица",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов Тест Тестович",
+      "inn": "900000000031",
+      "account": "40702810000870003499",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "УФК по Нижегородской области",
+      "inn": "9000000005",
+      "account": "03212643000000013228",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-FSSP-4717-P-001: Оплата в пользу третьего лица (payer.inn != inn)",
+  "ruleName": "FSSP_THIRD_PARTY_DEBT_PAYMENT_OUTGOING_4_17_3",
+  "expected": {
+    "ruleName": "FSSP_THIRD_PARTY_DEBT_PAYMENT_OUTGOING_4_17_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 5000.0
+      }
+    ]
+  }
+}

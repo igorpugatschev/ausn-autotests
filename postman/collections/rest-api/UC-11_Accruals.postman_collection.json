@@ -1,0 +1,444 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-11-accruals",
+    "name": "UC-11_Accruals",
+    "description": "REST API тесты для UC-11_Accruals",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "TC-UC-11_01: Просмотр баланса ЕНС и ОСС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('ossBalance');",
+                  "  pm.expect(j).to.have.property('ensRequisite');",
+                  "  pm.expect(j).to.have.property('ossRequisite');",
+                  "});",
+                  "pm.test('ossBalance структура', () => {",
+                  "  const ob = pm.response.json().ossBalance;",
+                  "  pm.expect(ob).to.have.property('balance');",
+                  "  pm.expect(ob).to.have.property('date');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/balance",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-11_02: Просмотр предварительных начислений",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('result массив', () => pm.expect(pm.response.json().content).to.be.an('array'));",
+                  "pm.test('Структура элементов', () => {",
+                  "  const r = pm.response.json().content;",
+                  "  if (r && r.length > 0) {",
+                  "    const item = r[0];",
+                  "    pm.expect(item).to.have.any.keys('taxChargeId', 'periodMonth', 'periodYear', 'taxAmount', 'details');",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/preliminary",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-11_03: Просмотр истории начислений",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('content');",
+                  "  pm.expect(j).to.have.property('currentPage');",
+                  "  pm.expect(j).to.have.property('pageSize');",
+                  "  pm.expect(j).to.have.property('totalPages');",
+                  "});",
+                  "pm.test('content массив', () => pm.expect(pm.response.json().content).to.be.an('array'));",
+                  "pm.test('Структура элементов', () => {",
+                  "  const c = pm.response.json().content;",
+                  "  if (c && c.length > 0) {",
+                  "    const item = c[0];",
+                  "    pm.expect(item).to.have.any.keys('taxChargeId', 'period', 'chargeDate', 'dueDate', 'amount', 'groupTypeCode');",
+                  "    pm.environment.set('tax_charge_id', item.taxChargeId);",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/history?page=0&pageSize=20",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-11_04: Просмотр детальной информации по начислению",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Проверка наличия переменной taxChargeId",
+                  "const taxChargeId = pm.environment.get('taxChargeId');",
+                  "if (!taxChargeId) {",
+                  "  console.warn('taxChargeId не найден! Получаем из preliminary...');",
+                  "  pm.sendRequest({",
+                  "    url: pm.environment.get('base_url') + '/api/v1/accrual/preliminary',",
+                  "    method: 'GET',",
+                  "    header: {",
+                  "      'Accept': 'application/json',",
+                  "      'Authorization': pm.environment.get('auth_token_registered_ip')",
+                  "    }",
+                  "  }, function (err, res) {",
+                  "    if (err) {",
+                  "      console.error('Ошибка получения preliminary:', err);",
+                  "    } else if (res.code === 200) {",
+                  "      const json = res.json();",
+                  "      if (json.content && json.content.length > 0) {",
+                  "        pm.environment.set('taxChargeId', json.content[0].taxChargeId);",
+                  "        console.log('taxChargeId получен:', json.content[0].taxChargeId);",
+                  "      } else {",
+                  "        console.error('Preliminary пуст');",
+                  "      }",
+                  "    } else {",
+                  "      console.error('Ошибка получения preliminary:', res.code, res.reason);",
+                  "    }",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.any.keys('groupTypeCode', 'amount', 'dueDate', 'period', 'creationDate', 'estimations');",
+                  "});",
+                  "pm.test('estimations структура', () => {",
+                  "  const e = pm.response.json().estimations;",
+                  "  if (e) {",
+                  "    pm.expect(e).to.have.any.keys('effectiveTaxType', 'taxBaseAmount', 'taxRateValue', 'taxAmount');",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/history/{{taxChargeId}}",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-11_07: Фильтрация истории начислений по периоду",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Фильтрация по периоду', () => {",
+                  "  const content = pm.response.json().content;",
+                  "  const dateFrom = new Date('2025-01-01');",
+                  "  const dateTo = new Date('2025-12-31');",
+                  "  content.forEach(item => {",
+                  "    const chargeDate = new Date(item.chargeDate);",
+                  "    pm.expect(chargeDate >= dateFrom && chargeDate <= dateTo).to.be.true;",
+                  "  });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/history?dateFrom=2025-01-01&dateTo=2025-12-31&page=0&pageSize=20",
+              "query": [
+                {
+                  "key": "dateFrom",
+                  "value": "2025-01-01"
+                },
+                {
+                  "key": "dateTo",
+                  "value": "2025-12-31"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /accrual/oss - Начисления ОСС",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/oss",
+              "query": []
+            },
+            "description": "Получение информации по начислениям ОСС"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Ответ содержит начисления ОСС\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.be.an('object');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /accrual/history/{taxChargeId} - Детали истории",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/history/{{tax_charge_id}}",
+              "query": []
+            },
+            "description": "Просмотр карточки записи из истории начислений"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Ответ содержит детали\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('id');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "TC-UC-11_05: Просмотр начислений без прав Aggregates",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 OK или 403 Forbidden', () => pm.expect([200, 403]).to.include(pm.response.code));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "if (pm.response.code === 200) {",
+                  "  pm.test('Предупреждение о правах', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('warning', 'message');",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/preliminary",
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-11_06: Просмотр начислений - без авторизации",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401 Unauthorized', () => pm.response.to.have.status(401));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Тело ошибки', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.any.keys('code', 'message', 'error');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/balance",
+              "query": []
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

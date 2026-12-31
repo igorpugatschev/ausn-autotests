@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-acq-refund-out-b001",
+    "operationIdempotencyKey": "TEST-ACQ-REFUND-OUT-B001",
+    "operationDocId": "TEST-ACQ-REFUND-OUT-B001",
+    "inn": "900000000031",
+    "amount": 100.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат денежных средств по эквайринговым операциям",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232"
+    },
+    "kbk": null
+  },
+  "description": "TC-ACQ_REFUND_OUTGOING_FNS-B-001: Минимальный счёт 30232",
+  "ruleName": "ACQ_REFUND_OUTGOING_FNS",
+  "expected": {
+    "ruleName": "ACQ_REFUND_OUTGOING_FNS",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 100.0
+      }
+    ]
+  }
+}

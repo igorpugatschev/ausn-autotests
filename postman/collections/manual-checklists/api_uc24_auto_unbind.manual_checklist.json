@@ -1,0 +1,400 @@
+[
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindExternalRequest.Tc2404 already unbound no new process",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindExternalRequest.test_tc2404_already_unbound_no_new_process",
+      "fixtures_or_variables": [
+        "core_db_session",
+        "unbind_inn_unbound"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "count_after <= count_before"
+      ],
+      "extracted_test_data": {
+        "inn": "<unbind_inn_unbound>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindExternalRequest.test_tc2404_already_unbound_no_new_process`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindExternalRequest.Tc2409 profiles state after unbind",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindExternalRequest.test_tc2409_profiles_state_after_unbind",
+      "fixtures_or_variables": [
+        "auto_unbind_inn",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "profiles is not None",
+        "profiles.bind_partner_status == 'NOT_BIND'",
+        "profiles.registration_status == 'IS_NOT_AUSN_CLIENT'"
+      ],
+      "extracted_test_data": {
+        "inn": "<auto_unbind_inn>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindExternalRequest.test_tc2409_profiles_state_after_unbind`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindExternalRequestNegative.Tc2407 retry policy calculation",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindExternalRequestNegative.test_tc2407_retry_policy_calculation",
+      "fixtures_or_variables": [
+        "auto_unbind_inn",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "retry_deadline_at is not None",
+        "abs((deadline - expected_deadline).total_seconds()) < 86400"
+      ],
+      "extracted_test_data": {
+        "status": "<row[3]>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindExternalRequestNegative.test_tc2407_retry_policy_calculation`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindBFFState.Tc2410 taxpayers state after unbind",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindBFFState.test_tc2410_taxpayers_state_after_unbind",
+      "fixtures_or_variables": [
+        "auto_unbind_inn",
+        "front_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "taxpayers.is_client_with_account is False",
+        "taxpayers.was_client_of_this_partner is True",
+        "taxpayers.status is None"
+      ],
+      "extracted_test_data": {
+        "inn": "<auto_unbind_inn>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindBFFState.test_tc2410_taxpayers_state_after_unbind`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindEOM.Tc2402 success auto unbind eom",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindEOM.test_tc2402_success_auto_unbind_eom",
+      "fixtures_or_variables": [
+        "core_db_session",
+        "eom_unbind_ausn_client_inn"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "event is not None",
+        "event['status'] in ('PROCESSING', 'CONFIRMED', 'FAILED')",
+        "event['archived'] is False",
+        "process['source_type'] == 'EOM'",
+        "process['source_event_id'] == event_id",
+        "process['inn'] == inn",
+        "process['reason_code'] == ReasonCode.UNREGISTRATION",
+        "process['status'] == 'SUCCESS'",
+        "profile is not None",
+        "profile.bind_partner_status == 'NOT_BIND'",
+        "profile.registration_status == 'IS_NOT_AUSN_CLIENT'"
+      ],
+      "extracted_test_data": {
+        "inn": "<eom_unbind_ausn_client_inn>",
+        "event_id": "<_insert_eom_unbound_event(core_db_session, inn)>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindEOM.test_tc2402_success_auto_unbind_eom`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindEOM.Tc2402 eom unbind not ausn client still bound",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindEOM.test_tc2402_eom_unbind_not_ausn_client_still_bound",
+      "fixtures_or_variables": [
+        "core_db_session",
+        "eom_unbind_not_ausn_client_inn"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "event is not None",
+        "event['status'] in ('PROCESSING', 'CONFIRMED', 'FAILED')",
+        "process['source_type'] == 'EOM'",
+        "process['source_event_id'] == event_id",
+        "process['reason_code'] == ReasonCode.UNREGISTRATION",
+        "process['status'] == 'SUCCESS'",
+        "profile is not None",
+        "profile.registration_status == 'IS_NOT_AUSN_CLIENT'",
+        "profile.bind_partner_status == 'NOT_BIND'"
+      ],
+      "extracted_test_data": {
+        "inn": "<eom_unbind_not_ausn_client_inn>",
+        "event_id": "<_insert_eom_unbound_event(core_db_session, inn)>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindEOM.test_tc2402_eom_unbind_not_ausn_client_still_bound`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindEOM.Tc2405 active manual process keeps eom new",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindEOM.test_tc2405_active_manual_process_keeps_eom_new",
+      "fixtures_or_variables": [
+        "core_db_session",
+        "eom_unbind_ausn_client_inn"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "event is not None",
+        "event['status'] == 'NEW'",
+        "event['archived'] is False",
+        "profile is not None",
+        "profile.bind_partner_status == 'BIND'",
+        "profile.registration_status == 'AUSN_CLIENT'"
+      ],
+      "extracted_test_data": {
+        "inn": "<eom_unbind_ausn_client_inn>",
+        "manual_process_id": "<_insert_active_manual_unbind_process(core_db_session, inn)>",
+        "event_id": "<_insert_eom_unbound_event(core_db_session, inn)>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindEOM.test_tc2405_active_manual_process_keeps_eom_new`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindEOM.Tc2406 expired after 14 days",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindEOM.test_tc2406_expired_after_14_days",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindEOM.test_tc2406_expired_after_14_days`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestKafkaUnbindAutoRequest.Tc2411 send unbind action auto request",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestKafkaUnbindAutoRequest.test_tc2411_send_unbind_action_auto_request",
+      "fixtures_or_variables": [
+        "auto_unbind_inn",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "row is not None",
+        "send_result is not None",
+        "send_result",
+        "len(rows) > 0",
+        "latest[0] is not None",
+        "latest[2] == 'EXTERNAL_REQUEST'"
+      ],
+      "extracted_test_data": {
+        "inn": "<auto_unbind_inn>",
+        "request_id": "<str(uuid.uuid4())>",
+        "initial_bind_status": "<row[0]>",
+        "initial_reg_status": "<row[1]>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestKafkaUnbindAutoRequest.test_tc2411_send_unbind_action_auto_request`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestKafkaUnbindAutoRequest.Tc2412 wait for unbind action auto result",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestKafkaUnbindAutoRequest.test_tc2412_wait_for_unbind_action_auto_result",
+      "fixtures_or_variables": [
+        "auto_unbind_inn",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "body.get('status') == 'SUCCESS'",
+        "body.get('id') == request_id",
+        "body.get('inn') == inn",
+        "taxpayers_updated"
+      ],
+      "extracted_test_data": {
+        "inn": "<auto_unbind_inn>",
+        "request_id": "<str(uuid.uuid4())>",
+        "body": "<result.get('body', {})>",
+        "taxpayers_updated": "<body.get('unbindDate') is not None>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestKafkaUnbindAutoRequest.test_tc2412_wait_for_unbind_action_auto_result`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestKafkaUnbindAutoRequestNegative.Tc2413 invalid inn no result",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestKafkaUnbindAutoRequestNegative.test_tc2413_invalid_inn_no_result",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "body.get('status') in ('FAILED', 'REJECTED')"
+      ],
+      "extracted_test_data": {
+        "invalid_inn": "000000000000",
+        "request_id": "<str(uuid.uuid4())>",
+        "body": "<result.get('body', {})>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestKafkaUnbindAutoRequestNegative.test_tc2413_invalid_inn_no_result`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestKafkaUnbindAutoRequestNegative.Tc2414 already unbound no new auto process",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestKafkaUnbindAutoRequestNegative.test_tc2414_already_unbound_no_new_auto_process",
+      "fixtures_or_variables": [
+        "core_db_session",
+        "unbind_inn_unbound"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "count_after <= count_before"
+      ],
+      "extracted_test_data": {
+        "inn": "<unbind_inn_unbound>",
+        "request_id": "<str(uuid.uuid4())>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestKafkaUnbindAutoRequestNegative.test_tc2414_already_unbound_no_new_auto_process`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindCorrectIntegration.Tc2401 insert unbind auto event and verify",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindCorrectIntegration.test_tc2401_insert_unbind_auto_event_and_verify",
+      "fixtures_or_variables": [
+        "auto_unbind_inn",
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "found",
+        "row is not None",
+        "bind_partner_status == 'NOT_BIND'",
+        "registration_status == 'IS_NOT_AUSN_CLIENT'",
+        "process_status in ('PROCESSING', 'SUCCESS', 'NEW')"
+      ],
+      "extracted_test_data": {
+        "inn": "<auto_unbind_inn>",
+        "event_id": "<str(uuid.uuid4())>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindCorrectIntegration.test_tc2401_insert_unbind_auto_event_and_verify`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+    "source_test": "TestAutoUnbindCorrectIntegration.Tc2404 already unbound no auto process",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc24_auto_unbind.py",
+      "source_test": "TestAutoUnbindCorrectIntegration.test_tc2404_already_unbound_no_auto_process",
+      "fixtures_or_variables": [
+        "core_db_session",
+        "unbind_inn_unbound"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "after_count == before_count"
+      ],
+      "extracted_test_data": {
+        "inn": "<unbind_inn_unbound>",
+        "event_id": "<str(uuid.uuid4())>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc24_auto_unbind.py` -> `TestAutoUnbindCorrectIntegration.test_tc2404_already_unbound_no_auto_process`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  }
+]

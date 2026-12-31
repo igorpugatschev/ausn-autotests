@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-excess-refund-4-p001",
+    "operationIdempotencyKey": "TEST-EXCESS-REFUND-4-P001",
+    "operationDocId": "TEST-EXCESS-REFUND-4-P001",
+    "inn": "900000000031",
+    "amount": 2000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат средств по делу об административном правонарушении",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Казначейство",
+      "inn": "9000000051",
+      "account": "03900000000000045678"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-EXCESS_REFUND_4-P-001: Administrative penalty refund from government account",
+  "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_4",
+  "expected": {
+    "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 2000.0
+      }
+    ]
+  }
+}

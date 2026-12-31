@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "partial-b-in-b001",
+    "operationIdempotencyKey": "PARTIAL-B-IN-B001",
+    "operationDocId": "PARTIAL-B-IN-B001",
+    "inn": "900000000031",
+    "amount": 100.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Получение заработной платы Б100.00+",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Работодатель",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40802810000870003498"
+    },
+    "kbk": null
+  },
+  "description": "B1: Сумма в кодировке = сумме операции - весь доход в налоговую базу",
+  "ruleName": "SPECIAL_MARKUP_PARTIAL_BASE_PLUS_B_INCOMING",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_PARTIAL_BASE_PLUS_B_INCOMING",
+    "markupItems": [
+      {"taxBaseCode": "1", "categoryCode": null, "taxBaseAmount": 100.0},
+      {"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 0.0}
+    ]
+  }
+}

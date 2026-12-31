@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "CONTRIB-P2-001",
+    "traceId": "trace-contrib-p2-001",
+    "inn": "900000000031",
+    "amount": 1000000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "30232100100000000003",
+    "operationType": "17",
+    "docNo": "53002",
+    "chargeDate": "2026-01-24",
+    "drawDate": "2026-01-24",
+    "operationIdempotencyKey": "idem-contrib-p2-001",
+    "operationDocId": "doc-contrib-p2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Вклад в уставный капитал ООО Тест",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ВЛАДЕЛЕЦ",
+      "inn": "9000000056",
+      "kpp": "770000015",
+      "account": "30232100100000000003",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40702810000870003499",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-CONTRIBUTION_TO_CAPITAL_4_22_2-P-002: Вклад в уставный капитал",
+  "ruleName": "CONTRIBUTION_TO_CAPITAL_4_22_2",
+  "expected": {
+    "ruleName": "CONTRIBUTION_TO_CAPITAL_4_22_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 1000000.0
+      }
+    ]
+  }
+}

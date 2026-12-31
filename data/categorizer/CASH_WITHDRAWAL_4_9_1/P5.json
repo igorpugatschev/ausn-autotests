@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-cash-withdrawal-001",
+    "traceId": "trace-cash-withdrawal-001",
+    "inn": "900000000031",
+    "amount": 8000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "CW-001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Отражение операции снятия наличных в атм 22.01.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "20202810000000001234",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-CASH_WITHDRAWAL-P-005: Отражение операции снятия наличных в АТМ",
+  "ruleName": "CASH_WITHDRAWAL_4_9_1",
+  "expected": {
+    "ruleName": "CASH_WITHDRAWAL_4_9_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 8000.0
+      }
+    ]
+  }
+}

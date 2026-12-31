@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-BUS-P4-004",
+    "traceId": "trace-inc-bus-p4-004",
+    "inn": "900000000031",
+    "amount": 120000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "41004",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "По счёту №100 за услуги связи",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "АО КОНТРАГЕНТ",
+      "inn": "9000000110",
+      "kpp": "770000053",
+      "account": "60311810000000003456",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "ruleName": "INCOMING_FROM_BUSINESS_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 120000.0
+      }
+    ]
+  },
+  "description": "TC-INCOMING_FROM_BUSINESS_4_1_2-P4",
+  "ruleName": "INCOMING_FROM_BUSINESS_4_1_2"
+}

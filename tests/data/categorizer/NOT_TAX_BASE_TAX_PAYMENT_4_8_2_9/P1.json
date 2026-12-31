@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ntb-p009",
+    "operationIdempotencyKey": "TEST-NTB-4-8-2-9-P001",
+    "operationDocId": "TEST-NTB-4-8-2-9-P001",
+    "inn": "900000000031",
+    "amount": 30000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Уплата налога на игорный бизнес",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Казино",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИФНС",
+      "inn": "9000000100",
+      "account": "40102810000870003401"
+    },
+    "kbk": "18210605000021000110"
+  },
+  "description": "TC-NOT_TAX_BASE_TAX_PAYMENT_4_8_2_9-P-001: Уплата налога на игорный бизнес",
+  "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_9",
+  "expected": {
+    "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_9",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 30000.0
+      }
+    ]
+  }
+}

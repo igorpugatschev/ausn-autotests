@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-acq-in-n002",
+    "operationIdempotencyKey": "TEST-ACQ-IN-N002",
+    "operationDocId": "TEST-ACQ-IN-N002",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Зачисление средств по терминалам эквайринга от клиентов",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "40722810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Продавец",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1_FNS-N-002: Счёт не 30232/30233",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

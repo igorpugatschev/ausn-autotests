@@ -1,0 +1,187 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-0-landing",
+    "name": "UC-0_Landing",
+    "description": "Просмотр лендинг-страницы АУСН",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "GET Список заявлений",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => { const j = pm.response.json(); pm.expect(j).to.have.property('content'); pm.expect(j).to.have.property('totalItems'); });",
+                  "pm.test('content массив', () => pm.expect(pm.response.json().content).to.be.an('array'));",
+                  "const c = pm.response.json().content; if(c&&c.length>0) pm.environment.set('application_id', c[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application?page=0&pageSize=10",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "GET Заявления по типу POSSIBILITY_TAXPAYER",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('content — непустой массив', () => { const content = pm.response.json().content; pm.expect(content).to.be.an('array'); pm.expect(content.length).to.be.above(0); });",
+                  "pm.test('Все заявления имеют запрошенный тип', () => pm.expect(pm.response.json().content.every(item => item.type === 'POSSIBILITY_TAXPAYER')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application?page=0&pageSize=10&type=POSSIBILITY_TAXPAYER",
+              "query": []
+            },
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Authorization", "value": "{{auth_token}}"},
+              {"key": "X-Client-Data", "value": "{{auth_token}}"}
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "GET Заявления по типу REGISTRATION_APPLICATION",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('content — непустой массив', () => { const content = pm.response.json().content; pm.expect(content).to.be.an('array'); pm.expect(content.length).to.be.above(0); });",
+                  "pm.test('Все заявления имеют запрошенный тип', () => pm.expect(pm.response.json().content.every(item => item.type === 'REGISTRATION_APPLICATION')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application?page=0&pageSize=10&type=REGISTRATION_APPLICATION",
+              "query": []
+            },
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Authorization", "value": "{{auth_token}}"},
+              {"key": "X-Client-Data", "value": "{{auth_token}}"}
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "GET Заявления → 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Нет доступа', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application",
+              "query": []
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "GET Заявления с неизвестным типом → 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application?type=UNKNOWN_APPLICATION_TYPE",
+              "query": []
+            },
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Authorization", "value": "{{auth_token}}"},
+              {"key": "X-Client-Data", "value": "{{auth_token}}"}
+            ]
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

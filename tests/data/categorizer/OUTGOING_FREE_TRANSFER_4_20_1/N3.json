@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-free-transfer-n003",
+    "operationIdempotencyKey": "TEST-OUTGOING_FREE_TRANSFER-N003",
+    "operationDocId": "TEST-OUTGOING_FREE_TRANSFER-N003",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата по договору поставки",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Поставщик",
+      "inn": "9000000100",
+      "account": "40702810000870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_FREE_TRANSFER-N-003: Оплата по договору (НЕ безвозмездная)",
+  "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_GOODS_SERVICES_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

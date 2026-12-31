@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-BUS-N5-005",
+    "traceId": "trace-inc-bus-n5-005",
+    "inn": "900000000031",
+    "amount": 120000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "41013",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Возврат переплаты",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ПЛАТЕЛЬЩИК",
+      "inn": "900000000111",
+      "account": "40802810000000009999",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  },
+  "description": "TC-INCOMING_FROM_BUSINESS_4_1_2-N5"
+}

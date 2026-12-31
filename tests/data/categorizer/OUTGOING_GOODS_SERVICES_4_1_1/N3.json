@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-N3-003",
+    "traceId": "trace-outgoing-gs-n3-003",
+    "operationIdempotencyKey": "OUT-N3-003",
+    "operationDocId": "90018",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90018",
+    "chargeDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Штраф за нарушение договора",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО ШТРАФ",
+      "inn": "9000000072",
+      "kpp": "770000033",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-N-003: Штраф за нарушение договора (negative - contains договор в негативном контексте)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

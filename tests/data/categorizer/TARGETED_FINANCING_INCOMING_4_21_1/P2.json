@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "TARGETED-P2-001",
+    "traceId": "trace-targeted-fin-p2-001",
+    "inn": "900000000031",
+    "amount": 1000000.00,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810000000000002",
+    "operationType": "17",
+    "docNo": "51002",
+    "chargeDate": "2026-01-24",
+    "drawDate": "2026-01-24",
+    "operationIdempotencyKey": "idem-targeted-p2-001",
+    "operationDocId": "doc-targeted-p2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Субсидия на развитие бизнеса",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "МИНИСТЕРСТВО",
+      "inn": "9000000093",
+      "kpp": "770000014",
+      "account": "40817810500000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40817810000000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "FALLBACK_TO_DEFAULT": true
+  }
+}

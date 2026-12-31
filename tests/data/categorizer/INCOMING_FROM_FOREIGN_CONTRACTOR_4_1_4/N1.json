@@ -1,0 +1,24 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-FOREIGN-N1-001",
+    "traceId": "trace-inc-foreign-n1-001",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "37006",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "USD",
+    "operationType": "17",
+    "paymentPurpose": "reference №123 for goods",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-N-001: OUTGOING направление - не должно匹配",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

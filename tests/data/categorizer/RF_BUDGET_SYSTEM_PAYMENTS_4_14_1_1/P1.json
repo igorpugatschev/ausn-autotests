@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-rf-budget-1-p001",
+    "operationIdempotencyKey": "TEST-RF-BUDGET-1-P001",
+    "operationDocId": "TEST-RF-BUDGET-1-P001",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Уплата налога на прибыль",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИФНС",
+      "inn": "9000000051",
+      "account": "40102810000870003499"
+    },
+    "kbk": "18211621000000000100"
+  },
+  "description": "TC-RF_BUDGET_1-P-001: RF budget system payment with KBK substring 2100",
+  "ruleName": "RF_BUDGET_SYSTEM_PAYMENTS_4_14_1_1",
+  "expected": {
+    "ruleName": "RF_BUDGET_SYSTEM_PAYMENTS_4_14_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ret-out-n001",
+    "operationIdempotencyKey": "TEST-RET-OUT-N001",
+    "operationDocId": "TEST-RET-OUT-N001",
+    "inn": "900000000031",
+    "amount": 8000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат денежных средств за товар",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Продавец",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232900000000000045"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_RETURN_OF_INCOME_4_5_1-N-001: Счёт не 407/408",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

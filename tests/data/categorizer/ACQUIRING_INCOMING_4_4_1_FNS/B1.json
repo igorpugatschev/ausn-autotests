@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-acq-in-b001",
+    "operationIdempotencyKey": "TEST-ACQ-IN-B001",
+    "operationDocId": "TEST-ACQ-IN-B001",
+    "inn": "900000000031",
+    "amount": 500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Эквайринг зачисление",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-ACQUIRING_INCOMING_4_4_1_FNS-B-001: Минимальный счёт 30232",
+  "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+  "expected": {
+    "ruleName": "ACQUIRING_INCOMING_4_4_1_FNS",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 500.0
+      }
+    ]
+  }
+}

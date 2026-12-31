@@ -1,0 +1,38 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-cash-withdrawal-001",
+    "traceId": "trace-cash-withdrawal-001",
+    "inn": "900000000031",
+    "amount": 8000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "CW-001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Выдача наличных денег в банкомате №00445566",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "20202810000000001234",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-CASH_WITHDRAWAL-B-004: Счет получателя не начинается с 20202 - не должно применяться",
+  "ruleName": "CASH_WITHDRAWAL_4_9_1",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

@@ -1,0 +1,523 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-17-profile",
+    "name": "UC-17_Profile",
+    "description": "REST API тесты для UC-17_Profile",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "TC-17_01: Просмотр профиля ИП - успешный сценарий",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поле name присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('name'); });",
+                  "pm.test('Поле taxObject присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('taxObject'); });",
+                  "pm.test('Поле inn присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('inn'); });",
+                  "pm.test('Поле kpp = null (ИП)', () => { const j = pm.response.json(); pm.expect(j.kpp).to.be.null; });",
+                  "pm.test('Поле oktmo присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('oktmo'); });",
+                  "pm.test('Контактное лицо заполнено', () => { const j = pm.response.json(); pm.expect(j.lastName).to.exist; pm.expect(j.firstName).to.exist; });",
+                  "pm.test('Поле permissions - массив', () => { const j = pm.response.json(); pm.expect(j.permissions).to.be.an('array'); });",
+                  "pm.test('taxObject имеет допустимое значение', () => { const j = pm.response.json(); pm.expect(['INCOME', 'INCOME_MINUS_EXPENSES']).to.include(j.taxObject); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              }
+            ],
+            "body": null,
+            "url": {
+              "raw": "{{base_url}}/api/v1/taxpayer",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-17_02: Просмотр профиля ЮЛ - успешный сценарий",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поле name присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('name'); });",
+                  "pm.test('Поле taxObject присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('taxObject'); });",
+                  "pm.test('Поле inn присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('inn'); });",
+                  "pm.test('Поле kpp заполнено (ЮЛ)', () => { const j = pm.response.json(); pm.expect(j.kpp).to.equal('770000007'); });",
+                  "pm.test('Поле oktmo присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('oktmo'); });",
+                  "pm.test('Контактное лицо заполнено', () => { const j = pm.response.json(); pm.expect(j.lastName).to.exist; pm.expect(j.firstName).to.exist; });",
+                  "pm.test('Поле permissions - массив', () => { const j = pm.response.json(); pm.expect(j.permissions).to.be.an('array'); });",
+                  "pm.test('taxObject имеет допустимое значение', () => { const j = pm.response.json(); pm.expect(['INCOME', 'INCOME_MINUS_EXPENSES']).to.include(j.taxObject); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ul}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              }
+            ],
+            "body": null,
+            "url": {
+              "raw": "{{base_url}}/api/v1/taxpayer",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "GET /auth - Статус авторизации",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/auth",
+              "query": []
+            },
+            "description": "Получение статуса авторизации текущего пользователя"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Ответ содержит информацию об авторизации\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('authenticated');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /bankinfo - Информация о банке",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/bankinfo",
+              "query": []
+            },
+            "description": "Получение информации о банке"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Ответ содержит информацию о банке\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('name');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /feature-flags - Все флаги функций",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/feature-flags",
+              "query": []
+            },
+            "description": "Получение всех флагов функций пользователя"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Ответ содержит список флагов\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.be.an('array');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /feature-flags/{key} - Значение флага",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/feature-flags/FEATURE_KEY",
+              "query": []
+            },
+            "description": "Получение значения конкретного флага функции"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /feature-flags - Установка флага",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/feature-flags",
+              "query": []
+            },
+            "description": "Установка значения флага функции",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"key\": \"FEATURE_KEY\", \"value\": true}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "TC-17_03: Просмотр профиля без авторизации - 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поле error = UNAUTHORIZED', () => { const j = pm.response.json(); pm.expect(j.error).to.equal('UNAUTHORIZED'); });",
+                  "pm.test('Поле message присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('message'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": ""
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              }
+            ],
+            "body": null,
+            "url": {
+              "raw": "{{base_url}}/api/v1/taxpayer",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-17_04: Просмотр профиля не зарегистрированного НП - 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поле error = NOT_FOUND', () => { const j = pm.response.json(); pm.expect(j.error).to.equal('NOT_FOUND'); });",
+                  "pm.test('Поле message присутствует', () => { const j = pm.response.json(); pm.expect(j).to.have.property('message'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              }
+            ],
+            "body": null,
+            "url": {
+              "raw": "{{base_url}}/api/v1/taxpayer",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-17_05: Просмотр профиля с истёкшим токеном - 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поле error = UNAUTHORIZED', () => { const j = pm.response.json(); pm.expect(j.error).to.equal('UNAUTHORIZED'); });",
+                  "pm.test('Сообщение об истечении токена', () => { const j = pm.response.json(); pm.expect(j.message.toLowerCase()).to.include('истёк') || pm.expect(j.message.toLowerCase()).to.include('invalid'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{invalid_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              }
+            ],
+            "body": null,
+            "url": {
+              "raw": "{{base_url}}/api/v1/taxpayer",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-17_06: Просмотр профиля снятого с учёта НП",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поле unregistrationTime может быть null или дата', () => { const j = pm.response.json(); pm.expect(j.unregistrationTime).to.satisfy(v => v === null || typeof v === 'string'); });",
+                  "pm.test('Поле unregistrationReason может быть null или строка', () => { const j = pm.response.json(); pm.expect(j.unregistrationReason).to.satisfy(v => v === null || typeof v === 'string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              }
+            ],
+            "body": null,
+            "url": {
+              "raw": "{{base_url}}/api/v1/taxpayer",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-17_07: Проверка структуры ответа (JSON Schema)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля присутствуют', () => { const j = pm.response.json(); pm.expect(j).to.have.property('name'); pm.expect(j).to.have.property('taxObject'); pm.expect(j).to.have.property('inn'); pm.expect(j).to.have.property('registrationTime'); pm.expect(j).to.have.property('permissions'); });",
+                  "pm.test('Тип name - string', () => { const j = pm.response.json(); pm.expect(j.name).to.be.a('string'); });",
+                  "pm.test('Тип taxObject - string', () => { const j = pm.response.json(); pm.expect(j.taxObject).to.be.a('string'); });",
+                  "pm.test('Тип inn - string (10-12 цифр)', () => { const j = pm.response.json(); pm.expect(j.inn).to.match(/^[0-9]{10,12}$/); });",
+                  "pm.test('Тип permissions - array', () => { const j = pm.response.json(); pm.expect(j.permissions).to.be.an('array'); });",
+                  "pm.test('registrationTime - Date', () => { const j = pm.response.json(); pm.expect(j.registrationTime).to.match(/^[0-9]{4}-[0-9]{2}-[0-9]{2}T/); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json, text/plain, */*"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "ru,en;q=0.9"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+              }
+            ],
+            "body": null,
+            "url": {
+              "raw": "{{base_url}}/api/v1/taxpayer",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

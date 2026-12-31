@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-emp-p001",
+    "operationIdempotencyKey": "TEST-EMPLOYEE-PAYMENTS-P001",
+    "operationDocId": "TEST-EMPLOYEE-PAYMENTS-P001",
+    "inn": "900000000031",
+    "amount": 85000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Перечисление заработной платы за январь 2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Иванов Иван Иванович",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-EMPLOYEE_PAYMENTS-P-001: Выплаты работникам по трудовому договору",
+  "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+  "expected": {
+    "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 85000.0
+      }
+    ]
+  }
+}

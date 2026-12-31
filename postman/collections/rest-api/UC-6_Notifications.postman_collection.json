@@ -1,0 +1,537 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-6-notifications",
+    "name": "UC-6_Notifications",
+    "description": "REST API тесты для UC-6_Notifications",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "TC-UC-6_01: Список уведомлений - успешно",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('totalPages');",
+                  "    pm.expect(j).to.have.property('totalItems');",
+                  "    pm.expect(j).to.have.property('currentPage');",
+                  "    pm.expect(j).to.have.property('content');",
+                  "});",
+                  "pm.test('content - массив', () => pm.expect(pm.response.json().content).to.be.an('array'));",
+                  "// Сохраняем notificationId для использования в последующих тестах",
+                  "const c = pm.response.json().content;",
+                  "if (c && c.length > 0) {",
+                  "    pm.environment.set('notificationId', c[0].id);",
+                  "    console.log('notificationId сохранён:', c[0].id);",
+                  "} else {",
+                  "    console.warn('Список уведомлений пуст - notificationId не сохранён');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notification?page=0&pageSize=20",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-6_02: Детали уведомления - успешно",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Проверка наличия переменной notificationId",
+                  "const notificationId = pm.environment.get('notificationId');",
+                  "if (!notificationId) {",
+                  "  console.warn('notificationId не найден! Получаем первый из списка уведомлений...');",
+                  "  // Получаем список уведомлений и извлекаем первый ID",
+                  "  pm.sendRequest({",
+                  "    url: pm.environment.get('base_url') + '/api/v1/notification?page=0&pageSize=1',",
+                  "    method: 'GET',",
+                  "    header: {",
+                  "      'Accept': 'application/json',",
+                  "      'Authorization': pm.environment.get('auth_token_registered_ip')",
+                  "    }",
+                  "  }, function (err, res) {",
+                  "    if (err) {",
+                  "      console.error('Ошибка получения списка уведомлений:', err);",
+                  "    } else if (res.code === 200) {",
+                  "      const json = res.json();",
+                  "      if (json.content && json.content.length > 0) {",
+                  "        pm.environment.set('notificationId', json.content[0].id);",
+                  "        console.log('notificationId получен автоматически:', json.content[0].id);",
+                  "      } else {",
+                  "        console.error('Список уведомлений пуст');",
+                  "      }",
+                  "    } else {",
+                  "      console.error('Ошибка получения списка уведомлений:', res.code, res.reason);",
+                  "    }",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "",
+                  "// Проверка обязательных полей верхнего уровня",
+                  "pm.test('Обязательные поля: id, type, status, createAt, requestInfo, responseInfo', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('id');",
+                  "    pm.expect(j).to.have.property('type');",
+                  "    pm.expect(j).to.have.property('status');",
+                  "    pm.expect(j).to.have.property('createAt');",
+                  "    pm.expect(j).to.have.property('requestInfo');",
+                  "    pm.expect(j).to.have.property('responseInfo');",
+                  "});",
+                  "",
+                  "// Проверка type - корректное значение enum",
+                  "pm.test('type - корректное значение enum', () => {",
+                  "    const type = pm.response.json().type;",
+                  "    const validTypes = [",
+                  "        'REGISTRATION_APPLICATION',",
+                  "        'POSSIBILITY_TAXPAYER',",
+                  "        'UNREGISTRATION',",
+                  "        'CHANGE_TAX_REGIME',",
+                  "        'CANCEL_REGISTRATION',",
+                  "        'CANCEL_UNREGISTRATION',",
+                  "        'CANCEL_TAX_REGIME',",
+                  "        'CHANGE_PERMISSION',",
+                  "        'UNBOUND_PARTNER',",
+                  "        'CONTACT_PERSON_INFO_UPDATE'",
+                  "    ];",
+                  "    pm.expect(type).to.be.oneOf(validTypes);",
+                  "});",
+                  "",
+                  "// Проверка status - корректное значение enum",
+                  "pm.test('status - корректное значение enum', () => {",
+                  "    const status = pm.response.json().status;",
+                  "    const validStatuses = ['SUCCESS', 'ERROR', 'PROCESSING', 'CANCELLED'];",
+                  "    pm.expect(status).to.be.oneOf(validStatuses);",
+                  "});",
+                  "",
+                  "// Проверка createAt - формат date-time",
+                  "pm.test('createAt - формат date-time (ISO 8601)', () => {",
+                  "    const createAt = pm.response.json().createAt;",
+                  "    pm.expect(createAt).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}/);",
+                  "});",
+                  "",
+                  "// Проверка структуры requestInfo",
+                  "pm.test('requestInfo содержит обязательные поля', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.requestInfo) {",
+                  "        pm.expect(j.requestInfo).to.have.property('reason');",
+                  "        // Опциональные поля проверяются если присутствуют",
+                  "    }",
+                  "});",
+                  "",
+                  "// Проверка полей requestInfo",
+                  "pm.test('requestInfo.violationCodes - массив строк (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.requestInfo.violationCodes) {",
+                  "        pm.expect(j.requestInfo.violationCodes).to.be.an('array');",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('requestInfo.usnRegister - boolean (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.requestInfo.hasOwnProperty('usnRegister')) {",
+                  "        pm.expect(j.requestInfo.usnRegister).to.be.a('boolean');",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('requestInfo.taxObject - string (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.requestInfo.taxObject) {",
+                  "        pm.expect(j.requestInfo.taxObject).to.be.a('string');",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('requestInfo.eshnRegister - boolean (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.requestInfo.hasOwnProperty('eshnRegister')) {",
+                  "        pm.expect(j.requestInfo.eshnRegister).to.be.a('boolean');",
+                  "    }",
+                  "});",
+                  "",
+                  "// Проверка структуры responseInfo",
+                  "pm.test('responseInfo содержит обязательное поле cancelable', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.responseInfo) {",
+                  "        pm.expect(j.responseInfo).to.have.property('cancelable');",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('responseInfo.cancelable - boolean', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.responseInfo && j.responseInfo.cancelable !== undefined) {",
+                  "        pm.expect(j.responseInfo.cancelable).to.be.a('boolean');",
+                  "    }",
+                  "});",
+                  "",
+                  "// Проверка опциональных полей responseInfo",
+                  "pm.test('responseInfo.expectedRegistrationDate - date (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.responseInfo.expectedRegistrationDate) {",
+                  "        pm.expect(j.responseInfo.expectedRegistrationDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('responseInfo.possibleRegistrationNextMonthDateList - массив (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.responseInfo.possibleRegistrationNextMonthDateList) {",
+                  "        pm.expect(j.responseInfo.possibleRegistrationNextMonthDateList).to.be.an('array');",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('responseInfo.possibleRegistrationNextYearDate - date (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.responseInfo.possibleRegistrationNextYearDate) {",
+                  "        pm.expect(j.responseInfo.possibleRegistrationNextYearDate).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('responseInfo.successViolations - массив (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.responseInfo.successViolations) {",
+                  "        pm.expect(j.responseInfo.successViolations).to.be.an('array');",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('responseInfo.refusalToAccept - массив (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.responseInfo.refusalToAccept) {",
+                  "        pm.expect(j.responseInfo.refusalToAccept).to.be.an('array');",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('responseInfo.cancellation - объект (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.responseInfo.cancellation) {",
+                  "        pm.expect(j.responseInfo.cancellation).to.be.an('object');",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('responseInfo.integratorErrors - массив (если присутствует)', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.responseInfo.integratorErrors) {",
+                  "        pm.expect(j.responseInfo.integratorErrors).to.be.an('array');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notification/{{notificationId}}",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-6_03: Пустой список уведомлений",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('content');",
+                  "    pm.expect(j).to.have.property('totalPages');",
+                  "});",
+                  "pm.test('content - массив (может быть пустым)', () => pm.expect(pm.response.json().content).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notification?page=0&pageSize=1",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-6_04: Фильтр уведомлений по дате",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Фильтрация по дате работает', () => {",
+                  "    const content = pm.response.json().content;",
+                  "    pm.expect(content).to.be.an('array');",
+                  "    // Все уведомления в диапазоне дат",
+                  "    content.forEach(item => {",
+                  "        const date = new Date(item.createAt);",
+                  "        pm.expect(date).to.be.at.least(new Date('2026-01-01'));",
+                  "        pm.expect(date).to.be.at.most(new Date('2026-12-31'));",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notification?page=0&pageSize=20&startDate=2026-01-01&endDate=2026-12-31",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "TC-UC-6_05: Невалидный тип уведомления",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Ошибка валидации типа', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'validation');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notification?page=0&pageSize=20&type=INVALID_TYPE",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-6_06: Невалидный статус уведомления",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Ошибка валидации статуса', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'validation');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notification?page=0&pageSize=20&status=INVALID_STATUS",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-6_07: Несуществующий ID уведомления",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Сообщение: не найдено', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'detail');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/notification/00000000-0000-0000-0000-000000000000",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

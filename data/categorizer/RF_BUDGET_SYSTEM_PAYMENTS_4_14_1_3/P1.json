@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-rf-budget-3-p001",
+    "operationIdempotencyKey": "TEST-RF-BUDGET-3-P001",
+    "operationDocId": "TEST-RF-BUDGET-3-P001",
+    "inn": "900000000031",
+    "amount": 3000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Штраф в ПФР за нарушение",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ПФР",
+      "inn": "9000000051",
+      "account": "40102810000870003499"
+    },
+    "kbk": "39211607090060000140"
+  },
+  "description": "TC-RF_BUDGET_3-P-001: RF budget system внебюджетный фонд penalty",
+  "ruleName": "RF_BUDGET_SYSTEM_PAYMENTS_4_14_1_3",
+  "expected": {
+    "ruleName": "RF_BUDGET_SYSTEM_PAYMENTS_4_14_1_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 3000.0
+      }
+    ]
+  }
+}

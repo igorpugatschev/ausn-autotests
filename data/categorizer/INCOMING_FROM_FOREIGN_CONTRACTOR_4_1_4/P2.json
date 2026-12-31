@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-FOREIGN-P2-002",
+    "traceId": "trace-inc-foreign-p2-002",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "37002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "USD",
+    "operationType": "17",
+    "paymentPurpose": "swift payment reference ABC-2026 for goods",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "FOREIGN BANK",
+      "inn": null,
+      "account": "30111840200000000001",
+      "bic": "CITIUSX0",
+      "bankName": "CITIBANK N.A.",
+      "corAccount": null
+    }
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-P-002: SWIFT transfer с reference от иностранного банка",
+  "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+  "expected": {
+    "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 250000.0
+      }
+    ]
+  }
+}

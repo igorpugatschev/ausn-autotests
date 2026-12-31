@@ -1,0 +1,39 @@
+{
+  "description": "TC-CONTRACT_BREACH_2-P-004: неустойка по договору с государственным заказчиком",
+  "type": "OPERATION",
+  "body": {
+    "id": "CON-BR-GOV-P1-001",
+    "traceId": "trace-con-br-gov-p1-001",
+    "inn": "900000000031",
+    "amount": 100000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "CBG001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "kbk": "18211160701010000140",
+    "paymentPurpose": "неустойка по договору с государственным заказчиком",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "УФК ПО МОСКОВСКОЙ ОБЛАСТИ",
+      "inn": "9000000046",
+      "account": "03100643000000017500",
+      "bic": "044525001",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "expected": {
+    "ruleName": "CONTRACTUAL_OR_DEBT_OBLIGATIONS_BREACH_PAYMENTS_4_14_2_2",
+    "markupItems": [{"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 100000.0}]
+  }
+}

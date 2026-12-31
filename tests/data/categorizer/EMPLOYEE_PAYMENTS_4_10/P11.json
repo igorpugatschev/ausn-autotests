@@ -1,0 +1,62 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "employee-payment-001",
+    "traceId": "trace-employee-payment-001",
+    "inn": "9000000051",
+    "amount": "50000.00",
+    "docNo": "456",
+    "drawDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "ООО Ромашка",
+      "inn": "9000000051",
+      "corAccount": "30101810400000000225",
+      "account": "40702810100000054321",
+      "bic": "044525974",
+      "kpp": "770000013",
+      "bankName": "АО Тинькофф Банк"
+    },
+    "recipient": {
+      "name": "Иванов Иван Иванович",
+      "inn": "900000000048",
+      "corAccount": "30101810400000000225",
+      "account": "40817810900000000001",
+      "bic": "044525225",
+      "kpp": null,
+      "bankName": "ПАО Сбербанк"
+    },
+    "chargeDate": "2026-01-25",
+    "uin": null,
+    "paymentPurpose": "Заработная плата за январь 2026 г.",
+    "creatorStatus": null,
+    "kbk": null,
+    "oktmo": null,
+    "taxEvidence": null,
+    "taxPeriod": null,
+    "taxDocNumber": null,
+    "taxDocDate": null,
+    "accountNumber": "40702810100000054321",
+    "operationType": "S",
+    "cashFlowDirection": "OUTGOING",
+    "categorySource": null,
+    "markupItems": null,
+    "operationIdempotencyKey": "employee-payment-001",
+    "operationDocId": "doc-employee-payment-001"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+  "expected": {
+    "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0,
+        "foreignCurrencyAmount": null
+      }
+    ]
+  }
+}

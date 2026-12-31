@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-N7-007",
+    "traceId": "trace-outgoing-gs-n7-007",
+    "operationIdempotencyKey": "OUT-N7-007",
+    "operationDocId": "90022",
+    "inn": "900000000031",
+    "amount": 90000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90022",
+    "chargeDate": "2026-01-29",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Залоговый взнос",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО ЗАЛОГ",
+      "inn": "9000000076",
+      "kpp": "770000037",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-N-007: Залоговый взнос (negative - contains залог)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

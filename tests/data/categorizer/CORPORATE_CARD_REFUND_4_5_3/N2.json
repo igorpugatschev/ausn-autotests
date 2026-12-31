@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-corp-ref-n002",
+    "operationIdempotencyKey": "TEST-CORP-REF-N002",
+    "operationDocId": "TEST-CORP-REF-N002",
+    "inn": "900000000031",
+    "amount": 4500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат по карте",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Клиент",
+      "inn": "900000000098",
+      "account": "40722810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-CORPORATE_CARD_REFUND_4_5_3-N-002: Счёт не 30232",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

@@ -1,0 +1,1029 @@
+{
+  "info": {
+    "_postman_id": "manual-test_uc07_operations",
+    "name": "AUSN Manual Regression - UC07 OPERATIONS",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestUC07Operations",
+      "item": [
+        {
+          "name": "Operations list success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?cashFlowDirection=INCOMING&page=0&pageSize=20&sortBy=DRAW_DATE&sortOrder=DESC",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_list_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_list_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"DESC\"\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"DESC\"\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations list pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_list_pagination`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_list_pagination\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response_page0.status_code == 200\",\n    \"response_page1.status_code == 200\",\n    \"body0['currentPage'] == 0\",\n    \"body0['pageSize'] == 5\",\n    \"body1['currentPage'] == 1\",\n    \"body1['pageSize'] == 5\",\n    \"body0['totalPages'] == body1['totalPages']\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations list filter by date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?cashFlowDirection=INCOMING&page=0&pageSize=20&startDate=2026-03-01&endDate=2026-03-31&sortBy=DRAW_DATE&sortOrder=DESC",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_list_filter_by_date`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_list_filter_by_date\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"start_dt <= op_date <= end_dt\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"startDate\": \"2026-03-01\",\n      \"endDate\": \"2026-03-31\",\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"DESC\"\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    },\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"startDate\": \"2026-03-01\",\n      \"endDate\": \"2026-03-31\",\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"DESC\"\n    },\n    \"body\": \"<response.json()>\",\n    \"op_date_str\": \"<op['paymentSide']['chargeDate']>\",\n    \"op_date_str_clean\": \"<op_date_str[:10]>\",\n    \"op_date\": \"<datetime.strptime(op_date_str_clean, '%Y-%m-%d').replace(tzinfo=UTC)>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations list filter outgoing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?cashFlowDirection=OUTGOING&page=0&pageSize=20&sortBy=DRAW_DATE&sortOrder=DESC",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_list_filter_outgoing`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_list_filter_outgoing\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"cashFlowDirection\": \"OUTGOING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"DESC\"\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    },\n    \"params\": {\n      \"cashFlowDirection\": \"OUTGOING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"DESC\"\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operation details success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=0&pageSize=1",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operation_details_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operation_details_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"operation_id is not None\",\n    \"response.status_code == 200\",\n    \"'operationId' in body\",\n    \"'traceId' in body\",\n    \"'canBeEdited' in body\",\n    \"'body' in body\",\n    \"'amount' in op_body\",\n    \"'categorySource' in op_body\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 1\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"operation_id\": \"<content[0].get('operationId') or content[0].get('id')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operation details not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation/ffffffff-ffff-ffff-ffff-ffffffffffff",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operation_details_not_found`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operation_details_not_found\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 404\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation/ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"nonexistent_id\": \"ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"url\": \"/api/v1/operation/ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations export csv",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation/export?cashFlowDirection=INCOMING&startDate=2026-03-01&endDate=2026-03-31&sortBy=DRAW_DATE&sortOrder=DESC&page=0&pageSize=100&format=CSV",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_export_csv`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_export_csv\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"'csv' in content_type.lower() or 'octet-stream' in content_type.lower() or 'text' in content_type.lower()\",\n    \"'attachment' in content_disposition\",\n    \"len(response_text) > 0\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation/export\",\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"startDate\": \"2026-03-01\",\n      \"endDate\": \"2026-03-31\",\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"DESC\",\n      \"page\": 0,\n      \"pageSize\": 100,\n      \"format\": \"CSV\"\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation/export\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"startDate\": \"2026-03-01\",\n      \"endDate\": \"2026-03-31\",\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"DESC\",\n      \"page\": 0,\n      \"pageSize\": 100,\n      \"format\": \"CSV\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations export empty",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation/export?cashFlowDirection=INCOMING&startDate=2020-01-01&endDate=2020-12-31&format=CSV",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_export_empty`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_export_empty\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"'csv' in content_type.lower() or 'octet-stream' in content_type.lower()\",\n    \"len(lines) <= 2\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation/export\",\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"startDate\": \"2020-01-01\",\n      \"endDate\": \"2020-12-31\",\n      \"format\": \"CSV\"\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation/export\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"startDate\": \"2020-01-01\",\n      \"endDate\": \"2020-12-31\",\n      \"format\": \"CSV\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations invalid sort field",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?cashFlowDirection=INCOMING&page=0&pageSize=20&sortBy=INVALID_FIELD&sortOrder=DESC",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_invalid_sort_field`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_invalid_sort_field\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 400\",\n    \"any((k in body for k in ('message', 'error', 'errors', 'detail', 'validation')))\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"sortBy\": \"INVALID_FIELD\",\n      \"sortOrder\": \"DESC\"\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"sortBy\": \"INVALID_FIELD\",\n      \"sortOrder\": \"DESC\"\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations invalid sort order",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?cashFlowDirection=INCOMING&page=0&pageSize=20&sortBy=DRAW_DATE&sortOrder=INVALID",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_invalid_sort_order`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_invalid_sort_order\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 400\",\n    \"any((k in body for k in ('message', 'error', 'errors', 'detail', 'validation')))\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"INVALID\"\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"page\": 0,\n      \"pageSize\": 20,\n      \"sortBy\": \"DRAW_DATE\",\n      \"sortOrder\": \"INVALID\"\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations invalid page negative",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=-1&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_invalid_page_negative`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_invalid_page_negative\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 400\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": -1,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": -1,\n      \"pageSize\": 20\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations invalid page size zero",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=0&pageSize=0",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_invalid_page_size_zero`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_invalid_page_size_zero\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 400\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 0\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 0\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations max page size boundary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=0&pageSize=1000",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_max_page_size_boundary`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_max_page_size_boundary\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400)\",\n    \"body['pageSize'] == 1000\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 1000\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 1000\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operation details invalid uuid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation/not-a-uuid",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operation_details_invalid_uuid`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operation_details_invalid_uuid\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation/not-a-uuid\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation/not-a-uuid\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations invalid cash flow direction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?cashFlowDirection=INVALID_DIRECTION&page=0&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_invalid_cash_flow_direction`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_invalid_cash_flow_direction\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"cashFlowDirection\": \"INVALID_DIRECTION\",\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"cashFlowDirection\": \"INVALID_DIRECTION\",\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations list no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=0&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_list_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_list_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operation details no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation/00000000-0000-0000-0000-000000000001",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operation_details_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operation_details_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation/00000000-0000-0000-0000-000000000001\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation/00000000-0000-0000-0000-000000000001\",\n    \"headers\": {\n      \"Accept\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations list response structure",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=0&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_list_response_structure`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_list_response_structure\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"isinstance(body['content'], list)\",\n    \"isinstance(body['currentPage'], int)\",\n    \"isinstance(body['pageSize'], int)\",\n    \"isinstance(body['totalPages'], int)\",\n    \"field in body\",\n    \"isinstance(op, dict)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations list response time",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=0&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_list_response_time`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_list_response_time\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response_time_ms < 1000\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations list content type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=0&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_list_content_type`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_list_content_type\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"'application/json' in content_type\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 20\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operations list empty",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?cashFlowDirection=INCOMING&startDate=2015-01-01&endDate=2015-12-31&page=0&pageSize=20",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operations_list_empty`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operations_list_empty\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"isinstance(content, list)\",\n    \"body['totalPages'] == 0\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"startDate\": \"2015-01-01\",\n      \"endDate\": \"2015-12-31\",\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/operation\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"cashFlowDirection\": \"INCOMING\",\n      \"startDate\": \"2015-01-01\",\n      \"endDate\": \"2015-12-31\",\n      \"page\": 0,\n      \"pageSize\": 20\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Operation manual edit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/operation?page=0&pageSize=1",
+            "description": "Источник pytest: `tests\\api\\test_uc07_operations.py` -> `TestUC07Operations.test_operation_manual_edit`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc07_operations.py\",\n  \"source_test\": \"TestUC07Operations.test_operation_manual_edit\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"operation_id is not None\",\n    \"response.status_code in (200, 400, 404)\",\n    \"any((k in body for k in ('operationId', 'id', 'message', 'categorySource')))\",\n    \"any((k in body for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/operation\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 1\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"operation_id\": \"<content[0].get('operationId') or content[0].get('id')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

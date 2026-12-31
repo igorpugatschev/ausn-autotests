@@ -1,0 +1,24 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-cash-deposit-001",
+    "traceId": "trace-cash-deposit-001",
+    "inn": "900000000031",
+    "amount": 80000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "CD-001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Пополнение счёта через банкомат №00223344",
+    "categorySource": "ACCOUNTING",
+    "payer": null
+  },
+  "description": "TC-CASH_DEPOSIT-N-006: Пополнение через банкомат (payer = null)",
+  "ruleName": "CASH_DEPOSIT_4_9_2",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

@@ -1,0 +1,302 @@
+[
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary applicable tax object",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_applicable_tax_object",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_applicable_tax_object`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary bank rights group",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_bank_rights_group",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_bank_rights_group`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary citizenship",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_citizenship",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_citizenship`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary date update type",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_date_update_type",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_date_update_type`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary deduction code",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_deduction_code",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_deduction_code`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary document type",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_document_type",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_document_type`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary integrator error",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_integrator_error",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_integrator_error`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary payment code",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_payment_code",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_payment_code`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary plan date calendar",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_plan_date_calendar",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_plan_date_calendar`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary reason code",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_reason_code",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_reason_code`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary reorganization info code",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_reorganization_info_code",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_reorganization_info_code`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary tax object",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_tax_object",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_tax_object`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary uninsured payment code",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_uninsured_payment_code",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_uninsured_payment_code`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary usn register",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_usn_register",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_usn_register`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_uc25_dictionaries.py",
+    "source_test": "TestUC25Dictionaries.Dictionary violation code",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_uc25_dictionaries.py",
+      "source_test": "TestUC25Dictionaries.test_dictionary_violation_code",
+      "fixtures_or_variables": [
+        "auth_headers",
+        "http_client"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": []
+    },
+    "description": "Источник pytest: `tests\\api\\test_uc25_dictionaries.py` -> `TestUC25Dictionaries.test_dictionary_violation_code`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  }
+]

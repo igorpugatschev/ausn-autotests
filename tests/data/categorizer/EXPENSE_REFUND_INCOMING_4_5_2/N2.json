@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-exp-ref-in-n002",
+    "operationIdempotencyKey": "TEST-EXP-REF-IN-N002",
+    "operationDocId": "TEST-EXP-REF-IN-N002",
+    "inn": "900000000031",
+    "amount": 6000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат за товар",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232900000000000045"
+    },
+    "recipient": {
+      "name": "ООО Покупатель",
+      "inn": "900000000096",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-EXPENSE_REFUND_INCOMING_4_5_2-N-002: Счёт не 407/408",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

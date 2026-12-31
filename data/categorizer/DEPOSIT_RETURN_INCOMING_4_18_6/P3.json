@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DEPOSIT-RETURN-P3-001",
+    "traceId": "trace-deposit-return-p3-001",
+    "inn": "9000000027",
+    "amount": 10000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810900000000003",
+    "operationType": "17",
+    "docNo": "52003",
+    "chargeDate": "2026-01-25",
+    "drawDate": "2026-01-25",
+    "operationIdempotencyKey": "idem-deposit-return-p3-001",
+    "operationDocId": "doc-deposit-return-p3-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат задаточных средств",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ПАРТНЕР",
+      "inn": "9000000057",
+      "kpp": "770000016",
+      "account": "40702810900000000003",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "Общество с ограниченной ответственностью \"Отделенный страж\"",
+      "inn": "9000000027",
+      "account": "40702810900000000003",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "Positive: возврат задаточных средств, no exclusions",
+  "ruleName": "DEPOSIT_RETURN_INCOMING_4_18_6",
+  "expected": {
+    "ruleName": "DEPOSIT_RETURN_INCOMING_4_18_6",
+    "markupItems": [
+      {
+        "taxBaseCode": "4",
+        "categoryCode": null,
+        "taxBaseAmount": 10000000.0
+      }
+    ]
+  }
+}

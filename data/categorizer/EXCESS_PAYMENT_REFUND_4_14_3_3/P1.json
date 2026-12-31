@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-excess-refund-3-p001",
+    "operationIdempotencyKey": "TEST-EXCESS-REFUND-3-P001",
+    "operationDocId": "TEST-EXCESS-REFUND-3-P001",
+    "inn": "900000000031",
+    "amount": 3000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "90000000000004567890 возврат штрафа ПФР по ст.78 НК РФ",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПФР",
+      "inn": "9000000051",
+      "account": "40102810000870003499"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": "39211607090060000140"
+  },
+  "description": "TC-EXCESS_REFUND_3-P-001: Excess payment refund ( внебюджетные фонды penalties)",
+  "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_3",
+  "expected": {
+    "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 3000.0
+      }
+    ]
+  }
+}

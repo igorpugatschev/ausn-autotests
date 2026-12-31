@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "CONTRIB-P3-001",
+    "traceId": "trace-contrib-p3-001",
+    "inn": "9000000027",
+    "amount": 10000000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "30232100100000000003",
+    "operationType": "17",
+    "docNo": "53003",
+    "chargeDate": "2026-01-25",
+    "drawDate": "2026-01-25",
+    "operationIdempotencyKey": "idem-contrib-p3-001",
+    "operationDocId": "doc-contrib-p3-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Вклад в уставный капитал ООО Отделенный страж",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИНВЕСТОР",
+      "inn": "9000000057",
+      "kpp": "770000016",
+      "account": "30232100100000000003",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "Общество с ограниченной ответственностью \"Отделенный страж\"",
+      "inn": "9000000027",
+      "account": "40702810000870003499",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-CONTRIBUTION_TO_CAPITAL_4_22_2-P-003: Вклад в уставный капитал",
+  "ruleName": "CONTRIBUTION_TO_CAPITAL_4_22_2",
+  "expected": {
+    "ruleName": "CONTRIBUTION_TO_CAPITAL_4_22_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 10000000.0
+      }
+    ]
+  }
+}

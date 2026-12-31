@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "sbp-processing-reward-expense",
+    "operationIdempotencyKey": "SBP-PROCESSING-REWARD-EXPENSE",
+    "operationDocId": "SBP-PROCESSING-REWARD-EXPENSE",
+    "inn": "9000000001",
+    "amount": 4093.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810900000096267",
+    "operationType": "17",
+    "chargeDate": "2026-07-17",
+    "currencyCode": "USD",
+    "exchangeRate": 100.0,
+    "foreignCurrencyAmount": 40.93,
+    "paymentPurpose": "Вознаграждение за обработку операции по СБП на сумму 5847.00 рублей",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовый плательщик",
+      "inn": "9000000001",
+      "account": "40702810900000096267"
+    },
+    "recipient": {
+      "name": "БАНК ГПБ (АО)",
+      "inn": "9000000118",
+      "account": "70601810291812720213"
+    },
+    "kbk": null
+  },
+  "description": "Вознаграждение за обработку операции по СБП относится к расходу",
+  "ruleName": "SBP_PROCESSING_REWARD_OUTGOING_4_7_1_GPB",
+  "expected": {
+    "ruleName": "SBP_PROCESSING_REWARD_OUTGOING_4_7_1_GPB",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "taxBaseAmount": 4093.0,
+        "foreignCurrencyAmount": 40.93
+      }
+    ]
+  }
+}

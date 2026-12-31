@@ -1,0 +1,36 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "TAXES_FEES_DEDUCTIBLE_4_8_1-B6",
+    "traceId": "trace-taxes_fees_deductible_4_8_1-B6",
+    "operationIdempotencyKey": "TAX-B6-006",
+    "operationDocId": "TEST-001",
+    "operationId": "tax-fees-001",
+    "cashFlowDirection": "OUTGOING",
+    "docNo": "TEST-001",
+    "operationType": "01",
+    "accountNumber": "40802810000870003498",
+    "amount": 32500.0,
+    "foreignCurrencyAmount": null,
+    "kbk": "18210602010021000110",
+    "creatorStatus": "09",
+    "paymentPurpose": "Налог на имущество физических лиц за 2025 год",
+    "drawDate": "2026-01-23",
+    "inn": "900000000031",
+    "categorySource": "ACCOUNTING",
+    "payer": null,
+    "recipient": {
+      "name": "УФК по г. Москве",
+      "inn": "9000000107",
+      "account": "03100643000000018500",
+      "bic": "004525988",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-TAXES_FEES_DEDUCTIBLE_4_8_1-B-006: payer == null (negative)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

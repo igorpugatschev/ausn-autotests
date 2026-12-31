@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-incoming-refund-001",
+    "traceId": "trace-incoming-refund-001",
+    "operationIdempotencyKey": "INCOMING-REFUND-P001",
+    "operationDocId": "INR-001",
+    "inn": "900000000031",
+    "amount": 3000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "INR-001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Возврат по договору №123 от 10.01.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Качественный конек",
+      "inn": "9000000028",
+      "account": "40702810000000001001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "kbk": null
+  },
+  "description": "TC-EXPENSE_REFUND_INCOMING_4_5_2-P-001: Стандартный возврат от контрагента",
+  "ruleName": "EXPENSE_REFUND_INCOMING_4_5_2",
+  "expected": {
+    "ruleName": "EXPENSE_REFUND_INCOMING_4_5_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "4",
+        "categoryCode": null,
+        "taxBaseAmount": 3000.0
+      }
+    ]
+  }
+}

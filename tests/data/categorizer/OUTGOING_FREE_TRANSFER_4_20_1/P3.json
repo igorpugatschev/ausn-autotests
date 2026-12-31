@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-free-transfer-p003",
+    "operationIdempotencyKey": "TEST-OUTGOING_FREE_TRANSFER-P003",
+    "operationDocId": "TEST-OUTGOING_FREE_TRANSFER-P003",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Безвозмездная передача ОС",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Ромашка",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Калина",
+      "inn": "9000000100",
+      "account": "40702810000870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_FREE_TRANSFER-P-003: Безвозмездная передача имущества",
+  "ruleName": "OUTGOING_FREE_TRANSFER_4_20_1",
+  "expected": {
+    "ruleName": "OUTGOING_FREE_TRANSFER_4_20_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "taxBaseAmount": 250000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-taxes-refund-n003",
+    "operationIdempotencyKey": "TEST-TAXES-REFUND-N003",
+    "operationDocId": "TEST-TAXES-REFUND-N003",
+    "inn": "900000000031",
+    "amount": 15000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "90000000000004567890 возврат 78 НК РФ",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИФНС",
+      "inn": "9000000051",
+      "account": "40102810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": "18210602010021000110"
+  },
+  "description": "TC-TAXES_FEES_REFUND-N-003: Возврат без kbk из списка",
+  "ruleName": "TAXES_FEES_REFUND_4_8_5",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 15000.0
+      }
+    ]
+  }
+}

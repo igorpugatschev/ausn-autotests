@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-currency-exchange-p001",
+    "operationIdempotencyKey": "TEST-CURRENCY-EXCHANGE-P001",
+    "operationDocId": "TEST-CURRENCY-EXCHANGE-P001",
+    "inn": "900000000031",
+    "amount": 75000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Исполнена заявка клиента на покупку валюты по курсу 75.50",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-CURRENCY_EXCHANGE-P-001: Currency exchange between own accounts (non-taxable)",
+  "ruleName": "CURRENCY_EXCHANGE_INCOMING_OUTGOING_NON_TAXABLE_4_15_1",
+  "expected": {
+    "ruleName": "CURRENCY_EXCHANGE_INCOMING_OUTGOING_NON_TAXABLE_4_15_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 75000.0
+      }
+    ]
+  }
+}

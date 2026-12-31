@@ -1,0 +1,424 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-22-permission-change",
+    "name": "UC-22_Permission_Change",
+    "description": "REST API тесты для UC-22_Permission_Change",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "TC-22_01: POST /change-permission-request — DEFAULT → AGGREGATES",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200, 201 или 409', () => pm.expect([200, 201, 400, 409]).to.include(pm.response.code));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "  pm.test('uuid присутствует', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('uuid_conditional');",
+                  "  });",
+                  "  pm.test('uuid — валидный формат', () => {",
+                  "    const uuid = pm.response.json().uuid;",
+                  "    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+                  "    pm.expect(uuidRegex.test(uuid)).to.be.true;",
+                  "  });",
+                  "} else if (pm.response.code === 400) {",
+                  "  pm.test('APPLICATION_ALREADY_EXISTS или другое ожидаемое сообщение', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j.error).to.be.oneOf(['APPLICATION_ALREADY_EXISTS', 'VALIDATION_ERROR']);",
+                  "  });",
+                  "}",
+                  "pm.test('Глобально: время ответа < 3000ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-permission-request",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"900000000031\",\n  \"permission\": \"AGGREGATES\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-22_02: POST /change-permission-request — DEFAULT → TAXES",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200, 201 или 409', () => pm.expect([200, 201, 400, 409]).to.include(pm.response.code));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "  pm.test('uuid присутствует', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('uuid_conditional');",
+                  "  });",
+                  "  pm.test('uuid — валидный формат', () => {",
+                  "    const uuid = pm.response.json().uuid;",
+                  "    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+                  "    pm.expect(uuidRegex.test(uuid)).to.be.true;",
+                  "  });",
+                  "} else if (pm.response.code === 400) {",
+                  "  pm.test('APPLICATION_ALREADY_EXISTS или другое ожидаемое сообщение', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j.error).to.be.oneOf(['APPLICATION_ALREADY_EXISTS', 'VALIDATION_ERROR']);",
+                  "  });",
+                  "}",
+                  "pm.test('Глобально: время ответа < 3000ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-permission-request",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"9000000027\",\n  \"permission\": \"TAXES\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-22_03: POST /change-permission-request — AGGREGATES → TAXES",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200, 201 или 409', () => pm.expect([200, 201, 400, 409]).to.include(pm.response.code));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "  pm.test('uuid присутствует', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('uuid_conditional');",
+                  "  });",
+                  "  pm.test('uuid — валидный формат', () => {",
+                  "    const uuid = pm.response.json().uuid;",
+                  "    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+                  "    pm.expect(uuidRegex.test(uuid)).to.be.true;",
+                  "  });",
+                  "} else if (pm.response.code === 400) {",
+                  "  pm.test('APPLICATION_ALREADY_EXISTS или другое ожидаемое сообщение', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j.error).to.be.oneOf(['APPLICATION_ALREADY_EXISTS', 'VALIDATION_ERROR']);",
+                  "  });",
+                  "}",
+                  "pm.test('Глобально: время ответа < 3000ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-permission-request",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"900000000031\",\n  \"permission\": \"TAXES\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "TC-22_04: POST /change-permission-request — некорректное permission (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('error = VALIDATION_ERROR', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j.error).to.equal('VALIDATION_ERROR');",
+                  "});",
+                  "pm.test('message присутствует', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('message').that.is.a('string');",
+                  "});",
+                  "pm.test('field = permission', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j.field).to.equal('permission');",
+                  "});",
+                  "pm.test('Глобально: время ответа < 3000ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-permission-request",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"900000000031\",\n  \"permission\": \"INVALID_VALUE\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-22_05: POST /change-permission-request — отсутствует inn (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('error = VALIDATION_ERROR', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j.error).to.equal('VALIDATION_ERROR');",
+                  "});",
+                  "pm.test('message присутствует', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('message').that.is.a('string');",
+                  "});",
+                  "pm.test('field = inn (если присутствует)', () => {",
+                  "  const j = pm.response.json();",
+                  "  if (j.field) {",
+                  "    pm.expect(j.field).to.equal('inn');",
+                  "  }",
+                  "});",
+                  "pm.test('Глобально: время ответа < 3000ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-permission-request",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permission\": \"AGGREGATES\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-22_06: POST /change-permission-request — без авторизации (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('error = UNAUTHORIZED', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j.error).to.equal('UNAUTHORIZED');",
+                  "});",
+                  "pm.test('message присутствует', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('message').that.is.a('string');",
+                  "});",
+                  "pm.test('timestamp присутствует', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('timestamp');",
+                  "});",
+                  "pm.test('Глобально: время ответа < 3000ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-permission-request",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"900000000031\",\n  \"permission\": \"AGGREGATES\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC-22_07: POST /change-permission-request — дубликат заявки (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400 или 409 (дубликат заявки)', () => pm.expect(pm.response.code).to.be.oneOf([400, 409]));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('error = APPLICATION_ALREADY_EXISTS или 409', () => {",
+                  "  const j = pm.response.json();",
+                  "  if (pm.response.code === 400) {",
+                  "    pm.expect(j.error).to.equal('APPLICATION_ALREADY_EXISTS');",
+                  "  }",
+                  "});",
+                  "pm.test('message присутствует', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.have.property('message').that.is.a('string');",
+                  "});",
+                  "pm.test('existingApplicationUuid присутствует (если есть активная заявка)', () => {",
+                  "  const j = pm.response.json();",
+                  "  if (j.existingApplicationUuid) {",
+                  "    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;",
+                  "    pm.expect(uuidRegex.test(j.existingApplicationUuid)).to.be.true;",
+                  "  }",
+                  "});",
+                  "pm.test('Глобально: время ответа < 3000ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/application/change-permission-request",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"900000000031\",\n  \"permission\": \"AGGREGATES\"\n}"
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

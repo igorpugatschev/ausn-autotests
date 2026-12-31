@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-employee-payments-006",
+    "traceId": "trace-employee-payments-006",
+    "inn": "900000000031",
+    "amount": 80000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "EP-006",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Вознаграждение по договору ГПХ №5 от 10.01.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Петров Пётр Петрович",
+      "inn": "900000000016",
+      "account": "40817810000000006666",
+      "bic": "044525974",
+      "bankName": "ПАО ВТБ",
+      "corAccount": "30101810700000000974"
+    }
+  },
+  "description": "TC-EMPLOYEE_PAYMENTS-P-006: Вознаграждение по договору ГПХ",
+  "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+  "expected": {
+    "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 80000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "traceId": "trace-tax-overpayment-interest",
+    "inn": "9000000051",
+    "amount": "15000.00",
+    "drawDate": "2025-04-01",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "ФНС России",
+      "inn": "9000000053",
+      "account": "40101810000000010041",
+      "bic": "044525000",
+      "bankName": "ГУ Банка России по ЦФО"
+    },
+    "recipient": {
+      "name": "ООО Ромашка",
+      "inn": "9000000051",
+      "account": "40702810100000054321",
+      "bic": "044525225",
+      "bankName": "ПАО Сбербанк"
+    },
+    "chargeDate": null,
+    "paymentPurpose": "Проценты за несвоевременный возврат переплаты по налогу",
+    "kbk": "18210102010005000110",
+    "accountNumber": "40702810100000054321",
+    "operationType": "C",
+    "cashFlowDirection": "INCOMING",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "TAX_OVERPAYMENT_INTEREST_INCOMING_4_8_6",
+  "expected": {
+    "ruleName": "TAX_OVERPAYMENT_INTEREST_INCOMING_4_8_6",
+    "markupItems": [
+      {
+        "taxBaseCode": 5,
+        "taxBaseAmount": 15000.0
+      }
+    ]
+  }
+}

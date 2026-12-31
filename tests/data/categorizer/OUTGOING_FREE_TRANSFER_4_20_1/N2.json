@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-free-transfer-n002",
+    "operationIdempotencyKey": "TEST-OUTGOING_FREE_TRANSFER-N002",
+    "operationDocId": "TEST-OUTGOING_FREE_TRANSFER-N002",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Безвозмездная помощь",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Сидоров",
+      "inn": "9000000102",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_FREE_TRANSFER-N-002: INCOMING вместо OUTGOING",
+  "ruleName": "SIMPLE_INCOMING",
+  "expected": {
+    "ruleName": "SIMPLE_INCOMING",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "taxBaseAmount": 10000.0
+      }
+    ]
+  }
+}

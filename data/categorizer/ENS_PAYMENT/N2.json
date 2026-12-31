@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ens-payment-n002",
+    "operationIdempotencyKey": "TEST-ENS-PAYMENT-N002",
+    "operationDocId": "TEST-ENS-PAYMENT-N002",
+    "inn": "900000000031",
+    "amount": 5000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Платеж",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ФНС",
+      "inn": "9000000049",
+      "account": "40102810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-ENS_PAYMENT-N-002: KBK отсутствует",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

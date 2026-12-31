@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-interest-p002",
+    "operationIdempotencyKey": "TEST-LOAN-INTEREST-OUTGOING-P002",
+    "operationDocId": "TEST-LOAN-INTEREST-OUTGOING-P002",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Погашение процентов по договору (транш 001) от 241116",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов Иван Иванович",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ПАО АК БАРС БАНК",
+      "inn": "900000000006",
+      "account": "47427810345020027676"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_INTEREST_OUTGOING-P-002: Проценты по кредитной линии (транш)",
+  "ruleName": "LOAN_INTEREST_OUTGOING_4_11_2",
+  "expected": {
+    "ruleName": "LOAN_INTEREST_OUTGOING_4_11_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

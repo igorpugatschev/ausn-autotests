@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-employee-non-deduct-p002",
+    "operationIdempotencyKey": "TEST-EMPLOYEE-NON-DEDUCT-P002",
+    "operationDocId": "TEST-EMPLOYEE-NON-DEDUCT-P002",
+    "inn": "900000000031",
+    "amount": 30000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Матпомощь при увольнении",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "9000000100",
+      "account": "40817810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-EMPLOYEE_NON_DEDUCT-P-002: Матпомощь при увольнении",
+  "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+  "expected": {
+    "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 30000.0
+      }
+    ]
+  }
+}

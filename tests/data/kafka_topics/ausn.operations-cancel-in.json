@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "topic": "ausn.operations-cancel-in",
+    "description": "Source-driven operation cancellation cases",
+    "direction": "in",
+    "message_count": 2,
+    "acknowledgement_topic": "ausn.event"
+  },
+  "messages": [
+    {
+      "test_key": "TC-OC-MANAGED",
+      "test_name": "Cancel an owned operation document",
+      "case_mode": "managed_output",
+      "message": {
+        "type": "OPERATION_TO_CANCEL",
+        "body": {
+          "inn": "900000000000",
+          "documentIds": ["${AUSN_QA_MANAGED_DOCUMENT_ID}"],
+          "messageId": "operation-cancel-message"
+        }
+      }
+    },
+    {
+      "test_key": "TC-OC-CONTRACT-MISSING-DOCUMENTS",
+      "test_name": "Missing documentIds is rejected locally",
+      "case_mode": "contract_invalid",
+      "expected_validation_error": "missing required field: documentIds",
+      "message": {
+        "type": "OPERATION_TO_CANCEL",
+        "body": {
+          "inn": "900000000031",
+          "messageId": null
+        }
+      }
+    }
+  ]
+}

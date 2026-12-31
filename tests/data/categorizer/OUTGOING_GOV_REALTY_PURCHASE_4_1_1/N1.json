@@ -1,0 +1,29 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "GOV-REALTY-N1-001",
+    "traceId": "trace-gov-realty-n1-001",
+    "inn": "900000000031",
+    "amount": 3000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "58005",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Покупка недвижимости",
+    "categorySource": "ACCOUNTING",
+    "kbk": "18211401020020000410"
+  },
+  "description": "TC-OUTGOING_GOV_REALTY_PURCHASE_4_1_1-N-001: cashFlowDirection=INCOMING (не OUTGOING) — отрицательный",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "taxBaseAmount": 3000000.0
+      }
+    ]
+  }
+}

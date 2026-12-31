@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DEP-INT-IP-P2-002",
+    "traceId": "trace-dep-int-ip-p2-002",
+    "inn": "900000000009",
+    "amount": 7000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000000000001",
+    "docNo": "DIP002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "проценты по вкладу за март 2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "АО АЛЬФА-БАНК",
+      "inn": "9000000108",
+      "account": "47426810000000000002",
+      "bic": "044525593",
+      "bankName": "АО АЛЬФА-БАНК",
+      "corAccount": "30101810200000000593"
+    },
+    "recipient": {
+      "name": "ИП ПЕТРОВ",
+      "inn": "900000000009",
+      "account": "40802810000000000001",
+      "bic": "044525593",
+      "bankName": "АО АЛЬФА-БАНК",
+      "corAccount": "30101810200000000593"
+    }
+  },
+  "description": "TC-DEPOSIT_INTEREST-P-002: Deposit interest incoming (IP, lowercase проценты, account 47426)",
+  "ruleName": "DEPOSIT_INTEREST_INCOMING_4_13_2",
+  "expected": {
+    "ruleName": "DEPOSIT_INTEREST_INCOMING_4_13_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 7000.0
+      }
+    ]
+  }
+}

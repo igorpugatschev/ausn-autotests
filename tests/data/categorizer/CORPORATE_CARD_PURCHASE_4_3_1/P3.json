@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-corp-card-p003",
+    "operationIdempotencyKey": "TEST-CORP-CARD-P003",
+    "operationDocId": "TEST-CORP-CARD-P003",
+    "inn": "900000000031",
+    "amount": 890.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Отражение операции с картой покупка по чеку",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Кафе",
+      "inn": "900000000099",
+      "account": "30232900000000000045"
+    },
+    "kbk": null
+  },
+  "description": "TC-CORPORATE_CARD_PURCHASE_4_3_1-P-003: Расчёты через ТС по чеку",
+  "ruleName": "CORPORATE_CARD_PURCHASE_4_3_1",
+  "expected": {
+    "ruleName": "CORPORATE_CARD_PURCHASE_4_3_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 890.0
+      }
+    ]
+  }
+}

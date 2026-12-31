@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "RET-ADV-P1-001",
+    "traceId": "trace-ret-adv-p1-001",
+    "inn": "900000000031",
+    "amount": 5950.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "RA001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "остаток аванса по авансовому отчёту",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИВАНОВ ИВАН ИВАНОВИЧ",
+      "inn": "900000000009",
+      "account": "40817810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    }
+  },
+  "description": "TC-RETURN_ADVANCE-P-004: Return of remaining advance with 40817 account",
+  "ruleName": "RETURN_ADVANCE_FROM_EMPLOYEE_4_16_2",
+  "expected": {
+    "ruleName": "RETURN_ADVANCE_FROM_EMPLOYEE_4_16_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 5950.0
+      }
+    ]
+  }
+}

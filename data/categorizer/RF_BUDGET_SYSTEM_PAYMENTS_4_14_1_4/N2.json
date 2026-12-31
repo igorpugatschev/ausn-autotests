@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "RFB-1-4-N2-002",
+    "traceId": "trace-rfb-1-4-n2-002",
+    "inn": "900000000031",
+    "amount": 10500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "B4102",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "Штраф по постановлению об административном правонарушении",
+    "categorySource": "ACCOUNTING",
+    "kbk": "18811601010016000140",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИФНС России",
+      "inn": "9000000052",
+      "account": "40702810000000010000",
+      "bic": "004525988",
+      "bankName": "ГУ БАНКА РОССИИПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-RF_BUDGET_4-N-002: Account not starting with '03' - rule not matched",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

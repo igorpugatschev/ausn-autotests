@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "topic": "ausn.notifications-status-in",
+    "description": "Source-driven notification status cases",
+    "direction": "in",
+    "message_count": 2
+  },
+  "messages": [
+    {
+      "test_key": "TC-NOT-MANAGED",
+      "test_name": "Update an owned notification",
+      "case_mode": "managed_output",
+      "message": {
+        "type": "NOTIFICATIONS_STATUS_UPDATE",
+        "body": {
+          "notificationList": [
+            {
+              "inn": "900000000000",
+              "notificationInfoList": [
+                {
+                  "id": "${AUSN_QA_MANAGED_NOTIFICATION_ID}",
+                  "status": "ARCHIVED"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "test_key": "TC-NOT-CONTRACT-STATUS",
+      "test_name": "Unsupported notification status is rejected locally",
+      "case_mode": "contract_invalid",
+      "expected_validation_error": "notification status must be UNACKNOWLEDGED, ACKNOWLEDGED, or ARCHIVED",
+      "message": {
+        "type": "NOTIFICATIONS_STATUS_UPDATE",
+        "body": {
+          "notificationList": [
+            {
+              "inn": "900000000031",
+              "notificationInfoList": [
+                {
+                  "id": "notification-id",
+                  "status": "READ"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-in-ind-p001",
+    "operationIdempotencyKey": "TEST-IN-IND-P001",
+    "operationDocId": "TEST-IN-IND-P001",
+    "inn": "9000000100",
+    "amount": 25000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-15",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата за товар по договору",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Иванов Иван",
+      "inn": "900000000120",
+      "account": "40817900000000000045"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3-P-001: Входящий от физлица с TRU маркерами",
+  "ruleName": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3",
+  "expected": {
+    "ruleName": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

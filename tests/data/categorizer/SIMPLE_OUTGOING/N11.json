@@ -1,0 +1,41 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SIMPLE_OUTGOING-N11",
+    "traceId": "trace-simple_outgoing-N11",
+    "operationIdempotencyKey": "SIMPLE-N11-010",
+    "operationDocId": "TEST-001",
+    "inn": "900000000031",
+    "amount": 70000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "TEST-001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Тестовый платёж",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тестовый контрагент",
+      "inn": "9000000051",
+      "account": "40702810000000001234",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_OUTGOING-N-010: INCOMING direction (negative - SIMPLE_OUTGOING only matches OUTGOING)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

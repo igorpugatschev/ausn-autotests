@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "topic": "ausn.unbind-partner-in",
+    "description": "Source-driven unbind partner cases",
+    "direction": "in",
+    "message_count": 2
+  },
+  "messages": [
+    {
+      "test_key": "TC-UBP-MANAGED",
+      "test_name": "Valid unbind for an owned taxpayer",
+      "case_mode": "managed_output",
+      "message": {
+        "type": "UNBIND_PARTNER_REQUEST",
+        "body": {
+          "id": "unbind-partner-request",
+          "inn": "900000000000"
+        }
+      }
+    },
+    {
+      "test_key": "TC-UBP-CONTRACT-MISSING-INN",
+      "test_name": "Missing INN is rejected locally",
+      "case_mode": "contract_invalid",
+      "expected_validation_error": "missing required field: inn",
+      "message": {
+        "type": "UNBIND_PARTNER_REQUEST",
+        "body": {
+          "id": "invalid-unbind-partner-request"
+        }
+      }
+    }
+  ]
+}

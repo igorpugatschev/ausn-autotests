@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "partial-v-out-n002",
+    "operationIdempotencyKey": "PARTIAL-V-OUT-N002",
+    "operationDocId": "PARTIAL-V-OUT-N002",
+    "inn": "900000000031",
+    "amount": 500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат товара по договору +В600.00+",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Покупатель",
+      "inn": "9000000100",
+      "account": "40802810000870003498"
+    }
+  },
+  "description": "N2: Сумма в маркере > суммы операции — правило не должно применяться",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [{"taxBaseCode": "3", "categoryCode": null, "taxBaseAmount": 500.0}]
+  }
+}

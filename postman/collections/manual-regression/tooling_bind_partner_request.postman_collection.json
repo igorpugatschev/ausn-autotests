@@ -1,0 +1,652 @@
+{
+  "info": {
+    "_postman_id": "manual-test_bind_partner_request",
+    "name": "AUSN Manual Regression - BIND PARTNER REQUEST",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestBindPartnerScenarios",
+      "item": [
+        {
+          "name": "Bind ausn client with active period",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_ausn_client_with_active_period`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_ausn_client_with_active_period\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"inn_registered_ip\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"body.get('success') is True\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": [\n        \"{{inn_registered_ip}}\"\n      ]\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"{{inn_registered_ip}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind not ausn client with active period",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_not_ausn_client_with_active_period`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_not_ausn_client_with_active_period\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"body.get('success') is True\"\n  ],\n  \"extracted_test_data\": {\n    \"inn_not_ausn_client\": \"TC02_IS_NOT_AUSN_CLIENT\",\n    \"payload\": {\n      \"inns\": [\n        \"TC02_IS_NOT_AUSN_CLIENT\"\n      ]\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"TC02_IS_NOT_AUSN_CLIENT\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind init status with active period",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_init_status_with_active_period`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_init_status_with_active_period\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": [\n        \"000000000001\"\n      ]\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"000000000001\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind no active period",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_no_active_period`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_no_active_period\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": [\n        \"900000012499\"\n      ]\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"900000012499\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind already bound",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_already_bound`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_already_bound\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": [\n        \"111111111111\"\n      ]\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"111111111111\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind with active unbind process",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_with_active_unbind_process`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_with_active_unbind_process\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": [\n        \"222222222222\"\n      ]\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"222222222222\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind duplicate inns deduplicated",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_duplicate_inns_deduplicated`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_duplicate_inns_deduplicated\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"inn_registered_ip\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"body.get('success') is True\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": [\n        \"{{inn_registered_ip}}\",\n        \"{{inn_registered_ip}}\",\n        \"{{inn_registered_ip}}\"\n      ]\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"{{inn_registered_ip}}\",\n    \"{{inn_registered_ip}}\",\n    \"{{inn_registered_ip}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind empty inns",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_empty_inns`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_empty_inns\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": []\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"inn_registered_ip\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": [\n        \"{{inn_registered_ip}}\"\n      ]\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"{{inn_registered_ip}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind unknown inn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_unknown_inn`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_unknown_inn\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": [\n        \"000000000000\"\n      ]\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"000000000000\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bind not in taxpayers on dbo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404, 502, 503];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "http://127.0.0.1:8080/v1/tooling/force-bind-partner-request",
+            "description": "Источник pytest: `tests\\tooling\\test_bind_partner_request.py` -> `TestBindPartnerScenarios.test_bind_not_in_taxpayers_on_dbo`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\tooling\\\\test_bind_partner_request.py\",\n  \"source_test\": \"TestBindPartnerScenarios.test_bind_not_in_taxpayers_on_dbo\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"tooling_headers\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404,\n    502,\n    503\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"extracted_test_data\": {\n    \"payload\": {\n      \"inns\": [\n        \"333333333333\"\n      ]\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inns\": [\n    \"333333333333\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

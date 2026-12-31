@@ -1,0 +1,25 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "B1-001",
+    "traceId": "900000000031_B1-001",
+    "inn": "900000000031",
+    "amount": 0.01,
+    "cashFlowDirection": "INCOMING",
+    "drawDate": "2026-01-23",
+    "chargeDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50013",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "kbk": "18210208000050001801",
+    "paymentPurpose": "Проценты за возврат",
+    "categorySource": "ACCOUNTING",
+    "operationIdempotencyKey": "900000000031_B1-001",
+    "operationDocId": "B1-001"
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": [{"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 0.01}]
+  }
+}

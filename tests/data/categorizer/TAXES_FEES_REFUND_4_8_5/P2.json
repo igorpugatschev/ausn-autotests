@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "P2-001",
+    "traceId": "900000000031_P2-001",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "INCOMING",
+    "drawDate": "2026-01-23",
+    "chargeDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "50002",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "kbk": "18211208000012000120",
+    "paymentPurpose": "18211208000012000120 Возврат по ст. 78 НК РФ",
+    "categorySource": "ACCOUNTING",
+    "operationIdempotencyKey": "900000000031_P2-001",
+    "operationDocId": "P2-001"
+  },
+  "description": "P2: kbk in list + contains 78 НК РФ → MATCHES",
+  "ruleName": "TAXES_FEES_REFUND_4_8_5",
+  "expected": {
+    "ruleName": "TAXES_FEES_REFUND_4_8_5",
+    "markupItems": [
+      {
+        "taxBaseCode": "4",
+        "categoryCode": null,
+        "taxBaseAmount": 10000.0
+      }
+    ]
+  }
+}

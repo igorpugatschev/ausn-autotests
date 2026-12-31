@@ -1,0 +1,41 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ens-payment-p003",
+    "operationIdempotencyKey": "TEST-ENS-PAYMENT-P003",
+    "operationDocId": "TEST-ENS-PAYMENT-P003",
+    "inn": "900000000031",
+    "amount": 1000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "ЕНС платеж",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ФНС",
+      "inn": "9000000049",
+      "account": "40102810000870003499"
+    },
+    "kbk": "18201061201010000510",
+    "foreignCurrencyAmount": 1100.0
+  },
+  "description": "TC-ENS_PAYMENT-P-003: ЕНС с валютной суммой",
+  "ruleName": "ENS_PAYMENT",
+  "expected": {
+    "ruleName": "ENS_PAYMENT",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "9",
+        "taxBaseAmount": 1000.0
+      }
+    ]
+  }
+}

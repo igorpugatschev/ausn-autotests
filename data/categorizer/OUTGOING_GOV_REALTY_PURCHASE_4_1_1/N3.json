@@ -1,0 +1,30 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "GOV-REALTY-N3-003",
+    "traceId": "trace-gov-realty-n3-003",
+    "inn": "900000000031",
+    "amount": 3000000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "58007",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата штрафа",
+    "categorySource": "ACCOUNTING",
+    "kbk": "18211501030010000110"
+  },
+  "description": "TC-OUTGOING_GOV_REALTY_PURCHASE_4_1_1-N-003: KBK=18211501030010000110 — substring(3,6)='115' (не 114)",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "taxBaseAmount": 3000000.0
+      }
+    ]
+  }
+}

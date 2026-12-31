@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-RFC-N3-003",
+    "traceId": "trace-loan-rfc-n3-003",
+    "inn": "900000000031",
+    "amount": 510000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "LRFC103",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "займ по договору №З-020",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ПЛАТЕЛЬЩИК",
+      "inn": "9000000038",
+      "account": "40702810000000013013",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR-N-003: нет маркера возврата/погашения",
+  "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

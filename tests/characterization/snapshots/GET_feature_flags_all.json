@@ -1,0 +1,12 @@
+{
+  "flags": [
+    {
+      "key": "test_characterization_flag",
+      "value": "true"
+    },
+    {
+      "key": "test_flag",
+      "value": "true"
+    }
+  ]
+}

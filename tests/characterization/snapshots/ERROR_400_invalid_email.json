@@ -1,0 +1,11 @@
+{
+  "code": "INCORRECT_FIELD_VALUE_003",
+  "message": "Введите корректный адрес электронной почты в формате example@domain.com.",
+  "detailedMessage": "Введите корректный адрес электронной почты в формате example@domain.com.",
+  "validation": [
+    {
+      "field": "email",
+      "message": "Введите корректный адрес электронной почты в формате example@domain.com."
+    }
+  ]
+}

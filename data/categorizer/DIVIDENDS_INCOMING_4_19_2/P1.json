@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-div-in-p001",
+    "operationIdempotencyKey": "TEST-DIV-IN-P001",
+    "operationDocId": "TEST-DIV-IN-P001",
+    "inn": "9000000100",
+    "amount": 250000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Дивиденды за 2025 год",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "АО Дивиденды",
+      "inn": "9000000094",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-DIVIDENDS_INCOMING_4_19_2-P-001: Получение дивидендов от российского юрлица",
+  "ruleName": "DIVIDENDS_INCOMING_4_19_2",
+  "expected": {
+    "ruleName": "DIVIDENDS_INCOMING_4_19_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 250000.0
+      }
+    ]
+  }
+}

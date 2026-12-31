@@ -1,0 +1,1800 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+    "name": "AUSN Tooling Controller — Тесты REST API",
+    "description": "Коллекция для тестирования Tooling Controller API (ausn-core). 13 эндпоинтов для ручного управления фоновыми задачами: загрузка операций, работа с налогоплательщиками, привязка партнеров, отправка в ФНС.\n\n**Версия:** v21\n**Дата создания:** 2026-03-25\n\n### Группы тестов:\n- **Positive:** Корректные запросы с валидными параметрами\n- **Negative:** Невалидные запросы, отсутствующие профили, дубликаты\n\n### Переменные окружения (в AUSN_Full_Test_Environment):\n- `base_url` — базовый URL Core Service (http://127.0.0.1:8001)\n- `inn` — ИНН налогоплательщика\n- `inn_registered_ip` — ИНН зарегистрированного ИП\n- `inn_registered_ul` — ИНН зарегистрированного ЮЛ\n- `beginDate` — дата начала периода\n- `endDate` — дата конца периода\n- `operation_id` — ID операции (динамический)\n- `auth_token` — токен авторизации",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Автообновление timestamp",
+          "pm.environment.set('timestamp', new Date().toISOString());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Глобально: время ответа < 3000ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01_Force_Operations_Load",
+      "description": "Загрузка операций по REST из ДБО. Метод: POST /v1/tooling/force-operations-load",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Загрузка операций за период",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "    pm.expect(j).to.have.property('loadedCount').that.is.a('number');",
+                      "});",
+                      "pm.test('loadedCount >= 0', () => pm.expect(pm.response.json().loadedCount).to.be.greaterThanOrEqual(0));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-load",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-load"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"beginDate\": \"{{beginDate}}\",\n  \"endDate\": \"{{endDate}}\"\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Загрузка операций с dboOperationIds",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "    pm.expect(j).to.have.property('loadedCount').that.is.a('number');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-load",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-load"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"beginDate\": \"{{beginDate}}\",\n  \"endDate\": \"{{endDate}}\",\n  \"dboOperationIds\": [\"9000000002_45664433\"]\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Загрузка без ИНН → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));",
+                      "pm.test('Ошибка валидации', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('error');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-load",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-load"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"beginDate\": \"2025-01-01\",\n  \"endDate\": \"2025-12-31\"\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Загрузка с невалидным ИНН → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));",
+                      "pm.test('Ошибка INVALID_INN', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j.error).to.equal('INVALID_INN');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-load",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-load"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"12345\",\n  \"beginDate\": \"2025-01-01\",\n  \"endDate\": \"2025-12-31\"\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Загрузка без авторизации → 401",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 401 Unauthorized', () => pm.response.to.have.status(401));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-load",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-load"]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"beginDate\": \"2025-01-01\",\n  \"endDate\": \"2025-12-31\"\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Загрузка с невалидным профилем → PROFILE_NOT_FOUND",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 404 Not Found', () => pm.response.to.have.status(404));",
+                      "pm.test('Ошибка PROFILE_NOT_FOUND', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j.error).to.equal('PROFILE_NOT_FOUND');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-load",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-load"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"900000012499\",\n  \"beginDate\": \"2025-01-01\",\n  \"endDate\": \"2025-12-31\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02_Force_Taxpayers_Load",
+      "description": "Загрузка налогоплательщиков по REST. Метод: POST /v1/tooling/force-taxpayers-load",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Загрузка налогоплательщика",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-taxpayers-load",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-taxpayers-load"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Загрузка без ИНН → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-taxpayers-load",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-taxpayers-load"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Загрузка без авторизации → 401",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 401 Unauthorized', () => pm.response.to.have.status(401));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-taxpayers-load",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-taxpayers-load"]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03_Force_Taxpayers_Request",
+      "description": "Запрос налогоплательщиков через Kafka. Метод: POST /v1/tooling/force-taxpayers-request",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Запрос налогоплательщиков Kafka",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-taxpayers-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-taxpayers-request"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Запрос без авторизации → 401",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 401 Unauthorized', () => pm.response.to.have.status(401));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-taxpayers-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-taxpayers-request"]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04_Force_Operations_Request",
+      "description": "Запрос операций через Kafka. Метод: POST /v1/tooling/force-operations-request",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Запрос операций Kafka",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-request"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"beginDate\": \"{{beginDate}}\",\n  \"endDate\": \"{{endDate}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05_Force_Get_Client_Taxpayers_Status",
+      "description": "Запрос статусов клиентов из ФНС. Метод: POST /v1/tooling/force-get-client-taxpayers-status",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Запрос статуса клиента ФНС",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-get-client-taxpayers-status",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-get-client-taxpayers-status"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Запрос без ИНН → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-get-client-taxpayers-status",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-get-client-taxpayers-status"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06_Force_Get_Taxpayers_Registry_Request",
+      "description": "Запрос реестра налогоплательщиков. Метод: POST /v1/tooling/force-get-taxpayers-registry-request",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Запрос реестра налогоплательщиков",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-get-taxpayers-registry-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-get-taxpayers-registry-request"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07_Force_Bind_Partner_Request",
+      "description": "Привязка к информационному партнеру по ИНН. Метод: POST /v1/tooling/force-bind-partner-request",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Привязка к партнеру",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-bind-partner-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-bind-partner-request"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ul}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Привязка без ИНН → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-bind-partner-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-bind-partner-request"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Привязка без авторизации → 401",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 401 Unauthorized', () => pm.response.to.have.status(401));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-bind-partner-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-bind-partner-request"]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ul}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08_Force_Granted_Permissions_Request",
+      "description": "Запрос привилегий налогоплательщиков. Метод: POST /v1/tooling/force-granted-permissions-request",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Запрос привилегий",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-granted-permissions-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-granted-permissions-request"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "09_Force_Operations_Sending",
+      "description": "Отправка операций в ФНС. Метод: POST /v1/tooling/force-operations-sending",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Отправка операций в ФНС",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "    pm.expect(j).to.have.property('sentCount').that.is.a('number');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-sending",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-sending"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"operationTraceIds\": [\"{{operation_id}}\"]\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Отправка без ИНН → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-sending",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-sending"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"operationTraceIds\": [\"{{operation_id}}\"]\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Отправка без operationTraceIds → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-sending",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-sending"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "10_Invalidate_Outdated_Message_Requests",
+      "description": "Удаление невалидных message_requests. Метод: POST /v1/tooling/invalidate-outdated-message-requests",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Удаление message_requests старше даты",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "    pm.expect(j).to.have.property('deletedCount').that.is.a('number');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/invalidate-outdated-message-requests",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "invalidate-outdated-message-requests"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"olderThan\": \"2025-01-01\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Удаление без olderThan → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/invalidate-outdated-message-requests",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "invalidate-outdated-message-requests"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "11_Force_Operations_Cancel",
+      "description": "Отмена операций с переразметкой. Метод: POST /v1/tooling/force-operations-cancel",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Отмена операции с переразметкой",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "    pm.expect(j).to.have.property('canceledCount').that.is.a('number');",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-cancel",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-cancel"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"operationDocumentIds\": [\"{{operation_id}}\"],\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"isToReprocess\": true\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Отмена операции без переразметки",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-cancel",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-cancel"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"operationDocumentIds\": [\"{{operation_id}}\"],\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"isToReprocess\": false\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Отмена без operationDocumentIds → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-cancel",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-cancel"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"isToReprocess\": true\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Отмена без ИНН → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-cancel",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-cancel"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"operationDocumentIds\": [\"{{operation_id}}\"],\n  \"isToReprocess\": true\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Отмена без авторизации → 401",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 401 Unauthorized', () => pm.response.to.have.status(401));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-operations-cancel",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-operations-cancel"]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"operationDocumentIds\": [\"{{operation_id}}\"],\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"isToReprocess\": true\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "12_Force_Unbind_Partner_Request",
+      "description": "Отвязка от партнера. Метод: POST /v1/tooling/force-unbind-partner-request",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Отвязка от партнера",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-unbind-partner-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-unbind-partner-request"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ul}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Отвязка без ИНН → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-unbind-partner-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-unbind-partner-request"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Отвязка без авторизации → 401",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 401 Unauthorized', () => pm.response.to.have.status(401));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-unbind-partner-request",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-unbind-partner-request"]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ul}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "13_Force_Notification_Ack",
+      "description": "Подтверждение прочтения ФНС. Метод: POST /v1/tooling/force-notification-ack",
+      "item": [
+        {
+          "name": "Positive",
+          "item": [
+            {
+              "name": "Подтверждение уведомления ФНС",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                      "pm.test('Успешный ответ', () => {",
+                      "    const j = pm.response.json();",
+                      "    pm.expect(j).to.have.property('success').that.is.true;",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-notification-ack",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-notification-ack"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"messageId\": \"fns-msg-12345\",\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Negative",
+          "item": [
+            {
+              "name": "Подтверждение без messageId → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-notification-ack",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-notification-ack"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Подтверждение без ИНН → 400",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 400 Bad Request', () => pm.response.to.have.status(400));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-notification-ack",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-notification-ack"]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"messageId\": \"fns-msg-12345\"\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Подтверждение без авторизации → 401",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Статус: 401 Unauthorized', () => pm.response.to.have.status(401));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{base_url}}/ausn-service/v1/tooling/force-notification-ack",
+                  "host": ["{{base_url}}"],
+                  "path": ["ausn-service", "v1", "tooling", "force-notification-ack"]
+                },
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"messageId\": \"fns-msg-12345\",\n  \"inn\": \"{{inn_registered_ip}}\"\n}"
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "version",
+      "value": "v21",
+      "type": "string"
+    },
+    {
+      "key": "created",
+      "value": "2026-03-25",
+      "type": "string"
+    }
+  ]
+}

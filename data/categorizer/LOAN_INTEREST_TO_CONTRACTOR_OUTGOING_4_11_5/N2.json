@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-interest-contractor-n002",
+    "operationIdempotencyKey": "TEST-LOAN-INTEREST-CONTRACTOR-N002",
+    "operationDocId": "TEST-LOAN-INTEREST-CONTRACTOR-N002",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Уплата процентов по договору",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Кредитор",
+      "inn": "9000000051",
+      "account": "40817810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_INTEREST_TO_CONTRACTOR-N-002: Без слова займ/ссуда",
+  "ruleName": "LOAN_INTEREST_TO_CONTRACTOR_OUTGOING_4_11_5",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

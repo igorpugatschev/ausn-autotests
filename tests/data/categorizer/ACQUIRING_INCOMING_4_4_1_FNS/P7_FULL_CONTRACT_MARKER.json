@@ -1,0 +1,29 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "qa-acquiring-contract-marker",
+    "traceId": "qa-acquiring-contract-marker-trace",
+    "operationIdempotencyKey": "qa-acquiring-contract-marker-key",
+    "operationDocId": "qa-acquiring-contract-marker-doc",
+    "inn": "900000000031",
+    "amount": 61386.92,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810900000096267",
+    "operationType": "17",
+    "chargeDate": "2026-07-15",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Расчеты по договору Э-1822-У. За вычетом комиссии 1614.08, в т.ч. НДС 22%",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "QA Банк",
+      "inn": "9000000051",
+      "account": "30232810115000012095"
+    },
+    "recipient": {
+      "name": "QA Получатель",
+      "inn": "900000000031",
+      "account": "40702810900000096267"
+    },
+    "kbk": null
+  }
+}

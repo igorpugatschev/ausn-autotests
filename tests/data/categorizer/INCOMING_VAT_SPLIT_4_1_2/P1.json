@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-vat-split-p001",
+    "operationIdempotencyKey": "TEST-VAT-SPLIT-P001",
+    "operationDocId": "TEST-VAT-SPLIT-P001",
+    "inn": "9000000100",
+    "amount": 60000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-12",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата за товар, в т.ч. НДС 20%",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Покупатель",
+      "inn": "9000000094",
+      "account": "40702810000123456789"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-INCOMING_VAT_SPLIT_4_1_2-P-001: Входящий платеж с НДС (выделение)",
+  "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+  "expected": {
+    "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 10000.0
+      },
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

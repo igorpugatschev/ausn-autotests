@@ -1,0 +1,49 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SIMPLE_OUTGOING-S4",
+    "traceId": "trace-simple_outgoing-S4",
+    "operationIdempotencyKey": "SIMPLE-S4-004",
+    "operationDocId": "TEST-001",
+    "inn": "900000000031",
+    "amount": 70000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "TEST-001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Перевод 👍",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ООО Тестовый контрагент",
+      "inn": "9000000051",
+      "account": "40702810000000001234",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_OUTGOING-S-004: OUTGOING с emoji",
+  "ruleName": "SIMPLE_OUTGOING",
+  "expected": {
+    "ruleName": "SIMPLE_OUTGOING",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 70000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-leasing-b003",
+    "operationIdempotencyKey": "TEST-OUTGOING_LEASING-B003",
+    "operationDocId": "TEST-OUTGOING_LEASING-B003",
+    "inn": "900000000031",
+    "amount": 80000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Перевод средств",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Лизинговая компания",
+      "inn": "9000000043",
+      "account": "407028107000870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_LEASING-B-003: Лизинг без слова лизинг/аренда в назначении",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "taxBaseAmount": 80000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-simple-out-p001",
+    "operationIdempotencyKey": "TEST-SIMPLE-OUT-P001",
+    "operationDocId": "TEST-SIMPLE-OUT-P001",
+    "inn": "9000000100",
+    "amount": 5000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-01",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата поставщику",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Поставщик",
+      "inn": "9000000094",
+      "account": "40702810000123456789"
+    },
+    "kbk": null
+  },
+  "description": "TC-SIMPLE_OUTGOING-P-001: Простой расходный fallback",
+  "ruleName": "SIMPLE_OUTGOING",
+  "expected": {
+    "ruleName": "SIMPLE_OUTGOING",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 5000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-1-dashboard",
+    "name": "UC-1_Dashboard",
+    "description": "REST API тесты для UC-1_Dashboard",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "TC-UC-1_01: Просмотр дашборда - успешная загрузка",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('content');",
+                  "    pm.expect(j).to.have.property('pageSize');",
+                  "    pm.expect(j).to.have.property('currentPage');",
+                  "});",
+                  "pm.test('content - массив', () => pm.expect(pm.response.json().content).to.be.an('array'));",
+                  "pm.test('Операции отсортированы по дате', () => {",
+                  "    const content = pm.response.json().content;",
+                  "    if (content.length > 1) {",
+                  "        for (let i = 1; i < content.length; i++) {",
+                  "            pm.expect(new Date(content[i-1].date)).to.be.at.least(new Date(content[i].date));",
+                  "        }",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/recent?page=0&pageSize=5",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-1_02: Просмотр дашборда - отсутствие операций",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('month');",
+                  "    pm.expect(j).to.have.property('year');",
+                  "    pm.expect(j).to.have.property('totalIncomeBankSum');",
+                  "    pm.expect(j).to.have.property('totalExpenseBankSum');",
+                  "    pm.expect(j).to.have.property('totalIncomeKktSum');",
+                  "    pm.expect(j).to.have.property('totalExpenseKktSum');",
+                  "});",
+                  "pm.test('Суммы могут быть нулевыми', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j.totalIncomeBankSum).to.satisfy(v => v >= 0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/income-sums",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-1_05: Проверка структуры JSON - ENS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 или 404', () => pm.expect(pm.response.code).to.be.oneOf([200, 404]));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => {",
+                  "    if (pm.response.code === 200) {",
+                  "        pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "    }",
+                  "});",
+                  "pm.test('Обязательные поля ENS', () => {",
+                  "    if (pm.response.code === 200) {",
+                  "        const j = pm.response.json();",
+                  "        pm.expect(j).to.have.property('balance');",
+                  "        pm.expect(j).to.have.property('date');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/ens",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-1_06: Проверка фильтрации - recent operations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Количество операций <= pageSize', () => {",
+                  "    const content = pm.response.json().content;",
+                  "    pm.expect(content.length).to.be.at.most(5);",
+                  "});",
+                  "pm.test('Операции отсортированы (новые сверху)', () => {",
+                  "    const content = pm.response.json().content;",
+                  "    if (content.length > 1) {",
+                  "        const dates = content.map(op => new Date(op.date));",
+                  "        for (let i = 1; i < dates.length; i++) {",
+                  "            pm.expect(dates[i-1]).to.be.at.least(dates[i]);",
+                  "        }",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/recent?page=0&pageSize=5",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-1_07: Проверка групп прав - DEFAULT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Поля income-sums доступны для DEFAULT', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j.totalIncomeBankSum).to.exist;",
+                  "    pm.expect(j.totalExpenseBankSum).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/accrual/income-sums",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "TC-UC-1_03: Отсутствие авторизации",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Сообщение об ошибке', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'detail');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/recent",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-1_04: Невалидная пагинация (page=-1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Сообщение об ошибке валидации', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'validation', 'detail');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/recent?page=-1&pageSize=20",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-1_04b: Невалидный тип pageSize",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Ошибка типа параметра', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'validation');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/recent?page=0&pageSize=abc",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

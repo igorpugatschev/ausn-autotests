@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-broker-bond-p001",
+    "operationIdempotencyKey": "TEST-BROKER-BOND-P001",
+    "operationDocId": "TEST-BROKER-BOND-P001",
+    "inn": "9000000100",
+    "amount": 85000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-02-18",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Брокерский вывод средств по облигациям",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Брокер",
+      "inn": "9000000094",
+      "account": "30601810000000001234"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-BROKER_BOND_INTEREST_INCOMING_4_23_6-P-001: Поступление брокерских процентов по облигациям",
+  "ruleName": "BROKER_BOND_INTEREST_INCOMING_4_23_6",
+  "expected": {
+    "ruleName": "BROKER_BOND_INTEREST_INCOMING_4_23_6",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 85000.0
+      }
+    ]
+  }
+}

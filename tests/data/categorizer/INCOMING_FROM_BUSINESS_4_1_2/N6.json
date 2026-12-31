@@ -1,0 +1,22 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-BUS-N6-006",
+    "traceId": "trace-inc-bus-n6-006",
+    "inn": "900000000031",
+    "amount": 120000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "41014",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата по договору",
+    "categorySource": "ACCOUNTING"
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  },
+  "description": "TC-INCOMING_FROM_BUSINESS_4_1_2-N6"
+}

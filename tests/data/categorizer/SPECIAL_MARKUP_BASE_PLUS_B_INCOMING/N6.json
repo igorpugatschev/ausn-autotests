@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "inn": "900000000031",
+    "amount": 85000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "TEST-001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Тестовый платёж",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тестовый контрагент",
+      "inn": "9000000051",
+      "account": "40702810000000001234",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "id": "SPECIAL_MARKUP_BASE_PLUS_B_INCOMING-N6",
+    "traceId": "trace-special_markup_base_plus_b_incoming-N6"
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}
+}

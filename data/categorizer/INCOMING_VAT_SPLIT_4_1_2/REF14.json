@@ -1,0 +1,68 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "vat-split-001",
+    "traceId": "trace-vat-split-001",
+    "inn": "9000000035",
+    "amount": "120000.00",
+    "docNo": "999",
+    "drawDate": "2026-01-24",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "ООО Покупатель",
+      "inn": "9000000040",
+      "corAccount": "30101810400000000225",
+      "account": "40702810900000000099",
+      "bic": "044525999",
+      "kpp": "770000010",
+      "bankName": "АО Банк"
+    },
+    "recipient": {
+      "name": "ООО Продавец",
+      "inn": "9000000035",
+      "corAccount": "30101810400000000225",
+      "account": "40702810900000000005",
+      "bic": "044525999",
+      "kpp": "770000010",
+      "bankName": "АО Банк"
+    },
+    "chargeDate": "2026-01-24",
+    "uin": null,
+    "paymentPurpose": "Оплата по счету №123 от 20.01.2026 за товары, в т.ч. НДС 20% - 20000.00 руб.",
+    "creatorStatus": null,
+    "kbk": null,
+    "oktmo": null,
+    "taxEvidence": null,
+    "taxPeriod": null,
+    "taxDocNumber": null,
+    "taxDocDate": null,
+    "accountNumber": "40702810900000000005",
+    "operationType": "S",
+    "cashFlowDirection": "INCOMING",
+    "categorySource": null,
+    "markupItems": null,
+    "operationIdempotencyKey": "vat-split-001",
+    "operationDocId": "doc-vat-split-001"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+  "expected": {
+    "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": 5,
+        "categoryCode": null,
+        "taxBaseAmount": 20000.0,
+        "foreignCurrencyAmount": null
+      },
+      {
+        "taxBaseCode": 1,
+        "categoryCode": null,
+        "taxBaseAmount": 100000.0,
+        "foreignCurrencyAmount": null
+      }
+    ]
+  }
+}

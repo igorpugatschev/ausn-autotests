@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-employee-non-deduct-p003",
+    "operationIdempotencyKey": "TEST-EMPLOYEE-NON-DEDUCT-P003",
+    "operationDocId": "TEST-EMPLOYEE-NON-DEDUCT-P003",
+    "inn": "900000000031",
+    "amount": 5000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Прочие выплаты не предусмотренные трудовым договором",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Петров",
+      "inn": "9000000100",
+      "account": "47422810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-EMPLOYEE_NON_DEDUCT-P-003: Прочие выплаты",
+  "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+  "expected": {
+    "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 5000.0
+      }
+    ]
+  }
+}

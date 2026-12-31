@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "a1111111-a7b8-9012-cdef-090000000021",
+    "traceId": "trace-humanitarian-aid",
+    "inn": "900000000031",
+    "amount": "500000.45",
+    "drawDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "Министерство черезвычайных ситуаций",
+      "inn": "9000000091",
+      "account": "03100643000000017354",
+      "bic": "044525000",
+      "bankName": "ГУ Банка России по ЦФО"
+    },
+    "recipient": {
+      "name": "ООО Ромашка",
+      "inn": "9000000054",
+      "account": "40702810100000054321",
+      "bic": "044525225",
+      "bankName": "ПАО Сбербанк"
+    },
+    "chargeDate": null,
+    "paymentPurpose": "Гуманитарная помощь пострадавшим регионам",
+    "kbk": null,
+    "accountNumber": "40702810100000054354",
+    "operationType": "C",
+    "cashFlowDirection": "INCOMING",
+    "categorySource": "ACCOUNTING"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "HUMANITARIAN_TECHNICAL_AID_INCOMING_4_23_7",
+  "expected": {
+    "ruleName": "HUMANITARIAN_TECHNICAL_AID_INCOMING_4_23_7",
+    "markupItems": [
+      {
+        "taxBaseCode": 5,
+        "taxBaseAmount": 500000.45
+      }
+    ]
+  }
+}

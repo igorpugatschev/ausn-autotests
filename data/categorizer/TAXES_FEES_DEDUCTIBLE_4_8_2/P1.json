@@ -1,0 +1,47 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "TAX-482-P1-001",
+    "traceId": "900000000031_TAX-482-P1-001",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationIdempotencyKey": "TAX-482-P1-001",
+    "operationDocId": "TAX-482-P1-001",
+    "operationType": "01",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "НДФЛ",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов Тест Тестович",
+      "inn": "900000000031",
+      "account": "40702810000870003499",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИФНС",
+      "inn": "9000000106",
+      "account": "03212643000000013228",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "kbk": "18210602010021000110"
+  },
+  "description": "TC-TAX-482-P-001: НДФЛ с KBK 18210602010021000110",
+  "ruleName": "TAXES_FEES_DEDUCTIBLE_4_8_2",
+  "expected": {
+    "ruleName": "TAXES_FEES_DEDUCTIBLE_4_8_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 10000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "description": "Negative: cashFlowDirection is INCOMING, not OUTGOING",
+  "ruleName": "SECURITY_DEPOSIT_REFUND_OUTGOING_4_18_2",
+  "input": {
+    "type": "OPERATION",
+    "body": {
+      "id": "SECURITY_DEPOSIT_REFUND_OUTGOING_4_18_2-001",
+      "traceId": "trace-security_deposit_refund_outgoing_4_18_2-001",
+      "inn": "900000000031",
+      "amount": 200000.0,
+      "cashFlowDirection": "INCOMING",
+      "accountNumber": "40802810000870003498",
+      "docNo": "SD001",
+      "chargeDate": "2026-01-23",
+      "currencyCode": "RUB",
+      "operationType": "06",
+      "paymentPurpose": "возврат залога по договору аренды №А-01 от 01.01.2025",
+      "categorySource": "ACCOUNTING",
+      "recipient": {
+        "name": "ООО АРЕНДОДАТЕЛЬ",
+        "inn": "9000000032",
+        "account": "40702810000000001001",
+        "bic": "044525225",
+        "bankName": "ПАО СБЕРБАНК",
+        "corAccount": "30101810400000000225"
+      }
+    }
+  },
+  "expected": {
+    "ruleName": null,
+    "markupItems": []
+  }
+}

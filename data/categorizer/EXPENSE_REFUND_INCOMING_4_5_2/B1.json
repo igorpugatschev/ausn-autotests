@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-exp-ref-in-b001",
+    "operationIdempotencyKey": "TEST-EXP-REF-IN-B001",
+    "operationDocId": "TEST-EXP-REF-IN-B001",
+    "inn": "900000000031",
+    "amount": 100.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Клиент",
+      "inn": "900000000098",
+      "account": "407"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-EXPENSE_REFUND_INCOMING_4_5_2-B-001: Минимальный счёт 407",
+  "ruleName": "EXPENSE_REFUND_INCOMING_4_5_2",
+  "expected": {
+    "ruleName": "EXPENSE_REFUND_INCOMING_4_5_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "4",
+        "categoryCode": "0",
+        "taxBaseAmount": 100.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "EXC-REF-3-P1-001",
+    "traceId": "trace-exc-ref-3-p1-001",
+    "inn": "900000000031",
+    "amount": 2800.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "ER3001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "kbk": "39411607090080000140",
+    "paymentPurpose": "39411607090080000140 возврат",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "УФК ПО МОСКОВСКОЙ ОБЛАСТИ",
+      "inn": "9000000046",
+      "account": "03100643000000017500",
+      "bic": "044525001",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-EXCESS_REFUND_3-P-003: Excess payment refund - KBK 39411607090080000140 (ФОМС)",
+  "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_3",
+  "expected": {
+    "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 2800.0
+      }
+    ]
+  }
+}

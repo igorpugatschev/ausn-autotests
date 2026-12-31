@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DIV-IN-P2-002",
+    "traceId": "trace-div-in-p2-002",
+    "inn": "900000000031",
+    "amount": 510000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "DI002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "EUR",
+    "operationType": "17",
+    "paymentPurpose": "dividend payment for 2025 fiscal year",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "FOREIGN COMPANY LTD",
+      "inn": null,
+      "account": "DE89370400440532013000",
+      "bic": "DEUTDEDBFRA",
+      "bankName": "DEUTSCHE BANK AG",
+      "corAccount": null
+    }
+  },
+  "description": "TC-DIVIDENDS_INCOMING_4_19_2-P-002: Получение дивидендов от иностранной компании в EUR",
+  "ruleName": "DIVIDENDS_INCOMING_4_19_2",
+  "expected": {
+    "ruleName": "DIVIDENDS_INCOMING_4_19_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 510000.0
+      }
+    ]
+  }
+}

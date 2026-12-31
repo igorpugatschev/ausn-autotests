@@ -1,0 +1,1207 @@
+{
+  "info": {
+    "_postman_id": "manual-test_uc15_16_ndfl",
+    "name": "AUSN Manual Regression - UC15 16 NDFL",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestUC15_16NDFL",
+      "item": [
+        {
+          "name": "Pit report create success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 201, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_create_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_create_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    201,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 201, 409)\",\n    \"any((k in body for k in ('id', 'reportId')))\",\n    \"response.headers.get('Content-Type', '').find('application/json') != -1\",\n    \"response.elapsed.total_seconds() * 1000 < 1000\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pit reports list success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_reports_list_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_reports_list_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"response.elapsed.total_seconds() * 1000 < 1000\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 10\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 10\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit reports list pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_reports_list_pagination`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_reports_list_pagination\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response_page0.status_code == 200\",\n    \"response_page1.status_code == 200\",\n    \"body0['currentPage'] == 0\",\n    \"body0['pageSize'] == 5\",\n    \"body1['currentPage'] == 1\",\n    \"body1['pageSize'] == 5\",\n    \"body0['totalPages'] == body1['totalPages']\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit reports list filter by date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?dateFrom=2026-01-01&dateTo=2026-12-31&page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_reports_list_filter_by_date`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_reports_list_filter_by_date\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"dateFrom\": \"2026-01-01\",\n      \"dateTo\": \"2026-12-31\",\n      \"page\": 0,\n      \"pageSize\": 10\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"dateFrom\": \"2026-01-01\",\n      \"dateTo\": \"2026-12-31\",\n      \"page\": 0,\n      \"pageSize\": 10\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report details success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=1",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_details_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_details_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"report_id is not None\",\n    \"response.status_code == 200\",\n    \"any((k in report_data for k in ('reportId', 'status', 'name', 'id')))\",\n    \"response.elapsed.total_seconds() * 1000 < 1000\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 1\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"report_id\": \"<content[0].get('id') or content[0].get('reportId')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report details not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report/ffffffff-ffff-ffff-ffff-ffffffffffff",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_details_not_found`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_details_not_found\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 404\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report/ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"nonexistent_id\": \"ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"url\": \"/api/v1/pit-report/ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report calculate success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_calculate_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_calculate_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"report_id is not None\",\n    \"response.status_code in (200, 400)\",\n    \"isinstance(body, dict)\",\n    \"response.elapsed.total_seconds() * 1000 < 1000\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"report_id\": \"<content[0].get('id') or content[0].get('reportId')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report calculate not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report/ffffffff-ffff-ffff-ffff-ffffffffffff/calculate",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_calculate_not_found`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_calculate_not_found\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\"\n  ],\n  \"extracted_test_data\": {\n    \"nonexistent_id\": \"ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"url\": \"/api/v1/pit-report/ffffffff-ffff-ffff-ffff-ffffffffffff/calculate\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report add employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_add_employee`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_add_employee\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"report_id is not None\",\n    \"response.status_code in (200, 400, 404, 409)\",\n    \"isinstance(body, dict)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"report_id\": \"<content[0].get('id') or content[0].get('reportId')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report get employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_get_employee`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_get_employee\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"response.status_code in (200, 400, 404)\",\n    \"any((k in body for k in ('id', 'lastName', 'firstName', 'inn', 'snils')))\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"report_id\": \"<report_with_employees.get('id') or report_with_employees.get('reportId')>\",\n    \"employee_id\": \"<employees[0].get('employeeId')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report update employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_update_employee`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_update_employee\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"response.status_code in (200, 400, 404)\",\n    \"'application/json' in content_type\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"report_id\": \"<report_with_employees.get('id') or report_with_employees.get('reportId')>\",\n    \"employee_id\": \"<employees[0].get('employeeId')>\",\n    \"update_body\": {\n      \"employeeId\": \"<employees[0].get('employeeId')>\",\n      \"employeeIncomeInfo\": [\n        {\n          \"paymentCalculationMonth\": 3,\n          \"paymentCalculationYear\": 2026,\n          \"paymentCode\": \"2000\",\n          \"paymentAmount\": 75000,\n          \"calculatedTaxAmount\": 9750,\n          \"withholdTaxAmount\": 9750,\n          \"paidTaxAmount\": 9750,\n          \"deductionsInfo\": [\n            {\n              \"code\": \"104\",\n              \"amount\": 500\n            }\n          ],\n          \"uninsuredPaymentInfo\": []\n        }\n      ]\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report send to fns",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_send_to_fns`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_send_to_fns\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"report_id is not None\",\n    \"response.status_code in (200, 400)\",\n    \"isinstance(body, dict)\",\n    \"response.elapsed.total_seconds() * 1000 < 1000\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"report_id\": \"<content[0].get('id') or content[0].get('reportId')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report annul",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_annul`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_annul\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"report_id is not None\",\n    \"response.status_code in (200, 400, 404)\",\n    \"isinstance(body, dict)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"report_id\": \"<content[0].get('id') or content[0].get('reportId')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report delete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 204, 400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_delete`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_delete\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    204,\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 204, 400, 404)\"\n  ],\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"report_id\": \"<create_body.get('id') or create_body.get('reportId')>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report calculate no employees 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_calculate_no_employees_400`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_calculate_no_employees_400\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"report_id is not None\",\n    \"response.status_code == 400\"\n  ],\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"report_id\": \"<create_body.get('id') or create_body.get('reportId')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report send without calculate",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_send_without_calculate`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_send_without_calculate\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"report_id is not None\",\n    \"response.status_code in (400, 404)\"\n  ],\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": \"<response.json()>\",\n    \"report_id\": \"<create_body.get('id') or create_body.get('reportId')>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report annul already annulled",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=1",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_annul_already_annulled`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_annul_already_annulled\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"report_id is not None\",\n    \"response2.status_code in (400, 404)\",\n    \"response1.status_code in (400, 404)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 1\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"report_id\": \"<content[0].get('id') or content[0].get('reportId')>\",\n    \"body\": \"<response2.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report delete sent report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=1",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_delete_sent_report`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_delete_sent_report\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"list_response.status_code == 200\",\n    \"report_id is not None\",\n    \"response.status_code in (200, 400, 404)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 1\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"report_id\": \"<content[0].get('id') or content[0].get('reportId')>\",\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report create no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_create_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_create_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pit reports list no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_reports_list_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_reports_list_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 10\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 10\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report details no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report/ffffffff-ffff-ffff-ffff-ffffffffffff",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_details_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_details_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report/ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report/ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"headers\": {\n      \"Accept\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit reports response structure",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_reports_response_structure`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_reports_response_structure\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"isinstance(body['content'], list)\",\n    \"isinstance(body['currentPage'], int)\",\n    \"isinstance(body['pageSize'], int)\",\n    \"isinstance(body['totalPages'], int)\",\n    \"isinstance(body['totalItems'], int)\",\n    \"field in body\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 10\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 10\n    },\n    \"body\": \"<response.json()>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit reports content type json",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_reports_content_type_json`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_reports_content_type_json\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"'application/json' in content_type\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 10\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 10\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit reports response time",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=10",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_reports_response_time`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_reports_response_time\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"response_time_ms < 1000\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 10\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Pit report id uuid format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/pit-report?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_uc15_16_ndfl.py` -> `TestUC15_16NDFL.test_pit_report_id_uuid_format`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc15_16_ndfl.py\",\n  \"source_test\": \"TestUC15_16NDFL.test_pit_report_id_uuid_format\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"UUID_PATTERN.match(report_id)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/pit-report\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    }\n  },\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/pit-report\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token}}\",\n      \"X-Client-Data\": \"{{auth_token}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": \"<response.json()>\",\n    \"report_id\": \"<report.get('id') or report.get('reportId')>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

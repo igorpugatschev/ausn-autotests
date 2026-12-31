@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-repay-p005",
+    "operationIdempotencyKey": "TEST-LOAN-REPAY-P005",
+    "operationDocId": "TEST-LOAN-REPAY-P005",
+    "inn": "900000000031",
+    "amount": 1500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100000000001",
+    "operationType": "17",
+    "drawDate": "2026-05-08",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Проценты по кредиту за период",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100000000001"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "45202810000000000002"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_REPAYMENT_4_11_3-P-005: Счёт 452 с процентом — проценты",
+  "ruleName": "LOAN_REPAYMENT_4_11_3",
+  "expected": {
+    "ruleName": "LOAN_INTEREST_OUTGOING_4_11_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 1500.0
+      }
+    ]
+  }
+}

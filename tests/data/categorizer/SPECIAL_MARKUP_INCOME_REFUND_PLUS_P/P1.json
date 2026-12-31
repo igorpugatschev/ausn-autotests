@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-special-plus-p-p001",
+    "operationIdempotencyKey": "TEST-SPECIAL-PLUS-P-P001",
+    "operationDocId": "TEST-SPECIAL-PLUS-P-P001",
+    "inn": "900000000031",
+    "amount": 20000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат +П+ покупателю",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Покупатель",
+      "inn": "900000000095",
+      "account": "40702810100870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-SPECIAL_MARKUP_INCOME_REFUND_PLUS_P-P-001: Возврат прихода с маркером +П+",
+  "ruleName": "SPECIAL_MARKUP_INCOME_REFUND_PLUS_P",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_INCOME_REFUND_PLUS_P",
+    "markupItems": [
+      {
+        "taxBaseCode": "2",
+        "categoryCode": "0",
+        "taxBaseAmount": 20000.0
+      }
+    ]
+  }
+}

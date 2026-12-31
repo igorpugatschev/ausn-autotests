@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-state-contract-p001",
+    "operationIdempotencyKey": "TEST-STATE-CONTRACT-P001",
+    "operationDocId": "TEST-STATE-CONTRACT-P001",
+    "inn": "900000000031",
+    "amount": 150000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата по договору поставки №123",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Контрагент",
+      "inn": "9000000100",
+      "account": "03900000000000045678"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-STATE_CONTRACT_INCOMING-P-001: State contract incoming payment",
+  "ruleName": "STATE_CONTRACT_INCOMING_4_12_1",
+  "expected": {
+    "ruleName": "STATE_CONTRACT_INCOMING_4_12_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 150000.0
+      }
+    ]
+  }
+}

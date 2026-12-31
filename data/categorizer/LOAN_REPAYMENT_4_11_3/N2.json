@@ -1,0 +1,41 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-REPAY-N2-001",
+    "traceId": "trace-loan-repay-n2-001",
+    "inn": "9000000027",
+    "amount": 500000.00,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810200000000002",
+    "operationType": "17",
+    "docNo": "57011",
+    "chargeDate": "2026-01-27",
+    "drawDate": "2026-01-27",
+    "operationIdempotencyKey": "idem-loan-repay-n2-001",
+    "operationDocId": "doc-loan-repay-n2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат кредита с процентами 15%",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Общество с ограниченной ответственностью \"Отделенный страж\"",
+      "inn": "9000000027",
+      "kpp": "770000007",
+      "account": "40702810200000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "kpp": "770000013",
+      "account": "45203810200000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+}
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

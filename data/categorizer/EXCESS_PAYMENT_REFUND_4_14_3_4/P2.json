@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "EPR-3-4-P2-002",
+    "traceId": "trace-epr-3-4-p2-002",
+    "inn": "900000000031",
+    "amount": 10500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "R4002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "ВОЗВРАТ СРЕДСТВ ПО ДЕЛУ ОБ АДМИНИСТРАТИВНОМ ПРАВОНАРУШЕНИИ №ПР-2025-789",
+    "categorySource": "ACCOUNTING",
+    "kbk": null,
+    "payer": {
+      "name": "ООО Качественный конек",
+      "inn": "9000000028",
+      "account": "03200643000000010000",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-EXCESS_REFUND_4-P-002: Administrative penalty refund from non-government account",
+  "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_4",
+  "expected": {
+    "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 10500.0
+      }
+    ]
+  }
+}

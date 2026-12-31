@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "RET-ADV-B1-001",
+    "traceId": "trace-ret-adv-b1-001",
+    "inn": "900000000031",
+    "amount": 5950.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "RA201",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "возврат под отчет",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "РАБОТНИК МИН",
+      "inn": "900000000013",
+      "account": "40817810000000000020",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    }
+  },
+  "description": "TC-RETURN_ADVANCE-B-001: Has 'возврат' but NOT 'подотчет'/'командировочн'/'суточн' - boundary",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 5950.0
+      }
+    ]
+  }
+}

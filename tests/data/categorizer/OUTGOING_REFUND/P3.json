@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "op-outgoing-refund-001",
+    "traceId": "trace-outgoing-refund-001",
+    "inn": "900000000031",
+    "amount": 35000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "OTR-001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "ВОЗВРАТ АВАНСА ПОКУПАТЕЛЮ",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ООО Вкусный ковер",
+      "inn": "9000000025",
+      "account": "40702810000000002002",
+      "bic": "044525974",
+      "bankName": "ПАО ВТБ",
+      "corAccount": "30101810700000000974"
+    }
+  },
+  "description": "TC-OUTGOING_REFUND-P-003: Возврат в верхнем регистре",
+  "ruleName": "OUTGOING_REFUND",
+  "expected": {
+    "ruleName": "OUTGOING_REFUND",
+    "markupItems": [
+      {
+        "taxBaseCode": "2",
+        "categoryCode": null,
+        "taxBaseAmount": 35000.0
+      }
+    ]
+  }
+}

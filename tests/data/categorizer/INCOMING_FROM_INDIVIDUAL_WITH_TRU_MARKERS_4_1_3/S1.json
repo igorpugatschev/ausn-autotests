@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-IND-P1-001",
+    "traceId": "trace-inc-ind-p1-001",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "31001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "ОПЛАТА ЗА УСЛУГИ ПО ДОГОВОРУ №123 ОТ 01.03.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИВАНОВ ИВАН ИВАНОВИЧ",
+      "inn": "900000000111",
+      "account": "40817810000000009999",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3-S-001: Входящий от физлица, uppercase, borderline",
+  "ruleName": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3",
+  "expected": {
+    "ruleName": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-leasing-p003",
+    "operationIdempotencyKey": "TEST-OUTGOING_LEASING-P003",
+    "operationDocId": "TEST-OUTGOING_LEASING-P003",
+    "inn": "900000000031",
+    "amount": 200000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Оплата финансовой аренды транспортного средства",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Лизингодатель",
+      "inn": "9000000045",
+      "account": "40702810800870003497"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_LEASING-P-003: Финансовая аренда",
+  "ruleName": "OUTGOING_LEASING_4_1_1",
+  "expected": {
+    "ruleName": "OUTGOING_LEASING_4_1_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "taxBaseAmount": 200000.0
+      }
+    ]
+  }
+}

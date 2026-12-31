@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-RFC-B1-001",
+    "traceId": "trace-loan-rfc-b1-001",
+    "inn": "900000000031",
+    "amount": 510000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "LRFC201",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "возврат займа по договору",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ЗАЁМЩИК МИН",
+      "inn": "9000000039",
+      "account": "40702810000000020020",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR-B-001: account 40702... короче 4070",
+  "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

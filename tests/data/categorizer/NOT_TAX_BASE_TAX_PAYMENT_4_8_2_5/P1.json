@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-ntb-p005",
+    "operationIdempotencyKey": "TEST-NTB-4-8-2-5-P001",
+    "operationDocId": "TEST-NTB-4-8-2-5-P001",
+    "inn": "900000000031",
+    "amount": 34000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40817810800870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Уплата страховых взносов на обязательное пенсионное страхование",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "СФР",
+      "inn": "9000000100",
+      "account": "40102810000870003401"
+    },
+    "kbk": "18210202010061010160"
+  },
+  "description": "TC-NOT_TAX_BASE_TAX_PAYMENT_4_8_2_5-P-001: Уплата страховых взносов на ОПС, ОМС и ОСС",
+  "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_5",
+  "expected": {
+    "ruleName": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_5",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 34000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "source_file": "tests\\api\\test_taxpayers_on_dbo_profile_refresh.py",
+    "source_test": "TestTaxpayersOnDboProfileRefresh.Returning client with current period needs profile update",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_taxpayers_on_dbo_profile_refresh.py",
+      "source_test": "TestTaxpayersOnDboProfileRefresh.test_returning_client_with_current_period_needs_profile_update",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "row is not None",
+        "row['needs_update'] is True"
+      ],
+      "extracted_test_data": {
+        "inn": "<_ensure_returning_client_data(core_db_session)>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_taxpayers_on_dbo_profile_refresh.py` -> `TestTaxpayersOnDboProfileRefresh.test_returning_client_with_current_period_needs_profile_update`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_taxpayers_on_dbo_profile_refresh.py",
+    "source_test": "TestTaxpayersOnDboProfileRefresh.Client without taxpayers on dbo is not selected",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_taxpayers_on_dbo_profile_refresh.py",
+      "source_test": "TestTaxpayersOnDboProfileRefresh.test_client_without_taxpayers_on_dbo_is_not_selected",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "row is None"
+      ],
+      "extracted_test_data": {
+        "inn": "<_new_test_inn()>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_taxpayers_on_dbo_profile_refresh.py` -> `TestTaxpayersOnDboProfileRefresh.test_client_without_taxpayers_on_dbo_is_not_selected`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_taxpayers_on_dbo_profile_refresh.py",
+    "source_test": "TestTaxpayersOnDboProfileRefresh.Current ausn client does not need profile update",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_taxpayers_on_dbo_profile_refresh.py",
+      "source_test": "TestTaxpayersOnDboProfileRefresh.test_current_ausn_client_does_not_need_profile_update",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "row is not None",
+        "row['needs_update'] is False"
+      ],
+      "extracted_test_data": {
+        "inn": "<_new_test_inn()>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_taxpayers_on_dbo_profile_refresh.py` -> `TestTaxpayersOnDboProfileRefresh.test_current_ausn_client_does_not_need_profile_update`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  },
+  {
+    "source_file": "tests\\api\\test_taxpayers_on_dbo_profile_refresh.py",
+    "source_test": "TestTaxpayersOnDboProfileRefresh.Not sent registry in intersection needs update",
+    "kind": "manual",
+    "reason": "manual_or_db",
+    "url": "{{base_url}}/manual-verification",
+    "test_data": {
+      "source_file": "tests\\api\\test_taxpayers_on_dbo_profile_refresh.py",
+      "source_test": "TestTaxpayersOnDboProfileRefresh.test_not_sent_registry_in_intersection_needs_update",
+      "fixtures_or_variables": [
+        "core_db_session"
+      ],
+      "expected_statuses": [
+        200
+      ],
+      "expected_assertions": [
+        "row is not None",
+        "row['needs_update'] is True"
+      ],
+      "extracted_test_data": {
+        "inn": "<_new_test_inn()>"
+      }
+    },
+    "description": "Источник pytest: `tests\\api\\test_taxpayers_on_dbo_profile_refresh.py` -> `TestTaxpayersOnDboProfileRefresh.test_not_sent_registry_in_intersection_needs_update`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nManual/DB verification: прямой HTTP/Kafka-запрос не извлечён статически. Используйте Body как чек-лист ручной проверки."
+  }
+]

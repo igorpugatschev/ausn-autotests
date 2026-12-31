@@ -1,0 +1,38 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "EXC-REF-1-P1-001",
+    "traceId": "trace-exc-ref-1-p1-001",
+    "inn": "900000000031",
+    "amount": 8500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "ER1001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "kbk": "18210301000012100110",
+    "paymentPurpose": "18210301000013000110 78 нк рф возврат штрафа",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "УФК ПО МОСКОВСКОЙ ОБЛАСТИ",
+      "inn": "9000000046",
+      "account": "03100643000000017500",
+      "bic": "044525001",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-EXCESS_REFUND_1-P-002: Positive with '78 нк рф возврат' and matching KBK (2100)",
+  "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_1",
+  "expected": {
+    "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 8500.0
+      }
+    ]
+  }
+}

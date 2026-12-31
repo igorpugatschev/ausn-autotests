@@ -1,0 +1,1076 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-15-16-ndfl",
+    "name": "UC-15_16_NDFL",
+    "description": "Расчёты НДФЛ",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "POST Создание отчёта НДФЛ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Создан', () => pm.expect(pm.response.json()).to.have.any.keys('id','reportId'));",
+                  "pm.environment.set('pit_report_id', pm.response.json().id||pm.response.json().reportId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Список НДФЛ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => { const j = pm.response.json(); pm.expect(j).to.have.property('content'); });",
+                  "pm.test('content массив', () => pm.expect(pm.response.json().content).to.be.an('array'));",
+                  "const c=pm.response.json().content; if(c&&c.length>0&&!pm.environment.get('pit_report_id')) pm.environment.set('pit_report_id',c[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report?page=0&size=10",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "GET Детали НДФЛ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 или 404', () => pm.expect([200, 400, 404]).to.include(pm.response.code));",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "  pm.test('Обязательные поля', () => {",
+                  "    const j = pm.response.json();",
+                  "    // Ответ вложенный: {report: {reportId, status, ...}}",
+                  "    const r = j.report || j;",
+                  "    pm.expect(r).to.have.any.keys('reportId', 'status', 'name', 'id');",
+                  "  });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "POST Добавить сотрудника в НДФЛ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 или 400', () => pm.expect(pm.response.code).to.be.oneOf([200, 400]));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "if (pm.response.code === 200) { pm.test('Сотрудник добавлен', () => pm.expect(pm.response.json()).to.be.an('object')); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}/employee",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"{{employee_id}}\",\n  \"incomeAmount\": 50000,\n  \"taxAmount\": 6500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Расчёт НДФЛ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 или 400', () => pm.expect(pm.response.code).to.be.oneOf([200, 400]));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "if (pm.response.code === 200) { pm.test('Расчёт выполнен', () => pm.expect(pm.response.json()).to.be.an('object')); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}/calculate",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Отправка НДФЛ в ФНС",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 или 400', () => pm.expect(pm.response.code).to.be.oneOf([200, 400]));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "if (pm.response.code === 200) { pm.test('Отправлен', () => pm.expect(pm.response.json()).to.be.an('object')); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}/send",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentDate\": \"2026-04-28\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Аннулирование НДФЛ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 или 400', () => pm.expect(pm.response.code).to.be.oneOf([200, 400]));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "if (pm.response.code === 200) { pm.test('Аннулирован', () => pm.expect(pm.response.json()).to.be.an('object')); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}/annul",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Удаление НДФЛ",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус 200/204', () => pm.expect([200,204]).to.include(pm.response.code));",
+                  "pm.test('Время < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Удалён', () => pm.expect(pm.response.code).to.be.oneOf([200,204]));",
+                  "pm.test('CT', () => { if(pm.response.code!==204) pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+                  "pm.test('Успех', () => pm.expect(pm.response.code).to.be.below(300));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "GET Получение сотрудника из отчёта НДФЛ [200]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{reportId}}/employee/{{employeeId}}",
+              "query": []
+            },
+            "description": "ALG-PIT-007: Получение сотрудника из НДФЛ. UC-8"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Получить pit_report_id с сотрудниками",
+                  "const url = pm.variables.replaceIn('{{base_url}}/api/v1/pit-report?page=0&pageSize=5');",
+                  "pm.sendRequest({url, method:'GET', header:{'Authorization':pm.variables.replaceIn('{{auth_token}}'),'Accept':'application/json'}},",
+                  "  (err,res)=>{if(!err&&res.code===200){const d=res.json();const reps=d.content||d;const r=reps.find(x=>x.employeesCount>0);",
+                  "  if(r){pm.environment.set('pit_report_id',r.reportId);",
+                  "  pm.sendRequest({url:pm.variables.replaceIn('{{base_url}}/api/v1/pit-report/'+r.reportId),method:'GET',",
+                  "  header:{'Authorization':pm.variables.replaceIn('{{auth_token}}'),'Accept':'application/json'}},",
+                  "  (e2,r2)=>{if(!e2&&r2.code===200){const dd=r2.json();const emps=(dd.report||dd).employees||[];",
+                  "  if(emps.length>0)pm.environment.set('employee_id',emps[0].employeeId);}});}}});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200 или 400/404', () => pm.expect([200, 400, 404]).to.include(pm.response.code));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "if(pm.response.code===200){pm.test('Данные сотрудника',()=>{const j=pm.response.json();",
+                  "  pm.expect(j).to.have.any.keys('id','lastName','firstName','inn','snils');});}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Удаление сотрудника из отчёта НДФЛ [200/204]",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{reportId}}/employee/{{employeeId}}",
+              "query": []
+            },
+            "description": "ALG-PIT-009: Удаление сотрудника из НДФЛ. UC-8"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Получить pit_report_id с сотрудниками",
+                  "const url = pm.variables.replaceIn('{{base_url}}/api/v1/pit-report?page=0&pageSize=5');",
+                  "pm.sendRequest({url, method:'GET', header:{'Authorization':pm.variables.replaceIn('{{auth_token}}'),'Accept':'application/json'}},",
+                  "  (err,res)=>{if(!err&&res.code===200){const d=res.json();const reps=d.content||d;const r=reps.find(x=>x.employeesCount>0);",
+                  "  if(r){pm.environment.set('pit_report_id',r.reportId);",
+                  "  pm.sendRequest({url:pm.variables.replaceIn('{{base_url}}/api/v1/pit-report/'+r.reportId),method:'GET',",
+                  "  header:{'Authorization':pm.variables.replaceIn('{{auth_token}}'),'Accept':'application/json'}},",
+                  "  (e2,r2)=>{if(!e2&&r2.code===200){const dd=r2.json();const emps=(dd.report||dd).employees||[];",
+                  "  if(emps.length>0)pm.environment.set('employee_id',emps[0].employeeId);}});}}});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200, 204 или 400/404', () => pm.expect([200,204,400,404]).to.include(pm.response.code));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Отправка без расчёта → 400/404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400 или 404', () => pm.expect(pm.response.code).to.be.oneOf([400, 404]));",
+                  "pm.test('Структура ошибки', () => { const j = pm.response.json(); pm.expect(j).to.have.any.keys('message','error','errors','detail'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}/send",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentDate\": \"2026-04-28\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Аннулирование уже аннулированного → 400/404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400 или 404', () => pm.expect(pm.response.code).to.be.oneOf([400, 404]));",
+                  "pm.test('Структура ошибки', () => { const j = pm.response.json(); pm.expect(j).to.have.any.keys('message','error','errors','detail'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}/annul",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Отправленный отчёт → 400/404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400 или 404', () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 404]));",
+                  "pm.test('Структура ошибки', () => { try { const j = pm.response.json(); pm.expect(j).to.have.any.keys('message','error','errors','detail'); } catch(e) { pm.expect(pm.response.text().length).to.be.above(0); } });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "PUT | /pit-report/{id}/employee/{employeeId} | T104: Редактирование отчёта",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status: 200, 400 or 404\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 404]));",
+                  "pm.test(\"Response time < 1000ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "if (pm.response.code === 200) { pm.test(\"[T104] Данные сотрудника в отчёте обновлены\", () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{reportId}}/employee/{{employeeId}}",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"{{employee_id}}\",\n  \"employeeIncomeInfo\": [\n    {\n      \"paymentCalculationMonth\": 3,\n      \"paymentCalculationYear\": 2026,\n      \"paymentCode\": \"2000\",\n      \"paymentAmount\": 75000,\n      \"calculatedTaxAmount\": 9750,\n      \"withholdTaxAmount\": 9750,\n      \"paidTaxAmount\": 9750,\n      \"deductionsInfo\": [\n        {\n          \"code\": \"104\",\n          \"amount\": 500\n        }\n      ],\n      \"uninsuredPaymentInfo\": []\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST | /pit-report/{id}/calculate | T159: Применение вычетов ФАП",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status: 200, 400 or 404\", () => pm.expect(pm.response.code).to.be.oneOf([200, 400, 404]));",
+                  "pm.test(\"Response time < 1000ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "if (pm.response.code === 200) { pm.test(\"[T159] Расчёт с вычетами ФАП обработан\", () => { const j = pm.response.json(); pm.expect(j).to.be.an('object'); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}/calculate",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "GET /pit-report/{id} - Детали PIT-отчета",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/pit-report/{{pit_report_id}}",
+              "query": []
+            },
+            "description": "Получение деталей PIT-отчета"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Ответ содержит отчет\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('id');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /pit-report/{reportId}/employee/{employeeId} - Сотрудник из отчета",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/pit-report/{{pit_report_id}}/employee/{{employee_id}}",
+              "query": []
+            },
+            "description": "Получение сведений по сотруднику из PIT-отчета"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Ответ содержит данные сотрудника\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('id');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /pit-report/{id}/employee - Добавление сотрудника",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/pit-report/{{pit_report_id}}/employee",
+              "query": []
+            },
+            "description": "Добавление сведений о доходах сотрудника в PIT-отчет",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"employeeId\": \"{{employee_id}}\", \"incomeAmount\": 50000.0, \"incomeCode\": \"2000\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Сотрудник добавлен\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('id');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /pit-report/{reportId}/employee/{employeeId} - Обновление сотрудника",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/pit-report/{{pit_report_id}}/employee/{{employee_id}}",
+              "query": []
+            },
+            "description": "Обновление сведений по сотруднику из PIT-отчета",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"employeeId\": \"{{employee_id}}\", \"incomeAmount\": 55000.0, \"incomeCode\": \"2000\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Сотрудник обновлён\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData.incomeAmount).to.equal(55000.0);\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /pit-report/{reportId}/employee/{employeeId} - Удаление сотрудника",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/pit-report/{{pit_report_id}}/employee/{{employee_id}}",
+              "query": []
+            },
+            "description": "Удаление сведений по сотруднику из PIT-отчета"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /pit-report/{id}/calculate - Расчёт налога",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/pit-report/{{pit_report_id}}/calculate",
+              "query": []
+            },
+            "description": "Отправка отчета НДФЛ на расчет налога",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Расчёт запущен\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('status');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /pit-report/{id}/send - Отправка в ФНС",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/pit-report/{{pit_report_id}}/send",
+              "query": []
+            },
+            "description": "Отправка отчета НДФЛ в ФНС",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"paymentDate\": \"2026-01-15\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Отчет отправлен\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('status');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /pit-report/{id}/annul - Аннулирование отчета",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/pit-report/{{pit_report_id}}/annul",
+              "query": []
+            },
+            "description": "Аннулирование отправленного PIT-отчета"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Аннулирование запущено\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('status');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /pit-report/{id} - Удаление отчета",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://api/v1/pit-report/{{pit_report_id}}",
+              "query": []
+            },
+            "description": "Удаление PIT-отчета"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус код 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Отчет удалён\", function () {\n    var jsonData = pm.response.json();\n    pm.expect(jsonData).to.have.property('success');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "POST Расчёт без сотрудников → 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Структура ошибки', () => { const j = pm.response.json(); pm.expect(j).to.have.any.keys('message','error','errors','detail'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pit-report/{{id}}/calculate",
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

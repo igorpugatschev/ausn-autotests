@@ -1,0 +1,62 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "cash-deposit-001",
+    "traceId": "trace-cash-deposit-001",
+    "inn": "9000000032",
+    "amount": "50000.00",
+    "docNo": "777",
+    "drawDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "ПАО Сбербанк",
+      "inn": "9000000051",
+      "corAccount": "30101810400000000225",
+      "account": "30232810500000012345",
+      "bic": "044525225",
+      "kpp": "770000052",
+      "bankName": "ПАО Сбербанк"
+    },
+    "recipient": {
+      "name": "ИП Иванов И.И.",
+      "inn": "9000000032",
+      "corAccount": "30101810400000000225",
+      "account": "40802810900000000001",
+      "bic": "044525999",
+      "kpp": null,
+      "bankName": "АО Банк"
+    },
+    "chargeDate": "2026-01-25",
+    "uin": null,
+    "paymentPurpose": "Внесение наличных через банкомат. Торговая выручка.",
+    "creatorStatus": null,
+    "kbk": null,
+    "oktmo": null,
+    "taxEvidence": null,
+    "taxPeriod": null,
+    "taxDocNumber": null,
+    "taxDocDate": null,
+    "accountNumber": "40802810900000000001",
+    "operationType": "CASH",
+    "cashFlowDirection": "INCOMING",
+    "categorySource": null,
+    "markupItems": null,
+    "operationIdempotencyKey": "cash-deposit-001",
+    "operationDocId": "doc-cash-deposit-001"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "CASH_DEPOSIT_4_9_2",
+  "expected": {
+    "ruleName": "CASH_DEPOSIT_4_9_2",
+    "markupItems": [
+      {
+        "taxBaseCode": 5,
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0,
+        "foreignCurrencyAmount": null
+      }
+    ]
+  }
+}

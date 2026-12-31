@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-rf-budget-2-p001",
+    "operationIdempotencyKey": "TEST-RF-BUDGET-2-P001",
+    "operationDocId": "TEST-RF-BUDGET-2-P001",
+    "inn": "900000000031",
+    "amount": 5000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Штраф по налоговому нарушению",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИФНС",
+      "inn": "9000000051",
+      "account": "40102810000870003499"
+    },
+    "kbk": "18211605160010000140"
+  },
+  "description": "TC-RF_BUDGET_2-P-001: RF budget system tax penalty payment",
+  "ruleName": "RF_BUDGET_SYSTEM_PAYMENTS_4_14_1_2",
+  "expected": {
+    "ruleName": "RF_BUDGET_SYSTEM_PAYMENTS_4_14_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 5000.0
+      }
+    ]
+  }
+}

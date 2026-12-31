@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DIV-IN-P1-001",
+    "traceId": "trace-div-in-p1-001",
+    "inn": "900000000031",
+    "amount": 510000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "DI001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "выплата дивидендов учредителям",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ДОЧЕРНЯЯ КОМПАНИЯ",
+      "inn": "9000000032",
+      "account": "40702810000000001001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-DIVIDENDS_INCOMING_4_19_2-P-004: Выплата дивидендов учредителям от российского юрлица",
+  "ruleName": "DIVIDENDS_INCOMING_4_19_2",
+  "expected": {
+    "ruleName": "DIVIDENDS_INCOMING_4_19_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 510000.0
+      }
+    ]
+  }
+}

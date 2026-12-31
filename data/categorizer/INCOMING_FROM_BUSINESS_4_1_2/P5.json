@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-BUS-P5-005",
+    "traceId": "trace-inc-bus-p5-005",
+    "inn": "900000000031",
+    "amount": 75000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "41005",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата по счёту",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО СОФТ",
+      "inn": "9000000117",
+      "kpp": "770000055",
+      "account": "40702810000000002345",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "ruleName": "INCOMING_FROM_BUSINESS_4_1_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 75000.0
+      }
+    ]
+  },
+  "description": "TC-INCOMING_FROM_BUSINESS_4_1_2-P5",
+  "ruleName": "INCOMING_FROM_BUSINESS_4_1_2"
+}

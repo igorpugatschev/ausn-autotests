@@ -1,0 +1,105 @@
+{
+  "content": [
+    {
+      "operationId": "c104fb4e-b349-4caa-825f-8d438dfe2b4c",
+      "traceId": "date-future-10-years-029",
+      "docNo": "DOC-029",
+      "paymentSide": {
+        "taxBaseCode": [
+          "3",
+          "1",
+          "5"
+        ],
+        "drawDate": "2035-06-18"
+      },
+      "amount": 30000.0,
+      "paymentPurpose": "Дата в далеком будущем",
+      "operationStatus": "IN_PROGRESS",
+      "cancelStatusMessage": "Internal error 127.0.0.1",
+      "categorySource": "MANUAL",
+      "recipientName": "ООО \"Получатель\"",
+      "canBeEdited": true
+    },
+    {
+      "operationId": "e8185f3e-2dd4-4326-8dc8-4277a354146f",
+      "traceId": "900000000031_I0000000007",
+      "docNo": "0000000004",
+      "paymentSide": {
+        "taxBaseCode": [
+          "4"
+        ],
+        "chargeDate": "2026-03-30"
+      },
+      "amount": 57631.68,
+      "paymentPurpose": "Зачисление средств по операциям эквайринга. Мерчант №861000139225. Комиссия 1 220.64 (в т.ч. НДС 220.15). Возврат покупки 0.00/0.00",
+      "operationStatus": "ERROR",
+      "statusMessage": "Некорректный запрос: Допустимые значения для поля TaxDocDate в случае заполнения \"0\" или дата в формате dd.MM.yyyy",
+      "operationCancelStatus": "FAILED",
+      "cancelStatusMessage": "Операция не найдена",
+      "categorySource": "ACCOUNTING",
+      "payerName": "ЗАО Сила",
+      "canBeEdited": true
+    },
+    {
+      "operationId": "1cefd905-42c1-4754-a9b1-18117341d69f",
+      "traceId": "900000000031_I0000000008",
+      "docNo": "0000000004",
+      "paymentSide": {
+        "taxBaseCode": [
+          "5",
+          "3"
+        ],
+        "chargeDate": "2026-03-30"
+      },
+      "amount": 57631.68,
+      "paymentPurpose": "Зачисление средств по операциям эквайринга. Мерчант №861000139225. Комиссия 1 220.64 (в т.ч. НДС 220.15). Возврат покупки 0.00/0.00",
+      "operationStatus": "IN_PROGRESS",
+      "operationCancelStatus": "FAILED",
+      "cancelStatusMessage": "Операция не найдена",
+      "categorySource": "ACCOUNTING",
+      "payerName": "ЗАО Сила",
+      "canBeEdited": true
+    },
+    {
+      "operationId": "c556c30b-9f1f-47a3-bc85-3ce96b63424f",
+      "traceId": "trace-DIP-1774341818970",
+      "docNo": "DIPB4001",
+      "paymentSide": {
+        "taxBaseCode": [
+          "5"
+        ],
+        "chargeDate": "2026-03-24"
+      },
+      "amount": 5000.0,
+      "paymentPurpose": "Перечисление процентов возврат по договору депозита",
+      "operationStatus": "OK",
+      "statusMessage": "Не удалось установить соединение с ФНС",
+      "operationCancelStatus": "FAILED",
+      "cancelStatusMessage": "Операция не найдена",
+      "categorySource": "ACCOUNTING",
+      "payerName": "ПАО СБЕРБАНК",
+      "canBeEdited": true
+    },
+    {
+      "operationId": "b2e5e7e0-e29a-4dde-bd01-5b09bef28d8a",
+      "traceId": "trace-deposit-interest-incoming-4-13-2-b5-1775117879404",
+      "docNo": "DIPB5001",
+      "paymentSide": {
+        "taxBaseCode": [
+          "5"
+        ],
+        "chargeDate": "2026-03-24"
+      },
+      "amount": 5000.0,
+      "paymentPurpose": "ВОЗВРАТ ПРОЦЕНТОВ по депозиту за март 2026",
+      "operationStatus": "OK",
+      "categorySource": "ACCOUNTING",
+      "payerName": "ПАО СБЕРБАНК",
+      "canBeEdited": true
+    }
+  ],
+  "currentPage": 0,
+  "pageSize": 5,
+  "totalPages": 528,
+  "totalItems": 2638
+}

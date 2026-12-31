@@ -1,0 +1,46 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SPE-EXP-P1-001",
+    "traceId": "900000000031_SPE-EXP-P1-001",
+    "inn": "900000000031",
+    "amount": 5000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationIdempotencyKey": "SPE-EXP-P1-001",
+    "operationDocId": "SPE-EXP-P1-001",
+    "operationType": "01",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат +в+ расходов",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Поставщик",
+      "inn": "9000000002",
+      "account": "40702810000870003499",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестов Тест Тестович",
+      "inn": "900000000031",
+      "account": "40702810000870003499",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-SPE-EXP-P-001: Возврат +в+ расходов (INCOMING)",
+  "ruleName": "SPECIAL_MARKUP_EXPENSES_REFUND",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_EXPENSES_REFUND",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 5000.0
+      }
+    ]
+  }
+}

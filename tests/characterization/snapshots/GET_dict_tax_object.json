@@ -1,0 +1,14 @@
+[
+  {
+    "id": "b9be4376-a123-4a72-bf2a-f616077af374",
+    "code": "INCOME",
+    "label": "Доходы",
+    "codeInt": 1
+  },
+  {
+    "id": "d0aa6520-2b76-44f2-a1c3-fa38ae2c366e",
+    "code": "INCOME_MINUS_EXPENSES",
+    "label": "Доходы, уменьшенные на величину расходов",
+    "codeInt": 2
+  }
+]

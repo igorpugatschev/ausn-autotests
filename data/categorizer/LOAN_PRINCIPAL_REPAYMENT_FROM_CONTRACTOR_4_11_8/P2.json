@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-RFC-P2-002",
+    "traceId": "trace-loan-rfc-p2-002",
+    "inn": "900000000031",
+    "amount": 510000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "LRFC002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "погашение займа №З-011 по дог от 10.01.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ЗАЁМЩИКОВ",
+      "inn": "900000000010",
+      "account": "40802810000000002002",
+      "bic": "044525974",
+      "bankName": "ПАО ВТБ",
+      "corAccount": "30101810700000000974"
+    }
+  },
+  "description": "TC-LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR-P-002: погашение займа",
+  "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+  "expected": {
+    "ruleName": "LOAN_PRINCIPAL_REPAYMENT_FROM_CONTRACTOR_4_11_8",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 510000.0
+      }
+    ]
+  }
+}

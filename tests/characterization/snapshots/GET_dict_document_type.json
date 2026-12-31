@@ -1,0 +1,114 @@
+[
+  {
+    "id": "fdad36a4-cc9d-4f9b-a31b-2b187b5c8f17",
+    "code": "21",
+    "label": "Паспорт гражданина РФ",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^\\d{10,11}$|^\\d{4} \\d{6}$",
+    "documentNumberPlaceholder": "0000 0000000"
+  },
+  {
+    "id": "f3e4ce7b-4314-4f63-a40d-36fce9e7a354",
+    "code": "07",
+    "label": "Военный билет",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^[А-Я]{2}\\s?\\d{7}$",
+    "documentNumberPlaceholder": "АА 0000000"
+  },
+  {
+    "id": "d8f34b85-f5f0-4175-b1e7-d8a6c7335e5c",
+    "code": "03",
+    "label": "Свидетельство о рождении",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^[IVXLС]+-[А-ЯЁ]{2}\\s?\\d{6}$",
+    "documentNumberPlaceholder": "IV-БГ 123456"
+  },
+  {
+    "id": "ad9f6509-84e0-4120-8fc2-4e1809ae16cd",
+    "code": "12",
+    "label": "Вид на жительство иностранца в РФ",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^.{1,25}$",
+    "documentNumberPlaceholder": "XXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "id": "1f91d946-65b1-48d9-976c-1170db0f5882",
+    "code": "10",
+    "label": "Паспорт иностранного гражданина",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^.{1,25}$",
+    "documentNumberPlaceholder": "XXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "id": "e8a0dcdc-4ac5-4d10-a45d-73012e81f9ae",
+    "code": "15",
+    "label": "Разрешение на временное проживание",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^.{1,25}$",
+    "documentNumberPlaceholder": "XXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "id": "e2189f5c-0283-403a-b42e-4cc9a263ea2b",
+    "code": "13",
+    "label": "Удостоверение беженца",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^.{1,25}$",
+    "documentNumberPlaceholder": "XXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "id": "92a49c5c-8476-4f58-bc86-3891e1e7756f",
+    "code": "08",
+    "label": "Временное удостоверение выданное взамен военного билета",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^.{1,25}$",
+    "documentNumberPlaceholder": "XXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "id": "20b8d62b-f4b1-4137-b267-4b803b640f27",
+    "code": "11",
+    "label": "Свидетельство о рассмотрении ходатайства о признании лица беженцем на территории Российской Федерации по существу",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^.{1,25}$",
+    "documentNumberPlaceholder": "XXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "id": "ff805438-0502-40fd-b1cb-768f10e6de7a",
+    "code": "14",
+    "label": "Временное удостоверение личности гражданина Российской федерации",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^.{1,25}$",
+    "documentNumberPlaceholder": "XXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "id": "8bb0c155-45a6-4c3b-bc3c-55c30e58a85c",
+    "code": "23",
+    "label": "Свидетельство о рождении выданное уполномоченным органом иностранного государства",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^.{1,25}$",
+    "documentNumberPlaceholder": "XXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "id": "1af6e7c3-f5b3-4d91-ae08-9c3a3382e5a1",
+    "code": "91",
+    "label": "Иные документы",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^.{1,25}$",
+    "documentNumberPlaceholder": "XXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  {
+    "id": "ed510e9e-3a8e-4e0c-9e33-274cdd194f69",
+    "code": "24",
+    "label": "Удостоверение личности военнослужащего",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^[А-ЯЁ]{2}\\s?\\d{7}$",
+    "documentNumberPlaceholder": "АБ 1234567"
+  },
+  {
+    "id": "645bd799-97e9-40b6-bf7c-f8ea3c29cd15",
+    "code": "18",
+    "label": "Свидетельство о предоставлении временного убежища",
+    "documentNumberLabel": "Серия и номер",
+    "documentNumberPattern": "^[А-ЯЁ]{2}-\\d{3}\\s?\\d{7}$",
+    "documentNumberPlaceholder": "АБ-123 4567890"
+  }
+]

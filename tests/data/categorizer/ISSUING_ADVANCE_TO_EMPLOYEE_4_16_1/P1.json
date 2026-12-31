@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-advance-employee-p001",
+    "operationIdempotencyKey": "TEST-ADVANCE-EMPLOYEE-P001",
+    "operationDocId": "TEST-ADVANCE-EMPLOYEE-P001",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Выдача под отчет на командировочные расходы",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Иванов Иван",
+      "inn": "9000000100",
+      "account": "30232810800870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-ADVANCE_TO_EMPLOYEE-P-001: Advance to employee (podotchet)",
+  "ruleName": "ISSUING_ADVANCE_TO_EMPLOYEE_4_16_1",
+  "expected": {
+    "ruleName": "ISSUING_ADVANCE_TO_EMPLOYEE_4_16_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 10000.0
+      }
+    ]
+  }
+}

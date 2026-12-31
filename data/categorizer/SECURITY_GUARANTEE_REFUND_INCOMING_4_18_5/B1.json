@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "SGR-IN-B1-001",
+    "traceId": "trace-sgr-in-b1-001",
+    "inn": "900000000031",
+    "amount": 200000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "SGR201",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "возврат залога по договору",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО МИН",
+      "inn": "9000000039",
+      "account": "40702810000000020020",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-GUARANTEE_REFUND-B-001: возврат залога по договору",
+  "ruleName": "SECURITY_GUARANTEE_REFUND_INCOMING_4_18_5",
+  "expected": {
+    "ruleName": "SECURITY_GUARANTEE_REFUND_INCOMING_4_18_5",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 200000.0
+      }
+    ]
+  }
+}

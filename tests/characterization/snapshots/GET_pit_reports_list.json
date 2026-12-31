@@ -1,0 +1,85 @@
+{
+  "content": [
+    {
+      "reportDate": "2026-04-03",
+      "actualPaymentDate": "2026-04-03",
+      "status": "FAILED",
+      "name": "Отчет НДФЛ №1 от 03.04.2026",
+      "employeesCount": 1,
+      "incomeSum": 100000.0,
+      "deductionSum": 0,
+      "taxBaseSum": 100000.0,
+      "ndflSum": 13000.0,
+      "withholdTaxAmount": 13000.0,
+      "deletable": false,
+      "canAnnul": false,
+      "fullReportLink": "/reports/39864c5b-ad61-45f6-b0ab-818734890886",
+      "errorDetails": [
+        {
+          "code": "CONNECTION_ERROR",
+          "description": "[500 Server Error] during [POST] to [https://openapi-test.gnivc.ru:8090/open-api/ais3/UsnOnlineService/0.1] [FnsClient#sendMessageRequest(SendMessageRequest)]: [<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><soap:Fault><faultcode>soap:Server</faultcode><faultstring>Превышен общий дневной лимит запросов, приложением abf4cc7e-fb2a-42fe-9982-fba06189ed66</faultstring></soap:Fault></soap:Body></soap:Envelope>]"
+        }
+      ]
+    },
+    {
+      "reportDate": "2026-04-02",
+      "status": "CREATED",
+      "name": "Отчет НДФЛ №6 от 02.04.2026",
+      "employeesCount": 0,
+      "incomeSum": 0,
+      "deductionSum": 0,
+      "taxBaseSum": 0,
+      "ndflSum": 0,
+      "withholdTaxAmount": 0,
+      "deletable": true,
+      "canAnnul": false,
+      "fullReportLink": "/reports/a18715a4-f652-4365-909d-3251eec201bc"
+    },
+    {
+      "reportDate": "2026-04-02",
+      "status": "CREATED",
+      "name": "Отчет НДФЛ №5 от 02.04.2026",
+      "employeesCount": 0,
+      "incomeSum": 0,
+      "deductionSum": 0,
+      "taxBaseSum": 0,
+      "ndflSum": 0,
+      "withholdTaxAmount": 0,
+      "deletable": true,
+      "canAnnul": false,
+      "fullReportLink": "/reports/d29d1e7a-5e51-421a-b140-24dd654c8201"
+    },
+    {
+      "reportDate": "2026-04-02",
+      "status": "CREATED",
+      "name": "Отчет НДФЛ №4 от 02.04.2026",
+      "employeesCount": 0,
+      "incomeSum": 0,
+      "deductionSum": 0,
+      "taxBaseSum": 0,
+      "ndflSum": 0,
+      "withholdTaxAmount": 0,
+      "deletable": true,
+      "canAnnul": false,
+      "fullReportLink": "/reports/67b1035d-023b-4731-a86a-82195237469a"
+    },
+    {
+      "reportDate": "2026-04-02",
+      "status": "CREATED",
+      "name": "Отчет НДФЛ №3 от 02.04.2026",
+      "employeesCount": 0,
+      "incomeSum": 0,
+      "deductionSum": 0,
+      "taxBaseSum": 0,
+      "ndflSum": 0,
+      "withholdTaxAmount": 0,
+      "deletable": true,
+      "canAnnul": false,
+      "fullReportLink": "/reports/5e82449e-34a1-4bce-b19d-63161aa370e9"
+    }
+  ],
+  "currentPage": 0,
+  "pageSize": 5,
+  "totalPages": 19,
+  "totalItems": 92
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-bank-comm-out-p008",
+    "operationIdempotencyKey": "TEST-BANK-COMM-OUT-P008",
+    "operationDocId": "TEST-BANK-COMM-OUT-P008",
+    "inn": "900000000031",
+    "amount": 2500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100000000001",
+    "operationType": "17",
+    "drawDate": "2026-05-08",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Платеж за обслуживание счёта",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100000000001"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "45812810000000000002"
+    },
+    "kbk": null
+  },
+  "description": "TC-BANK_COMMISSION_OUTGOING_4_7_1-P-008: Платёж через счёт 458 без кредита/овердрафта",
+  "ruleName": "BANK_COMMISSION_OUTGOING_4_7_1",
+  "expected": {
+    "ruleName": "BANK_COMMISSION_OUTGOING_4_7_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": "0",
+        "taxBaseAmount": 2500.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "STATE-SUP-P1-001",
+    "traceId": "trace-state-sup-p1-001",
+    "inn": "900000000031",
+    "amount": 1000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "SS001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "предоставление субсидии по программе господдержки малого бизнеса 2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "УФК ПО МОСКОВСКОЙ ОБЛАСТИ",
+      "inn": "9000000046",
+      "account": "03100643000000017500",
+      "bic": "044525001",
+      "bankName": "ГУ БАНКА России ПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-STATE_SUPPORT_INCOMING_4_21_5-N-007: Субсидия без грант/субсиди в формулировке",
+  "ruleName": "STATE_SUPPORT_INCOMING_4_21_5",
+  "expected": {
+    "ruleName": null,
+    "markupItems": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-special-plus-n-p002",
+    "operationIdempotencyKey": "TEST-SPECIAL-PLUS-N-P002",
+    "operationDocId": "TEST-SPECIAL-PLUS-N-P002",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "+Н+ возврат",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Клиент",
+      "inn": "900000000098",
+      "account": "40817810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-SPECIAL_MARKUP_NON_TAXABLE_PLUS_N-P-002: +Н+ входящий",
+  "ruleName": "SPECIAL_MARKUP_NON_TAXABLE_PLUS_N",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_NON_TAXABLE_PLUS_N",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

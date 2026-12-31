@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-default-p001",
+    "operationIdempotencyKey": "TEST-DEFAULT-P001",
+    "operationDocId": "TEST-DEFAULT-P001",
+    "inn": "9000000100",
+    "amount": 1500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-03-03",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Некая операция без категории",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Контрагент",
+      "inn": "9000000094",
+      "account": "40702810000123456789"
+    },
+    "kbk": null
+  },
+  "description": "TC-DEFAULT_RULE-P-001: Catch-all правило по умолчанию",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 1500.0
+      }
+    ]
+  }
+}

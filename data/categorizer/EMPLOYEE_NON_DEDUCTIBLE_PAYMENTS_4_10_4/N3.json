@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-employee-non-deduct-n003",
+    "operationIdempotencyKey": "TEST-EMPLOYEE-NON-DEDUCT-N003",
+    "operationDocId": "TEST-EMPLOYEE-NON-DEDUCT-N003",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Заработная плата за январь 2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Сидоров",
+      "inn": "9000000100",
+      "account": "40817810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-EMPLOYEE_NON_DEDUCT-N-003: Заработная плата - должна попасть в EMPLOYEE_PAYMENTS",
+  "ruleName": "EMPLOYEE_NON_DEDUCTIBLE_PAYMENTS_4_10_4",
+  "expected": {
+    "ruleName": "EMPLOYEE_PAYMENTS_4_10",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

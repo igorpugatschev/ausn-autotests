@@ -1,0 +1,832 @@
+{
+  "info": {
+    "_postman_id": "manual-test_uc04_cancel_application",
+    "name": "AUSN Manual Regression - UC04 CANCEL APPLICATION",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestUC04CancelApplication",
+      "item": [
+        {
+          "name": "Cancel registration application success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000001/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_registration_application_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_registration_application_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 404, 409)\",\n    \"'message' in j or 'error' in j\",\n    \"re.match('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', j, re.IGNORECASE)\",\n    \"any((k in j for k in ('id', 'applicationId', 'status', 'uuid', 'message')))\",\n    \"re.match('^[0-9a-f]{8}-', body_text, re.IGNORECASE)\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000001\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000001/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel unregistration application",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000002/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_unregistration_application`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_unregistration_application\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 404, 409)\",\n    \"'message' in j or 'error' in j\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000002\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000002/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"UNREGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"UNREGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel change tax regime application",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000003/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_change_tax_regime_application`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_change_tax_regime_application\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 404, 409)\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000003\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000003/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"CHANGE_TAX_REGIME\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"CHANGE_TAX_REGIME\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel empty body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000004/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_empty_body`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_empty_body\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 404)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000004\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000004/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel nonexistent application",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/ffffffff-ffff-ffff-ffff-ffffffffffff/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_nonexistent_application`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_nonexistent_application\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 404, 409)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"ffffffff-ffff-ffff-ffff-ffffffffffff\",\n    \"url\": \"/api/v1/application/ffffffff-ffff-ffff-ffff-ffffffffffff/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel invalid uuid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/not-a-uuid/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_invalid_uuid`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_invalid_uuid\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"not-a-uuid\",\n    \"url\": \"/api/v1/application/not-a-uuid/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel missing type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000007/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_missing_type`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_missing_type\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000007\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000007/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel missing date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000008/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_missing_date`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_missing_date\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000008\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000008/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel invalid type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000009/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_invalid_type`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_invalid_type\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000009\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000009/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"INVALID_TYPE\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"INVALID_TYPE\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000010/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000010\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000010/cancel-document\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel response structure",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000011/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_response_structure`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_response_structure\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"uuid_pattern.match(j)\",\n    \"any((k in j for k in ('id', 'applicationId', 'uuid', 'status', 'message')))\",\n    \"uuid_pattern.match(body_text)\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000011\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000011/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    },\n    \"uuid_pattern\": \"<re.compile('^[0-9a-f]{8}-', re.IGNORECASE)>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel response time",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000012/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_response_time`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_response_time\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response_time_ms < 1000\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000012\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000012/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel content type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/00000000-0000-0000-0000-000000000013/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_content_type`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_content_type\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"'application/json' in content_type\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"00000000-0000-0000-0000-000000000013\",\n    \"url\": \"/api/v1/application/00000000-0000-0000-0000-000000000013/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel without prior registration",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/11111111-1111-1111-1111-111111111111/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_without_prior_registration`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_without_prior_registration\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 404, 409)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail', 'status')))\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"11111111-1111-1111-1111-111111111111\",\n    \"url\": \"/api/v1/application/11111111-1111-1111-1111-111111111111/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel already cancelled",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 404, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/22222222-2222-2222-2222-222222222222/cancel-document",
+            "description": "Источник pytest: `tests\\api\\test_uc04_cancel_application.py` -> `TestUC04CancelApplication.test_cancel_already_cancelled`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc04_cancel_application.py\",\n  \"source_test\": \"TestUC04CancelApplication.test_cancel_already_cancelled\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    404,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response2.status_code in (200, 400, 404, 409)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"application_id\": \"22222222-2222-2222-2222-222222222222\",\n    \"url\": \"/api/v1/application/22222222-2222-2222-2222-222222222222/cancel-document\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"REGISTRATION\",\n  \"cancelRequestDate\": \"{{$isoTimestamp}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

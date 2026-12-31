@@ -1,0 +1,23 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "FOREIGN-GOODS-S1-001",
+    "traceId": "trace-foreign-goods-s1-001",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "59011",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "EUR",
+    "operationType": "17",
+    "paymentPurpose": "INVOICE №500 FOR CONSULTING SERVICES",
+    "categorySource": "ACCOUNTING",
+    "recipientSwift": "DEUTDEDB"
+  },
+  "expected": {
+    "ruleName": "OUTGOING_FOREIGN_GOODS_SERVICES_4_1_1",
+    "markupItems": [{"taxBaseCode": "3", "categoryCode": null, "taxBaseAmount": 10000.0}]
+  }
+}

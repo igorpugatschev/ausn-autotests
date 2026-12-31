@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-div-out-p001",
+    "operationIdempotencyKey": "TEST-DIV-OUT-P001",
+    "operationDocId": "TEST-DIV-OUT-P001",
+    "inn": "9000000100",
+    "amount": 150000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Выплата дивидендов учредителю",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "Иванов И.И.",
+      "inn": "900000000031",
+      "account": "40817810800870003498"
+    },
+    "kbk": null
+  },
+  "description": "TC-DIVIDENDS_OUTGOING_4_19_1-P-001: Выплата дивидендов учредителю",
+  "ruleName": "DIVIDENDS_OUTGOING_4_19_1",
+  "expected": {
+    "ruleName": "DIVIDENDS_OUTGOING_4_19_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 150000.0
+      }
+    ]
+  }
+}

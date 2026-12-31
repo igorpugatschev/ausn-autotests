@@ -1,0 +1,190 @@
+#!/bin/bash
+
+# =============================================================================
+# AUSN QA Project — Git Pre-commit Hook
+# =============================================================================
+# Проверяет Python-код, тесты и маппинг перед коммитом
+# 
+# Установка:
+#   cp .githooks/pre-commit .git/hooks/pre-commit
+#   chmod +x .git/hooks/pre-commit
+# =============================================================================
+
+set -e  # Exit on error
+
+echo "🔍 AUSN QA Pre-commit Hook"
+echo "============================================================"
+
+# Цвета для вывода
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+# =============================================================================
+# 1. Проверка поврежденного UTF-8/mojibake
+# =============================================================================
+
+echo ""
+echo "🔤 Проверка UTF-8/mojibake..."
+if ! python scripts/check_text_encoding.py --mojibake-only; then
+    echo -e "${RED}❌ Найден поврежденный UTF-8/mojibake${NC}"
+    echo "   Используйте UTF-8 console wrapper: scripts/with_utf8_console.cmd"
+    exit 1
+fi
+echo -e "   ${GREEN}✅ UTF-8/mojibake OK${NC}"
+
+# =============================================================================
+# 2. Проверка Python-кода (Ruff + Mypy)
+# =============================================================================
+
+echo ""
+echo "📝 Проверка Python-кода..."
+
+# Найти изменённые Python-файлы
+CHANGED_PY=$(git diff --cached --name-only | grep "\.py$" || true)
+
+if [ ! -z "$CHANGED_PY" ]; then
+    echo "   Обнаружены изменения в файлах:"
+    echo "$CHANGED_PY" | sed 's/^/      - /'
+    
+    # Ruff linting
+    echo ""
+    echo "   🔎 Ruff linting..."
+    if ! ruff check $CHANGED_PY; then
+        echo -e "${RED}❌ Ruff не прошёл!${NC}"
+        echo "   Исправьте ошибки и попробуйте снова"
+        echo "   Или запустите: ruff check --fix $CHANGED_PY"
+        exit 1
+    fi
+    echo -e "   ${GREEN}✅ Ruff прошёл${NC}"
+    
+    # Mypy type checking
+    echo ""
+    echo "   🔎 Mypy type checking..."
+    if ! mypy $CHANGED_PY; then
+        echo -e "${YELLOW}⚠️  Mypy обнаружил проблемы с типами${NC}"
+        echo "   Коммит остановлен до исправления типов"
+        exit 1
+    else
+        echo -e "   ${GREEN}✅ Mypy прошёл${NC}"
+    fi
+    
+    # Ruff formatting
+    echo ""
+    echo "   🔎 Ruff formatting check..."
+    if ! ruff format --check $CHANGED_PY; then
+        echo -e "${YELLOW}⚠️  Код не отформатирован${NC}"
+        echo "   Запустите: ruff format $CHANGED_PY"
+        echo "   Коммит остановлен до форматирования"
+        exit 1
+    else
+        echo -e "   ${GREEN}✅ Форматирование OK${NC}"
+    fi
+else
+    echo "   Изменения в Python-файлах не обнаружены"
+fi
+
+# =============================================================================
+# 3. Запуск тестов для изменённых файлов
+# =============================================================================
+
+echo ""
+echo "🧪 Запуск тестов..."
+
+# Определить тестовые файлы
+CHANGED_TESTS=$(git diff --cached --name-only | grep "tests/.*\.py$" || true)
+
+if [ ! -z "$CHANGED_TESTS" ]; then
+    echo "   Обнаружены изменения в тестах:"
+    echo "$CHANGED_TESTS" | sed 's/^/      - /'
+    
+    # Запустить только изменённые тесты
+    echo ""
+    echo "   Запуск pytest для изменённых файлов..."
+    if ! pytest $CHANGED_TESTS -v --tb=short; then
+        echo -e "${RED}❌ Тесты не прошли!${NC}"
+        echo "   Исправьте тесты и попробуйте снова"
+        exit 1
+    fi
+    echo -e "   ${GREEN}✅ Тесты прошли${NC}"
+else
+    echo "   Изменения в тестах не обнаружены"
+fi
+
+# =============================================================================
+# 4. Проверка маппинга тест-кейсов
+# =============================================================================
+
+echo ""
+echo "📋 Проверка маппинга тест-кейсов..."
+
+# Проверить изменённые тест-кейсы
+CHANGED_TC=$(git diff --cached --name-only | grep "docs/test-cases/.*\.md$" || true)
+
+if [ ! -z "$CHANGED_TC" ]; then
+    echo "   Обнаружены изменения в тест-кейсах:"
+    echo "$CHANGED_TC" | sed 's/^/      - /'
+    
+    # Запустить валидацию маппинга
+    echo ""
+    echo "   Запуск validate_mapping.py..."
+    if ! python scripts/tools/validate_mapping.py; then
+        echo -e "${RED}❌ Валидация маппинга не пройдена!${NC}"
+        echo "   Обновите docs/test-cases/MAPPING.md"
+        exit 1
+    fi
+    echo -e "   ${GREEN}✅ Маппинг валидирован${NC}"
+else
+    echo "   Изменения в тест-кейсах не обнаружены"
+fi
+
+# =============================================================================
+# 5. Проверка Postman-коллекций (только предупреждение)
+# =============================================================================
+
+echo ""
+echo "📦 Проверка Postman-коллекций..."
+
+CHANGED_POSTMAN=$(git diff --cached --name-only | grep "postman/.*\.json$" || true)
+
+if [ ! -z "$CHANGED_POSTMAN" ]; then
+    echo -e "   ${YELLOW}⚠️  Обнаружены изменения в Postman-коллекциях${NC}"
+    echo "   Напоминание: Postman-коллекции используются только для ручных тестов"
+    echo "   Убедитесь, что Python-тесты синхронизированы (MAPPING.md)"
+else
+    echo "   Изменения в Postman-коллекциях не обнаружены"
+fi
+
+# =============================================================================
+# 6. Генерация Allure-отчёта (опционально)
+# =============================================================================
+
+echo ""
+echo "📊 Allure отчёт..."
+
+# Проверить наличие результатов тестов
+if [ -d ".reports/allure-results" ]; then
+    RESULT_COUNT=$(find .reports/allure-results -name "*.json" -o -name "*.xml" 2>/dev/null | wc -l | tr -d ' ')
+    
+    if [ "$RESULT_COUNT" -gt 0 ]; then
+        echo "   Найдено результатов: $RESULT_COUNT"
+        echo "   Для генерации отчёта запустите:"
+        echo "   python scripts/tools/generate_allure_report.py"
+    else
+        echo "   Результаты тестов не найдены"
+    fi
+else
+    echo "   Директория allure-results не найдена"
+fi
+
+# =============================================================================
+# Итог
+# =============================================================================
+
+echo ""
+echo "============================================================"
+echo -e "${GREEN}✅ Pre-commit проверки пройдены${NC}"
+echo "Можно коммитить изменения"
+
+exit 0

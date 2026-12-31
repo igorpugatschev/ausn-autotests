@@ -1,0 +1,438 @@
+{
+  "info": {
+    "_postman_id": "rest-uc-7-operations",
+    "name": "UC-7_Operations",
+    "description": "REST API тесты для UC-7_Operations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Positive",
+      "item": [
+        {
+          "name": "TC-UC-7_01: Список операций - успешно",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Обязательные поля', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('content');",
+                  "    pm.expect(j).to.have.property('currentPage');",
+                  "    pm.expect(j).to.have.property('pageSize');",
+                  "    pm.expect(j).to.have.property('totalPages');",
+                  "});",
+                  "pm.test('content - массив', () => pm.expect(pm.response.json().content).to.be.an('array'));",
+                  "// Сохраняем operationId для использования в последующих тестах",
+                  "const c = pm.response.json().content;",
+                  "if (c && c.length > 0) {",
+                  "    pm.environment.set('operation_id', c[0].operationId || c[0].id);",
+                  "    console.log('operation_id сохранён:', c[0].operationId || c[0].id);",
+                  "} else {",
+                  "    console.warn('Список операций пуст - operation_id не сохранён');",
+                  "}",
+                  "pm.test('Все операции INCOMING', () => {",
+                  "    const content = pm.response.json().content;",
+                  "    pm.expect(content).to.be.an('array').that.is.not.empty;",
+                  "    // paymentSide содержит taxBaseCode и chargeDate для INCOMING операций",
+                  "    content.forEach(op => {",
+                  "        pm.expect(op.paymentSide).to.be.an('object');",
+                  "        pm.expect(op.paymentSide).to.have.property('taxBaseCode');",
+                  "        pm.expect(op.paymentSide).to.have.property('chargeDate');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation?cashFlowDirection=INCOMING&page=0&pageSize=20&sortBy=DRAW_DATE&sortOrder=DESC",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-7_02: Детали операции - успешно",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Проверка наличия переменной operation_id",
+                  "const operationId = pm.environment.get('operation_id');",
+                  "if (!operationId) {",
+                  "  console.warn('operation_id не найден! Получаем первую операцию...');",
+                  "  pm.sendRequest({",
+                  "    url: pm.environment.get('base_url') + '/api/v1/operation?page=0&pageSize=1',",
+                  "    method: 'GET',",
+                  "    header: {",
+                  "      'Accept': 'application/json',",
+                  "      'Authorization': pm.environment.get('auth_token_registered_ip')",
+                  "    }",
+                  "  }, function (err, res) {",
+                  "    if (err) {",
+                  "      console.error('Ошибка получения списка операций:', err);",
+                  "    } else if (res.code === 200) {",
+                  "      const json = res.json();",
+                  "      if (json.content && json.content.length > 0) {",
+                  "        pm.environment.set('operation_id', json.content[0].operationId);",
+                  "        console.log('operation_id получен автоматически:', json.content[0].operationId);",
+                  "      } else {",
+                  "        console.error('Список операций пуст');",
+                  "      }",
+                  "    } else {",
+                  "      console.error('Ошибка получения списка операций:', res.code, res.reason);",
+                  "    }",
+                  "  });",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "",
+                  "// Проверка обязательных полей (структура: operationId, traceId, canBeEdited, body.*)",
+                  "pm.test('Обязательные поля: operationId, traceId, canBeEdited, body', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('operationId');",
+                  "    pm.expect(j).to.have.property('traceId');",
+                  "    pm.expect(j).to.have.property('canBeEdited');",
+                  "    pm.expect(j).to.have.property('body');",
+                  "});",
+                  "",
+                  "// Проверка полей внутри body",
+                  "pm.test('body содержит amount, paymentPurpose, categorySource', () => {",
+                  "    const j = pm.response.json();",
+                  "    if (j.body) {",
+                  "        pm.expect(j.body).to.have.property('amount');",
+                  "        pm.expect(j.body).to.have.property('paymentPurpose');",
+                  "        pm.expect(j.body).to.have.property('categorySource');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/{{operation_id}}?traceId={{traceId}}",
+              "query": [
+                {
+                  "key": "traceId",
+                  "value": "{{traceId}}"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-7_03: Фильтр операций по дате",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Фильтрация по дате работает', () => {",
+                  "    const content = pm.response.json().content;",
+                  "    pm.expect(content).to.be.an('array');",
+                  "    // Проверяем chargeDate внутри paymentSide",
+                  "    content.forEach(op => {",
+                  "        if (op.paymentSide && op.paymentSide.chargeDate) {",
+                  "            const date = new Date(op.paymentSide.chargeDate);",
+                  "            pm.expect(date).to.be.at.least(new Date('2026-03-01'));",
+                  "            pm.expect(date).to.be.at.most(new Date('2026-03-31'));",
+                  "        }",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation?cashFlowDirection=INCOMING&page=0&pageSize=20&startDate=2026-03-01&endDate=2026-03-31&sortBy=DRAW_DATE&sortOrder=DESC",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-7_04: Экспорт операций (CSV)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type CSV или octet-stream', () => {",
+                  "    const ct = pm.response.headers.get('Content-Type');",
+                  "    pm.expect(ct).to.satisfy(v => v.includes('csv') || v.includes('octet-stream') || v.includes('text'));",
+                  "});",
+                  "pm.test('Content-Disposition указывает на файл', () => {",
+                  "    const cd = pm.response.headers.get('Content-Disposition');",
+                  "    pm.expect(cd).to.include('attachment');",
+                  "    pm.expect(cd).to.include('.csv');",
+                  "});",
+                  "pm.test('Файл не пустой', () => pm.expect(pm.response.text().length).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/export?cashFlowDirection=INCOMING&startDate=2026-03-01&endDate=2026-03-31&sortBy=DRAW_DATE&sortOrder=DESC&page=0&pageSize=100&format=CSV",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "TC-UC-7_05: Экспорт пустого списка операций",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 1000ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Content-Type CSV', () => {",
+                  "    const ct = pm.response.headers.get('Content-Type');",
+                  "    pm.expect(ct).to.satisfy(v => v.includes('csv') || v.includes('octet-stream'));",
+                  "});",
+                  "pm.test('Файл содержит только заголовок (пустой)', () => {",
+                  "    const text = pm.response.text();",
+                  "    const lines = text.split('\\n');",
+                  "    pm.expect(lines.length).to.be.at.most(2);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation/export?cashFlowDirection=INCOMING&startDate=2020-01-01&endDate=2020-12-31&format=CSV",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-7_06: Невалидное поле сортировки",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Статус: 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Ошибка валидации поля сортировки', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.any.keys('message', 'error', 'validation');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation?cashFlowDirection=INCOMING&page=0&pageSize=20&sortBy=INVALID_FIELD&sortOrder=DESC",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "TC-UC-7_07: Невалидный статус операции",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Сервер игнорирует невалидный operationStatus и возвращает 200",
+                  "pm.test('Статус: 200 (сервер игнорирует невалидный статус)', () => pm.response.to.have.status(200));",
+                  "pm.test('Время ответа < 500ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+                  "pm.test('Content-Type JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+                  "pm.test('Возвращён список операций', () => {",
+                  "    const j = pm.response.json();",
+                  "    pm.expect(j).to.have.property('content');",
+                  "    pm.expect(j.content).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ip}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/operation?cashFlowDirection=INCOMING&page=0&pageSize=20&operationStatus=INVALID_STATUS",
+              "query": []
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

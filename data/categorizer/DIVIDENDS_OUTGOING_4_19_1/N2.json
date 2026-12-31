@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DIV-OUT-N2-002",
+    "traceId": "trace-div-out-n2-002",
+    "inn": "900000000031",
+    "amount": 700000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "DO102",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "ндфл с дивидендов за 2025 год",
+    "categorySource": "ACCOUNTING",
+    "kbk": null,
+    "payer": {
+      "name": "ИП ИВАНОВ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП ИВАНОВ",
+      "inn": "900000000031",
+      "account": "40802810000870004000",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-DIVIDENDS_OUTGOING_4_19_1-N-002: contains ндфл",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

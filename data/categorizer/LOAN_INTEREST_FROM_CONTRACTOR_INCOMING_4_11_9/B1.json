@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-IFC-B1-001",
+    "traceId": "trace-loan-ifc-b1-001",
+    "inn": "900000000031",
+    "amount": 20400.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "LIFC201",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "процент по займу",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ЗАЁМЩИК МИН",
+      "inn": "9000000039",
+      "account": "40702810000000020020",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-LOAN_INTEREST_FROM_CONTRACTOR_INCOMING-B-001: Boundary - процент по займу (без ссуд/займ слова)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

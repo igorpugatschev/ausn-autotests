@@ -1,0 +1,50 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "ENS-RETURN-P2-001",
+    "traceId": "trace-ens-return-p2-001",
+    "inn": "900000000031",
+    "amount": 1000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "docNo": "56002",
+    "chargeDate": "2026-01-24",
+    "drawDate": "2026-01-24",
+    "operationIdempotencyKey": "idem-ens-return-p2-001",
+    "operationDocId": "doc-ens-return-p2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "18201061201010000510ВозвратЕНС",
+    "categorySource": "ACCOUNTING",
+    "kbk": "18201061201010000510",
+    "payer": {
+      "name": "УФНС ПО МОСКОВСКОЙ ОБЛ",
+      "inn": "9000000032",
+      "kpp": "770000011",
+      "account": "40102810000000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-RETURN_OF_OVERPAID_ENS-P-002: Возврат ЕНС слитно с KBK",
+  "ruleName": "RETURN_OF_OVERPAID_ENS_4_8_4",
+  "expected": {
+    "ruleName": "RETURN_OF_OVERPAID_ENS_4_8_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 1000000.0
+      }
+    ]
+  }
+}

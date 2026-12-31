@@ -1,0 +1,525 @@
+{
+  "info": {
+    "_postman_id": "manual-test_topics_integration",
+    "name": "AUSN Manual Regression - TOPICS INTEGRATION",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestChangeTaxRegime",
+      "item": [
+        {
+          "name": "Send change tax regime positive",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{redpanda_url}}/redpanda.api.console.v1alpha1.ConsoleService/PublishMessage",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestChangeTaxRegime.test_send_change_tax_regime_positive`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nKafka/Redpanda scenario. При необходимости адаптируйте payload к Redpanda Console API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"ausn.change-tax-regime-in\",\n  \"message\": {\n    \"type\": \"CHANGE_TAX_REGIME_REQUEST\",\n    \"body\": {\n      \"inn\": \"{{inn_ip}}\",\n      \"updateRequestDate\": \"2025-04-08T08:31:00+03:00\",\n      \"taxObject\": \"INCOME_MINUS_EXPENSES\",\n      \"dateUpdateType\": \"NEXT_YEAR\",\n      \"id\": \"ctr-test-<uuid.uuid4().hex[:8]>\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send change tax regime negative",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{redpanda_url}}/redpanda.api.console.v1alpha1.ConsoleService/PublishMessage",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestChangeTaxRegime.test_send_change_tax_regime_negative`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nKafka/Redpanda scenario. При необходимости адаптируйте payload к Redpanda Console API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"ausn.change-tax-regime-in\",\n  \"message\": {\n    \"type\": \"CHANGE_TAX_REGIME_REQUEST\",\n    \"body\": {\n      \"inn\": \"{{inn_ip}}\",\n      \"updateRequestDate\": \"2025-04-08T10:00:00+03:00\",\n      \"taxObject\": \"INVALID_OBJECT\",\n      \"dateUpdateType\": \"NEXT_YEAR\",\n      \"id\": \"ctr-neg-<uuid.uuid4().hex[:8]>\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestUnregistration",
+      "item": [
+        {
+          "name": "Send unregistration positive",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{redpanda_url}}/redpanda.api.console.v1alpha1.ConsoleService/PublishMessage",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestUnregistration.test_send_unregistration_positive`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nKafka/Redpanda scenario. При необходимости адаптируйте payload к Redpanda Console API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"ausn.unregistration-in\",\n  \"message\": {\n    \"type\": \"UNREGISTRATION\",\n    \"body\": {\n      \"inn\": \"{{inn_ip}}\",\n      \"id\": \"unr-test-<uuid.uuid4().hex[:8]>\",\n      \"ulInformation\": {\n        \"organizationName\": \"ИП Тестовый Пользователь 05\",\n        \"kpp\": null\n      },\n      \"reason\": \"OWN_FREE_WILL\",\n      \"usnRegister\": 1,\n      \"eshnRegister\": 1,\n      \"eshnRequisites\": {\n        \"dateEshn\": 1\n      }\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send unregistration no inn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{redpanda_url}}/redpanda.api.console.v1alpha1.ConsoleService/PublishMessage",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestUnregistration.test_send_unregistration_no_inn`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nKafka/Redpanda scenario. При необходимости адаптируйте payload к Redpanda Console API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"ausn.unregistration-in\",\n  \"message\": {\n    \"type\": \"UNREGISTRATION\",\n    \"body\": {\n      \"id\": \"unr-neg-<uuid.uuid4().hex[:8]>\",\n      \"ulInformation\": {\n        \"organizationName\": \"TEST_ORG\",\n        \"kpp\": null\n      },\n      \"reason\": \"OWN_FREE_WILL\",\n      \"usnRegister\": 1,\n      \"eshnRegister\": 1\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestUnbindPartner",
+      "item": [
+        {
+          "name": "Send unbind partner",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{redpanda_url}}/redpanda.api.console.v1alpha1.ConsoleService/PublishMessage",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestUnbindPartner.test_send_unbind_partner`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nKafka/Redpanda scenario. При необходимости адаптируйте payload к Redpanda Console API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"ausn.unbind-partner-in\",\n  \"message\": {\n    \"type\": \"UNBIND_PARTNER_REQUEST\",\n    \"body\": {\n      \"inn\": \"{{inn_ul}}\",\n      \"id\": \"ubp-test-<uuid.uuid4().hex[:8]>\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestPitReport",
+      "item": [
+        {
+          "name": "Send pit report with employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{redpanda_url}}/redpanda.api.console.v1alpha1.ConsoleService/PublishMessage",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestPitReport.test_send_pit_report_with_employee`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nKafka/Redpanda scenario. При необходимости адаптируйте payload к Redpanda Console API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"ausn.pit-report-in\",\n  \"message\": {\n    \"type\": \"PIT_REPORT\",\n    \"body\": {\n      \"id\": \"pit-test-<uuid.uuid4().hex[:8]>\",\n      \"lastModifiedDate\": \"2025-03-30T10:00:00Z\",\n      \"bankOperationId\": \"bank-op-<uuid.uuid4().hex[:6]>\",\n      \"paymentDate\": \"2025-04-01\",\n      \"inn\": \"{{inn_ip}}\",\n      \"amount\": 15000,\n      \"employees\": [\n        {\n          \"snils\": \"96971478292\",\n          \"lastName\": \"ФОБИЧЕСКИЙ\",\n          \"firstName\": \"ДОЛГ\",\n          \"patronymic\": \"ПАСКАЛЕВИЧ\",\n          \"birthdate\": \"2000-09-12\",\n          \"citizenship\": \"643\",\n          \"gender\": 1,\n          \"documentTypeCode\": \"21\",\n          \"documentNumber\": \"1234 567890\",\n          \"taxpayerStatus\": \"1\",\n          \"employeeIncomeInfo\": [\n            {\n              \"paymentCalculationMonth\": 3,\n              \"paymentCalculationYear\": 2025,\n              \"paymentCode\": \"4902\",\n              \"paymentAmount\": 15000,\n              \"calculatedTaxAmount\": 1950,\n              \"withholdTaxAmount\": 1950,\n              \"paidTaxAmount\": 1950\n            }\n          ]\n        }\n      ]\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestOperationsCancel",
+      "item": [
+        {
+          "name": "Send operation cancel",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{redpanda_url}}/redpanda.api.console.v1alpha1.ConsoleService/PublishMessage",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestOperationsCancel.test_send_operation_cancel`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nKafka/Redpanda scenario. При необходимости адаптируйте payload к Redpanda Console API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"ausn.operations-cancel-in\",\n  \"message\": {\n    \"type\": \"OPERATION_TO_CANCEL\",\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"inn\": \"{{inn_ip}}\",\n      \"cancelRequestDate\": \"2025-04-03T12:00:00-00:00\",\n      \"documentId\": \"doc-<uuid.uuid4().hex[:8]>\",\n      \"id\": \"oc-test-<uuid.uuid4().hex[:8]>\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestNotificationsStatus",
+      "item": [
+        {
+          "name": "Send notification status update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{redpanda_url}}/redpanda.api.console.v1alpha1.ConsoleService/PublishMessage",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestNotificationsStatus.test_send_notification_status_update`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nKafka/Redpanda scenario. При необходимости адаптируйте payload к Redpanda Console API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"ausn.notifications-status-in\",\n  \"message\": {\n    \"type\": \"NOTIFICATIONS_STATUS_UPDATE\",\n    \"body\": {\n      \"notificationList\": [\n        {\n          \"inn\": \"{{inn_ip}}\",\n          \"notificationInfoList\": [\n            {\n              \"id\": \"notif-test-<uuid.uuid4().hex[:8]>\",\n              \"status\": \"ARCHIVED\"\n            }\n          ]\n        }\n      ]\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestCancelDocument",
+      "item": [
+        {
+          "name": "Send cancel document",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{redpanda_url}}/redpanda.api.console.v1alpha1.ConsoleService/PublishMessage",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestCancelDocument.test_send_cancel_document`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nKafka/Redpanda scenario. При необходимости адаптируйте payload к Redpanda Console API.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topic\": \"ausn.cancel-document-in\",\n  \"message\": {\n    \"type\": \"OPERATION_TO_CANCEL\",\n    \"body\": {\n      \"type\": \"REGISTRATION\",\n      \"inn\": \"{{inn_ip}}\",\n      \"cancelRequestDate\": \"2025-04-03T12:00:00-00:00\",\n      \"documentId\": \"doc-<uuid.uuid4().hex[:8]>\",\n      \"id\": \"cd-test-<uuid.uuid4().hex[:8]>\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestKafkaTopicsSmoke",
+      "item": [
+        {
+          "name": "All topics accessible",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{redpanda_url}}/api/topics",
+            "description": "Источник pytest: `tests\\kafka\\topics\\test_topics_integration.py` -> `TestKafkaTopicsSmoke.test_all_topics_accessible`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\kafka\\\\topics\\\\test_topics_integration.py\",\n  \"source_test\": \"TestKafkaTopicsSmoke.test_all_topics_accessible\",\n  \"fixtures_or_variables\": [\n    \"kafka_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"len(topics) >= len(required_topics)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/topics\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": null\n  },\n  \"extracted_test_data\": {\n    \"required_topics\": [\n      \"ausn.change-tax-regime-in\",\n      \"ausn.change-tax-regime-out\",\n      \"ausn.unregistration-in\",\n      \"ausn.unregistration-out\",\n      \"ausn.unbind-partner-in\",\n      \"ausn.unbind-partner-out\",\n      \"ausn.pit-report-in\",\n      \"ausn.pit-report-out\",\n      \"ausn.operations-cancel-in\",\n      \"ausn.operations-cancel-out\",\n      \"ausn.notifications-status-in\",\n      \"ausn.notifications-status-out\",\n      \"ausn.cancel-document-in\",\n      \"ausn.cancel-document-out\"\n    ],\n    \"topics_data\": \"<response.json()>\",\n    \"topics\": []\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

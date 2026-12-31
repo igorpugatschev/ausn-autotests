@@ -1,0 +1,163 @@
+{
+  "status": "failed-investigation-required",
+  "collections_total": 136,
+  "collections_passed": 120,
+  "collections_failed": 15,
+  "last_run": {
+    "command": ".venv\\Scripts\\python.exe scripts\\run_manual_postman_collections.py",
+    "date": "2026-06-16",
+    "report_dir_removed": "runtime reports removed because they contain temporary environment data"
+  },
+  "failed_scenarios": [
+    {
+      "collection": "api_admin_bank_rights.postman_collection.json",
+      "request": "Restart unknown inn",
+      "message": "expected [ 404 ] to include 409"
+    },
+    {
+      "collection": "api_message_requests_response.postman_collection.json",
+      "request": "Response body after success",
+      "message": "expected [ 200, 400, 409 ] to include 404"
+    },
+    {
+      "collection": "api_message_requests_response.postman_collection.json",
+      "request": "Response body after error",
+      "message": "expected [ 200 ] to include 404"
+    },
+    {
+      "collection": "api_message_requests_response.postman_collection.json",
+      "request": "Permissions sent without validation",
+      "message": "expected [ 200, 400, 409 ] to include 404"
+    },
+    {
+      "collection": "api_role_permissions.postman_collection.json",
+      "request": "Bound bank possibility check",
+      "message": "expected [ 200, 409 ] to include 400"
+    },
+    {
+      "collection": "api_role_permissions.postman_collection.json",
+      "request": "Ex bank possibility check",
+      "message": "expected [ 200, 409 ] to include 400"
+    },
+    {
+      "collection": "api_uc02_possibility_check.postman_collection.json",
+      "request": "Possibility check response time ip",
+      "message": "expected [ 200 ] to include 409"
+    },
+    {
+      "collection": "api_uc02_possibility_check.postman_collection.json",
+      "request": "Possibility check response time ul",
+      "message": "expected [ 200 ] to include 409"
+    },
+    {
+      "collection": "api_uc03_registration.postman_collection.json",
+      "request": "Registration expected date 2027 uses registration expected date",
+      "message": "expected [ 200, 409 ] to include 400"
+    },
+    {
+      "collection": "api_uc03_registration.postman_collection.json",
+      "request": "Registration response structure",
+      "message": "expected [ 200 ] to include 400"
+    },
+    {
+      "collection": "api_uc03_registration.postman_collection.json",
+      "request": "Registration response time",
+      "message": "expected [ 200 ] to include 400"
+    },
+    {
+      "collection": "api_uc04_cancel_application.postman_collection.json",
+      "request": "Cancel response structure",
+      "message": "expected [ 200 ] to include 404"
+    },
+    {
+      "collection": "api_uc04_cancel_application.postman_collection.json",
+      "request": "Cancel response time",
+      "message": "expected [ 200 ] to include 404"
+    },
+    {
+      "collection": "api_uc04_cancel_application.postman_collection.json",
+      "request": "Cancel content type",
+      "message": "expected [ 200, 400, 409 ] to include 404"
+    },
+    {
+      "collection": "api_uc06_notifications.postman_collection.json",
+      "request": "Update status invalid value",
+      "message": "expected [ 400, 404 ] to include 200"
+    },
+    {
+      "collection": "api_uc0_landing.postman_collection.json",
+      "request": "Application item structure",
+      "message": "expected [ 405 ] to include 200"
+    },
+    {
+      "collection": "api_uc10_kkt_details.postman_collection.json",
+      "request": "Duplicate request returns existing or 409",
+      "message": "expected [ 200, 409 ] to include 400"
+    },
+    {
+      "collection": "api_uc10_kkt_details.postman_collection.json",
+      "request": "Different requests create separate records",
+      "message": "expected [ 200 ] to include 400"
+    },
+    {
+      "collection": "api_uc11_accruals.postman_collection.json",
+      "request": "Accrual no aggregates rights",
+      "message": "expected [ 200, 400, 403 ] to include 401"
+    },
+    {
+      "collection": "api_uc13_14_employees.postman_collection.json",
+      "request": "Create employee invalid email",
+      "message": "expected [ 400, 422 ] to include 404"
+    },
+    {
+      "collection": "api_uc13_14_employees.postman_collection.json",
+      "request": "Create employee invalid inn",
+      "message": "expected [ 400, 422 ] to include 404"
+    },
+    {
+      "collection": "api_uc13_14_employees.postman_collection.json",
+      "request": "Create employee invalid snils",
+      "message": "expected [ 400, 422 ] to include 404"
+    },
+    {
+      "collection": "api_uc13_14_employees.postman_collection.json",
+      "request": "Create employee invalid gender",
+      "message": "expected [ 400, 422 ] to include 404"
+    },
+    {
+      "collection": "api_uc15_16_ndfl.postman_collection.json",
+      "request": "Pit report calculate no employees 400",
+      "message": "expected [ 400, 404, 409 ] to include 200"
+    },
+    {
+      "collection": "api_uc15_16_ndfl.postman_collection.json",
+      "request": "Pit report send without calculate",
+      "message": "expected [ 400, 404, 409 ] to include 200"
+    },
+    {
+      "collection": "api_uc18_profile_edit.postman_collection.json",
+      "request": "Edit without auth",
+      "message": "expected [ 401, 404, 405 ] to include 409"
+    },
+    {
+      "collection": "api_uc19_unregistration.postman_collection.json",
+      "request": "Unregistration response time",
+      "message": "expected [ 200 ] to include 400"
+    },
+    {
+      "collection": "tooling_tooling_controller.postman_collection.json",
+      "request": "Force unbind partner request success",
+      "message": "expected [ 200, 404 ] to include 400"
+    },
+    {
+      "collection": "tooling_tooling_controller.postman_collection.json",
+      "request": "Force unbind partner not ausn client bind without fns request",
+      "message": "expected [ 200, 404 ] to include 400"
+    },
+    {
+      "collection": "tooling_tooling_controller.postman_collection.json",
+      "request": "Force unbind partner request no auth",
+      "message": "expected [ 401 ] to include 400"
+    }
+  ]
+}

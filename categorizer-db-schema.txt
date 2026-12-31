@@ -1,0 +1,26 @@
+# categorizer database schema
+## Tables
+
+### rules
+| column_name | data_type |
+|-------------|-----------|
+| id | bigint |
+| name | character varying |
+| description | character varying |
+| data | jsonb |
+| enabled | boolean |
+| create_time | timestamp with time zone |
+| update_time | timestamp with time zone |
+
+### databasechangelog
+(Liquibase changelog table - skipped)
+
+### databasechangeloglock
+(Liquibase lock table - skipped)
+
+### flyway_schema_history
+(Liquibase migration history - skipped)
+
+## Summary
+- Total tables: 4 (including Liquibase metadata)
+- Business tables: 1 (rules)

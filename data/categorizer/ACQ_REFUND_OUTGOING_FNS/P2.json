@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-acq-refund-out-p002",
+    "operationIdempotencyKey": "TEST-ACQ-REFUND-OUT-P002",
+    "operationDocId": "TEST-ACQ-REFUND-OUT-P002",
+    "inn": "900000000031",
+    "amount": 1500.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат товара терминал 54321",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000097",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "30232900000000000045"
+    },
+    "kbk": null
+  },
+  "description": "TC-ACQ_REFUND_OUTGOING_FNS-P-002: Возврат товара терминал",
+  "ruleName": "ACQ_REFUND_OUTGOING_FNS",
+  "expected": {
+    "ruleName": "ACQ_REFUND_OUTGOING_FNS",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": "0",
+        "taxBaseAmount": 1500.0
+      }
+    ]
+  }
+}

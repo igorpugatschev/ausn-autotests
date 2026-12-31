@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3-002",
+    "traceId": "trace-incoming_from_individual_with_tru_markers_4_1_3-002",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "31001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата за услуги по договору №123 от 01.03.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИВАНОВ ИВАН ИВАНОВИЧ",
+      "inn": "900000000111",
+      "account": "40817810000000009999",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3-N-002: cashFlowDirection=OUTGOING (не INCOMING)",
+  "ruleName": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

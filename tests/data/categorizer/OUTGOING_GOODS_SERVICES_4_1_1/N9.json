@@ -1,0 +1,42 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "OUTGOING-GS-N9-009",
+    "traceId": "trace-outgoing-gs-n9-009",
+    "operationIdempotencyKey": "OUT-N9-009",
+    "operationDocId": "90024",
+    "inn": "900000000031",
+    "amount": 55000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "90024",
+    "chargeDate": "2026-01-31",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Задаток по договору",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ООО ЗАДАТОК",
+      "inn": "9000000078",
+      "kpp": "770000039",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOODS_SERVICES_4_1_1-N-009: Задаток по договору (negative - contains задатк)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

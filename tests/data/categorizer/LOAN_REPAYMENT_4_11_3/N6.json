@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-repay-n006",
+    "operationIdempotencyKey": "TEST-LOAN-REPAY-N006",
+    "operationDocId": "TEST-LOAN-REPAY-N006",
+    "inn": "900000000031",
+    "amount": 7000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100000000001",
+    "operationType": "17",
+    "drawDate": "2026-05-08",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Погашение кредита 5%",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Компания",
+      "inn": "900000000095",
+      "account": "40702810100000000001"
+    },
+    "recipient": {
+      "name": "Банк",
+      "inn": "9000000049",
+      "account": "45202810000000000001"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_REPAYMENT_4_11_3-N-006: Счёт 452 с процентом — исключение",
+  "ruleName": "LOAN_REPAYMENT_4_11_3",
+  "expected": "FALLBACK_TO_DEFAULT"
+}

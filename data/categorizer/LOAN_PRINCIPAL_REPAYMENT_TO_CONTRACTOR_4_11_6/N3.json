@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-princ-repay-contr-n003",
+    "operationIdempotencyKey": "TEST-LOAN-PRINC-REPAY-CONTR-N003",
+    "operationDocId": "TEST-LOAN-PRINC-REPAY-CONTR-N003",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Уплата процентов по займу",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Кредитор",
+      "inn": "9000000100",
+      "account": "40817810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_PRINC_REPAY_CONTR-N-003: Проценты по займу",
+  "ruleName": "LOAN_PRINCIPAL_REPAYMENT_TO_CONTRACTOR_4_11_6",
+  "expected": {
+    "ruleName": "LOAN_INTEREST_TO_CONTRACTOR_OUTGOING_4_11_5",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

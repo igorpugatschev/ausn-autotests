@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "CORPORATE_CARD_PURCHASE_4_3_1-006",
+    "operationIdempotencyKey": "CORP-N6-001",
+    "operationDocId": "TEST-CORP-N6",
+    "traceId": "trace-corporate_card_purchase_4_3_1-N6",
+    "operationType": "01",
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "amount": 8000.0,
+    "currencyCode": "RUB",
+    "kbk": null,
+    "paymentPurpose": "Обычный перевод средств без маркеров",
+    "drawDate": "2026-01-23",
+    "inn": "900000000031",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ПАО СБЕРБАНК (корпоративные карты)",
+      "inn": "9000000051",
+      "account": "30232810000000008888",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-CORPORATE_CARD_PURCHASE_4_3_1-N-006: paymentPurpose без ключевых маркеров эквайринга",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-FOREIGN-P1-001",
+    "traceId": "trace-inc-foreign-p1-001",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "37001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "EUR",
+    "operationType": "17",
+    "paymentPurpose": "reference №123 for software development services, contract DE-2026-001",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "DEUTSCHE FIRMA GMBH",
+      "inn": null,
+      "account": "DE89370400440532013000",
+      "bic": "DEUTDEDBFRA",
+      "bankName": "DEUTSCHE BANK AG",
+      "corAccount": null
+    }
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-S-002: Case insensitive - lowercase reference",
+  "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+  "expected": {
+    "ruleName": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 250000.0
+      }
+    ]
+  }
+}

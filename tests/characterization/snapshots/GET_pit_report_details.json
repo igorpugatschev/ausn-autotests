@@ -1,0 +1,29 @@
+{
+  "report": {
+    "deletable": false,
+    "canAnnul": false,
+    "name": "Отчет НДФЛ №1 от 03.04.2026",
+    "status": "FAILED",
+    "incomeSum": 100000.0,
+    "deductionSum": 0,
+    "taxBaseSum": 100000.0,
+    "calculatedTaxAmount": 13000.0,
+    "withholdTaxAmount": 13000.0,
+    "actualPaymentDate": "2026-04-03",
+    "employees": [
+      {
+        "employeeId": "bfd6bbe4-8eea-487b-bf38-5e41ab1d5eeb",
+        "employeeName": "Реквизит Сотрудникович Правильнов",
+        "taxBaseSumEmployee": 100000.0,
+        "taxAmountEmployee": 13000.0,
+        "withholdTaxAmountEmployee": 13000.0
+      }
+    ],
+    "errorDetails": [
+      {
+        "code": "CONNECTION_ERROR",
+        "description": "[500 Server Error] during [POST] to [https://openapi-test.gnivc.ru:8090/open-api/ais3/UsnOnlineService/0.1] [FnsClient#sendMessageRequest(SendMessageRequest)]: [<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><soap:Fault><faultcode>soap:Server</faultcode><faultstring>Превышен общий дневной лимит запросов, приложением abf4cc7e-fb2a-42fe-9982-fba06189ed66</faultstring></soap:Fault></soap:Body></soap:Envelope>]"
+      }
+    ]
+  }
+}

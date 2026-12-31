@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "CORPORATE_CARD_PURCHASE_4_3_1-003",
+    "operationIdempotencyKey": "CORP-N3-001",
+    "operationDocId": "TEST-CORP-N3",
+    "traceId": "trace-corporate_card_purchase_4_3_1-N3",
+    "operationType": "01",
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "amount": 8000.0,
+    "currencyCode": "RUB",
+    "kbk": null,
+    "paymentPurpose": "Покупка товара(Терминал: T00123456). Карта **** 4321. Дата: 23.01.2026",
+    "drawDate": "2026-01-23",
+    "inn": "900000000031",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": null
+  },
+  "description": "TC-CORPORATE_CARD_PURCHASE_4_3_1-N-003: recipient == null (не проходит проверку recipient != null)",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

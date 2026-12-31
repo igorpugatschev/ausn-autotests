@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-credit-incoming-n001",
+    "operationIdempotencyKey": "TEST-LOAN-CREDIT-INCOMING-N001",
+    "operationDocId": "TEST-LOAN-CREDIT-INCOMING-N001",
+    "inn": "900000000031",
+    "amount": 100000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Кредит перечислен на расчетный счет",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПАО Сбербанк",
+      "inn": "9000000051",
+      "account": "45202810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_CREDIT_INCOMING-N-001: OUTGOING вместо INCOMING",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

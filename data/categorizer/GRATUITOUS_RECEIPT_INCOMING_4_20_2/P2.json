@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "GRAT-IN-P2-002",
+    "traceId": "trace-grat-in-p2-002",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "GR002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "дарение денежных средств по договору дарения №Д-01 от 18.03.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО ДАРИТЕЛЬ",
+      "inn": "9000000033",
+      "account": "40702810000000002002",
+      "bic": "044525974",
+      "bankName": "ПАО ВТБ",
+      "corAccount": "30101810700000000974"
+    }
+  },
+  "description": "TC-GRATUITOUS_RECEIPT_INCOMING_4_20_2-P-002: Дарение от контрагента",
+  "ruleName": "GRATUITOUS_RECEIPT_INCOMING_4_20_2",
+  "expected": {
+    "ruleName": "GRATUITOUS_RECEIPT_INCOMING_4_20_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

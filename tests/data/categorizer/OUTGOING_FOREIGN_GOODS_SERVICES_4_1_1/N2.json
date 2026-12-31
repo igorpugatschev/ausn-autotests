@@ -1,0 +1,22 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "FOREIGN-GOODS-N2-002",
+    "traceId": "trace-foreign-goods-n2-002",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "drawDate": "2026-01-23",
+    "accountNumber": "40802810000870003498",
+    "docNo": "59007",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "EUR",
+    "operationType": "17",
+    "paymentPurpose": "Invoice №123, fine for breach of contract",
+    "categorySource": "ACCOUNTING",
+    "recipientSwift": "DEUTDEDB"
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

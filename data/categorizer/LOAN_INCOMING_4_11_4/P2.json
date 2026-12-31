@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN-IN-P2-001",
+    "traceId": "trace-loan-in-p2-001",
+    "inn": "900000000031",
+    "amount": 50000.00,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "docNo": "51002",
+    "chargeDate": "2026-01-24",
+    "drawDate": "2026-01-24",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Заём по договору беспроцентный №456",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО КРЕДИТОР",
+      "inn": "9000000056",
+      "account": "40702810000000005678",
+      "bic": "044525787"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВ",
+      "inn": "900000000031",
+      "account": "40802810000870003498"
+    }
+  },
+  "expected": {
+    "ruleName": "LOAN_INCOMING_4_11_4",
+    "markupItems": [{"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 50000.00}]
+  }
+}

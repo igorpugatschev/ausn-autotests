@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "STATE-SUP-P2-002",
+    "traceId": "trace-state-sup-p2-002",
+    "inn": "900000000031",
+    "amount": 1000000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "SS002",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "перечисление гранта по договору №Г-01 от 01.03.2026",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "МИНИСТЕРСТВО ЭКОНОМИКИ",
+      "inn": "9000000047",
+      "account": "47422810000000000001",
+      "bic": "044525001",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО",
+      "corAccount": null
+    }
+  },
+  "description": "TC-STATE_SUPPORT_INCOMING_4_21_5-P-002: Грант на счёте 47422",
+  "ruleName": "STATE_SUPPORT_INCOMING_4_21_5",
+  "expected": {
+    "ruleName": "STATE_SUPPORT_INCOMING_4_21_5",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 1000000.0
+      }
+    ]
+  }
+}

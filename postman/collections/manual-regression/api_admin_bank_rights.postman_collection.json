@@ -1,0 +1,849 @@
+{
+  "info": {
+    "_postman_id": "manual-test_admin_bank_rights",
+    "name": "AUSN Manual Regression - ADMIN BANK RIGHTS",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestBankRightsGet",
+      "item": [
+        {
+          "name": "Bank rights success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsGet.test_bank_rights_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsGet.test_bank_rights_success\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"model.inn == INN_WITH_FAILED_PROCESS\",\n    \"len(model.processes) > 0\",\n    \"model.isRestartPossible is not None\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Bank rights pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights?page=0&pageSize=5",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsGet.test_bank_rights_pagination`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsGet.test_bank_rights_pagination\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"'currentPage' in data or 'page' in data\",\n    \"'pageSize' in data\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": {\n      \"page\": 0,\n      \"pageSize\": 5\n    },\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Bank rights date filter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights?startDate=2026-01-01&endDate=2026-06-09",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsGet.test_bank_rights_date_filter`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsGet.test_bank_rights_date_filter\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": {\n      \"startDate\": \"2026-01-01\",\n      \"endDate\": \"2026-06-09\"\n    },\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Bank rights status filter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights?status=ERROR",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsGet.test_bank_rights_status_filter`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsGet.test_bank_rights_status_filter\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"process['status'] == 'ERROR'\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": {\n      \"status\": \"ERROR\"\n    },\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Bank rights process id filter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsGet.test_bank_rights_process_id_filter`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsGet.test_bank_rights_process_id_filter\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"all_response.status_code == 200\",\n    \"response.status_code == 200\",\n    \"len(data.get('processes', [])) >= 1\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"process_id\": \"<processes[0]['id']>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Bank rights restart possible",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsGet.test_bank_rights_restart_possible`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsGet.test_bank_rights_restart_possible\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"data['isRestartPossible'] is True\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Bank rights restart not possible",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/9000000027/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsGet.test_bank_rights_restart_not_possible`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsGet.test_bank_rights_restart_not_possible\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"data['isRestartPossible'] is False\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/9000000027/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestBankRightsRestartPositive",
+      "item": [
+        {
+          "name": "Restart success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsRestartPositive.test_restart_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsRestartPositive.test_restart_success\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"check_response.status_code == 200\",\n    \"response.status_code == 200\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Restart creates new process",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsRestartPositive.test_restart_creates_new_process`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsRestartPositive.test_restart_creates_new_process\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    409\n  ],\n  \"expected_assertions\": [\n    \"check_response.status_code == 200\",\n    \"response.status_code == 200\",\n    \"check_response2.status_code == 200\",\n    \"len(new_process_ids - old_process_ids) > 0\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  },\n  \"extracted_test_data\": {\n    \"old_process_ids\": \"<{p['id'] for p in processes_before}>\",\n    \"new_process_ids\": \"<{p['id'] for p in processes_after}>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Restart idempotency",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsRestartPositive.test_restart_idempotency`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsRestartPositive.test_restart_idempotency\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    409\n  ],\n  \"expected_assertions\": [\n    \"check_response.status_code == 200\",\n    \"response1.status_code == 200\",\n    \"response2.status_code in (200, 409)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Restart no body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsRestartPositive.test_restart_no_body`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsRestartPositive.test_restart_no_body\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"check_response.status_code == 200\",\n    \"response.status_code in (200, 409, 400)\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestBankRightsRestartNegative",
+      "item": [
+        {
+          "name": "Restart when not possible",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/9000000027/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsRestartNegative.test_restart_when_not_possible`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsRestartNegative.test_restart_when_not_possible\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    409\n  ],\n  \"expected_assertions\": [\n    \"check_response.status_code == 200\",\n    \"response.status_code == 409\",\n    \"'error' in error_data or 'message' in error_data\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/9000000027/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Restart unknown inn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000012499/processes/bank-rights/restart",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsRestartNegative.test_restart_unknown_inn`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsRestartNegative.test_restart_unknown_inn\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 404\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/taxpayers/900000012499/processes/bank-rights/restart\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestBankRightsAuth",
+      "item": [
+        {
+          "name": "Get bank rights no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsAuth.test_get_bank_rights_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsAuth.test_get_bank_rights_no_auth\",\n  \"fixtures_or_variables\": [\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": null\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Get bank rights invalid token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid_token_here"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsAuth.test_get_bank_rights_invalid_token`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsAuth.test_get_bank_rights_invalid_token\",\n  \"fixtures_or_variables\": [\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"Bearer invalid_token_here\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Post restart no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights/restart",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsAuth.test_post_restart_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsAuth.test_post_restart_no_auth\",\n  \"fixtures_or_variables\": [\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights/restart\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": null\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Post restart invalid token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid_token_here"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights/restart",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsAuth.test_post_restart_invalid_token`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsAuth.test_post_restart_invalid_token\",\n  \"fixtures_or_variables\": [\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"http_request\": {\n    \"method\": \"POST\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights/restart\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": {\n      \"Authorization\": \"Bearer invalid_token_here\"\n    }\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TestBankRightsErrorHandling",
+      "item": [
+        {
+          "name": "Get bank rights unknown inn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 404];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000012499/processes/bank-rights",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsErrorHandling.test_get_bank_rights_unknown_inn`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsErrorHandling.test_get_bank_rights_unknown_inn\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    404\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 200\",\n    \"len(data.get('processes', [])) == 0\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000012499/processes/bank-rights\",\n    \"params\": null,\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        },
+        {
+          "name": "Get bank rights invalid filter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{admin_auth_token}}"
+              }
+            ],
+            "url": "{{admin_url}}/api/v1/admin/taxpayers/900000000031/processes/bank-rights?status=INVALID_STATUS",
+            "description": "Источник pytest: `tests\\api\\test_admin_bank_rights.py` -> `TestBankRightsErrorHandling.test_get_bank_rights_invalid_filter`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nТестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_admin_bank_rights.py\",\n  \"source_test\": \"TestBankRightsErrorHandling.test_get_bank_rights_invalid_filter\",\n  \"fixtures_or_variables\": [\n    \"admin_auth_headers\",\n    \"admin_client\"\n  ],\n  \"expected_statuses\": [\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 400\"\n  ],\n  \"http_request\": {\n    \"method\": \"GET\",\n    \"url\": \"/api/v1/admin/taxpayers/900000000031/processes/bank-rights\",\n    \"params\": {\n      \"status\": \"INVALID_STATUS\"\n    },\n    \"body\": null,\n    \"headers\": \"<admin_auth_headers>\"\n  }\n}\n```"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

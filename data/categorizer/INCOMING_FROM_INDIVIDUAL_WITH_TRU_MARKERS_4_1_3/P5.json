@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INC-IND-P5-005",
+    "traceId": "trace-inc-ind-p5-005",
+    "inn": "900000000031",
+    "amount": 25000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "31005",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Оплата по договору подряда №456",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "МОРОЗОВ МОРОЗ МОРОЗОВИЧ",
+      "inn": "900000000115",
+      "account": "40817810000000005555",
+      "bic": "044525787",
+      "bankName": "ВТБ (ПАО)",
+      "corAccount": "30101810700000000187"
+    },
+    "recipient": {
+      "name": "ИП ТЕСТОВЫЙ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3-P-005: Входящий от физлица, маркер 'по договору подряда'",
+  "ruleName": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3",
+  "expected": {
+    "ruleName": "INCOMING_FROM_INDIVIDUAL_WITH_TRU_MARKERS_4_1_3",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 25000.0
+      }
+    ]
+  }
+}

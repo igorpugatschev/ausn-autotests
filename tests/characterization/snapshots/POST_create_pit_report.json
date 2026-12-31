@@ -1,0 +1,11 @@
+{
+  "deletable": true,
+  "canAnnul": false,
+  "name": "Отчет НДФЛ №1 от 06.04.2026",
+  "status": "CREATED",
+  "incomeSum": 0,
+  "deductionSum": 0,
+  "taxBaseSum": 0,
+  "withholdTaxAmount": 0,
+  "employees": []
+}

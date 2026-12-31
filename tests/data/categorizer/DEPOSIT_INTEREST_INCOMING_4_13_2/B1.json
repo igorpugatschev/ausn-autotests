@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "DEP-INT-IP-B1-001",
+    "traceId": "trace-dep-int-ip-b1-001",
+    "inn": "900000000031",
+    "amount": 7000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "DIP201",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "начисление процентов по депозиту",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "47426810000000000020",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП ИВАНОВ",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-DEPOSIT_INTEREST-B-001: Boundary - payer.account with 20 digits starting 47426",
+  "ruleName": "DEPOSIT_INTEREST_INCOMING_4_13_2",
+  "expected": {
+    "ruleName": "DEPOSIT_INTEREST_INCOMING_4_13_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "1",
+        "categoryCode": null,
+        "taxBaseAmount": 7000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-outgoing-gov-rent-b003",
+    "operationIdempotencyKey": "TEST-OUTGOING_GOV_RENT-B003",
+    "operationDocId": "TEST-OUTGOING_GOV_RENT-B003",
+    "inn": "900000000031",
+    "amount": 10000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Платеж государству",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Иванов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ГОСУДАРСТВО",
+      "inn": "9000000042",
+      "account": "03212643000000001845"
+    },
+    "kbk": null
+  },
+  "description": "TC-OUTGOING_GOV_RENT-B-003: Счёт 03 с платежом без слова аренда (НЕ должен совпасть)",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "taxBaseAmount": 10000.0
+      }
+    ]
+  }
+}

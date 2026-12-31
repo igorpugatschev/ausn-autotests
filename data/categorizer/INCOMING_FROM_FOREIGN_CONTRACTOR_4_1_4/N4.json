@@ -1,0 +1,31 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-004",
+    "traceId": "trace-incoming_from_foreign_contractor_4_1_4-004",
+    "inn": "900000000031",
+    "amount": 250000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "37001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "EUR",
+    "operationType": "17",
+    "paymentPurpose": null,
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "DEUTSCHE FIRMA GMBH",
+      "inn": null,
+      "account": "DE89370400440532013000",
+      "bic": "DEUTDEDBFRA",
+      "bankName": "DEUTSCHE BANK AG",
+      "corAccount": null
+    }
+  },
+  "description": "TC-INCOMING_FROM_FOREIGN_CONTRACTOR_4_1_4-N-004: paymentPurpose=null - не должно匹配",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

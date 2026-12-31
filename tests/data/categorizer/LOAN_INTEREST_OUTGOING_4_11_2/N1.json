@@ -1,0 +1,29 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "LOAN_INTEREST_OUTGOING_4_11_2-001",
+    "traceId": "trace-loan_interest_outgoing_4_11_2-001",
+    "inn": "900000000031",
+    "amount": 42500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "LI001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "уплата процентов по кредитному договору №К-2026-001 за март 2026",
+    "categorySource": "ACCOUNTING",
+    "recipient": {
+      "name": "ПАО СБЕРБАНК",
+      "inn": "9000000051",
+      "account": "47427810000000000001",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "expected": {
+    "ruleName": null,
+    "markupItems": []
+  }
+}

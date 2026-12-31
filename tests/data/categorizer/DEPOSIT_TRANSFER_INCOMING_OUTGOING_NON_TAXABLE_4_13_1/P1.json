@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-deposit-transfer-p001",
+    "operationIdempotencyKey": "TEST-DEPOSIT-TRANSFER-P001",
+    "operationDocId": "TEST-DEPOSIT-TRANSFER-P001",
+    "inn": "900000000031",
+    "amount": 50000.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "42301810800870003500",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Перевод между собственными счетами",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "42102810800870003499"
+    },
+    "recipient": {
+      "name": "Тестовая Компания",
+      "inn": "900000000031",
+      "account": "42301810800870003500"
+    },
+    "kbk": null
+  },
+  "description": "TC-DEPOSIT_TRANSFER-P-001: Deposit transfer between own accounts (non-taxable)",
+  "ruleName": "DEPOSIT_TRANSFER_INCOMING_OUTGOING_NON_TAXABLE_4_13_1",
+  "expected": {
+    "ruleName": "DEPOSIT_TRANSFER_INCOMING_OUTGOING_NON_TAXABLE_4_13_1",
+    "markupItems": [
+      {
+        "taxBaseCode": "4",
+        "categoryCode": null,
+        "taxBaseAmount": 50000.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-incoming-b001",
+    "operationIdempotencyKey": "TEST-LOAN-INCOMING-B001",
+    "operationDocId": "TEST-LOAN-INCOMING-B001",
+    "inn": "900000000031",
+    "amount": 0.01,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Заем от контрагента",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Кредитор",
+      "inn": "9000000100",
+      "account": "20202810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_INCOMING-B-001: Поступление займа через счет 20202",
+  "ruleName": "LOAN_INCOMING_4_11_4",
+  "expected": {
+    "ruleName": "LOAN_INCOMING_4_11_4",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 0.01
+      }
+    ]
+  }
+}

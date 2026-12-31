@@ -1,0 +1,20 @@
+{
+  "mainTaxpayers": {
+    "individualEntrepreneur": {
+      "inn": "900000000031",
+      "fullName": "ИП Тестовый Пользователь 08",
+      "kpp": "",
+      "ogrnip": "900000000000000",
+      "dateRegistration": "2026-01-22",
+      "taxRegime": ["USN_INCOME"]
+    },
+    "legalEntity": {
+      "inn": "9000000027",
+      "fullName": "ООО \"Отделенный страж\"",
+      "kpp": "770000007",
+      "ogrn": "9000000000000",
+      "dateRegistration": "2026-01-22",
+      "taxRegime": ["USN_INCOME"]
+    }
+  }
+}

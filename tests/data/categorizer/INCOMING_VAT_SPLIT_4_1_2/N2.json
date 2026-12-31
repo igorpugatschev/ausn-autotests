@@ -1,0 +1,32 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "VAT-SPLIT-N2-002",
+    "traceId": "trace-vat-split-n2-002",
+    "inn": "900000000031",
+    "amount": 2400.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "42007",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "17",
+    "paymentPurpose": "Возврат оплаты услуг в т.ч. ндс 2000р",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО КЛИЕНТ",
+      "inn": "9000000055",
+      "kpp": "770000014",
+      "account": "40702810000000001234",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "description": "TC-INCOMING_VAT_SPLIT_4_1_2-N-002: Negative - содержит 'возврат' (исключение)",
+  "ruleName": "INCOMING_VAT_SPLIT_4_1_2",
+  "expected": {
+    "ruleName": null,
+    "markupItems": []
+  }
+}

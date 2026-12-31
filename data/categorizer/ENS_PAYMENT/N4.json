@@ -1,0 +1,38 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "operationId": "ens-payment-001",
+    "cashFlowDirection": "INCOMING",
+    "docNo": "TEST-001",
+    "chargeDate": "2026-01-23",
+    "operationType": "01",
+    "accountNumber": "40802810000870003498",
+    "amount": 999999.99,
+    "foreignCurrencyAmount": null,
+    "kbk": "18201061201010000510",
+    "paymentPurpose": "Единый налоговый платёж",
+    "drawDate": "2026-01-23",
+    "inn": "900000000031",
+    "payer": {
+      "name": "УФК по г. Москве (МИ ФНС России по управлению долгом)",
+      "inn": "9000000107",
+      "account": "03100643000000018500",
+      "bic": "004525988",
+      "bankName": "ГУ БАНКА России ПО ЦФО",
+      "corAccount": null
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "id": "ENS_PAYMENT-004",
+    "traceId": "trace-ens_payment-N4"
+  },
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

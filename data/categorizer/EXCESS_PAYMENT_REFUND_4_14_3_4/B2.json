@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "EPR-3-4-P1-001",
+    "traceId": "trace-epr-3-4-p1-001",
+    "inn": "900000000031",
+    "amount": 10500.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "R4001",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "06",
+    "paymentPurpose": "Возврат средств по делу об административном правонарушении №А40-12345/2025 от 15.01.2026",
+    "categorySource": "ACCOUNTING",
+    "kbk": null,
+    "payer": {
+      "name": "ООО Качественный конек",
+      "inn": "9000000028",
+      "account": "03100643000000010000",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    }
+  },
+  "description": "TC-EXCESS_REFUND_4-B-002: Boundary case - should be reviewed",
+  "ruleName": "EXCESS_PAYMENT_REFUND_4_14_3_4",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

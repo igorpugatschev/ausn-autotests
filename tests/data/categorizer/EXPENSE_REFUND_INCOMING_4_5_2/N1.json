@@ -1,0 +1,33 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-exp-ref-in-n001",
+    "operationIdempotencyKey": "TEST-EXP-REF-IN-N001",
+    "operationDocId": "TEST-EXP-REF-IN-N001",
+    "inn": "900000000031",
+    "amount": 6000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100870003499",
+    "operationType": "17",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат за товар",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Покупатель",
+      "inn": "900000000096",
+      "account": "40702810100870003499"
+    },
+    "recipient": {
+      "name": "ООО Поставщик",
+      "inn": "900000000095",
+      "account": "40722810000870003499"
+    },
+    "kbk": null
+  },
+  "description": "TC-EXPENSE_REFUND_INCOMING_4_5_2-N-001: OUTGOING вместо INCOMING",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT"
+  }
+}

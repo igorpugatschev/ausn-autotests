@@ -1,0 +1,36 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "partial-v-out-b003",
+    "operationIdempotencyKey": "PARTIAL-V-OUT-B003",
+    "operationDocId": "PARTIAL-V-OUT-B003",
+    "inn": "900000000031",
+    "amount": 1000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Возврат по договору +В999.99+ (большая часть в возврате)",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Покупатель",
+      "inn": "9000000100",
+      "account": "40802810000870003498"
+    }
+  },
+  "description": "B3: Большая часть в возврате (999.99 из 1000)",
+  "ruleName": "SPECIAL_MARKUP_PARTIAL_REFUND_PLUS_V_OUTGOING",
+  "expected": {
+    "ruleName": "SPECIAL_MARKUP_PARTIAL_REFUND_PLUS_V_OUTGOING",
+    "markupItems": [
+      {"taxBaseCode": "2", "categoryCode": null, "taxBaseAmount": 999.99},
+      {"taxBaseCode": "5", "categoryCode": null, "taxBaseAmount": 0.01}
+    ]
+  }
+}

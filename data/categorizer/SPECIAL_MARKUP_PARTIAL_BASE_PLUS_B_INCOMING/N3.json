@@ -1,0 +1,34 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "partial-b-in-n003",
+    "operationIdempotencyKey": "PARTIAL-B-IN-N003",
+    "operationDocId": "PARTIAL-B-IN-N003",
+    "inn": "900000000031",
+    "amount": 120.0,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Получение заработной платы Б50.00+ и премия Б30.00+",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Работодатель",
+      "inn": "9000000100",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ИП Тестов",
+      "inn": "900000000031",
+      "account": "40802810000870003498"
+    },
+    "kbk": null
+  },
+  "description": "N3: Две кодировки Б - правило не должно применяться",
+  "ruleName": "DEFAULT_RULE",
+  "expected": {
+    "ruleName": "DEFAULT_RULE",
+    "markupItems": [{"taxBaseCode": "1", "categoryCode": null, "taxBaseAmount": 120.0}]
+  }
+}

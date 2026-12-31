@@ -1,0 +1,45 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "BROKER-P2-001",
+    "traceId": "trace-broker-p2-001",
+    "inn": "900000000031",
+    "amount": 1000000.00,
+    "cashFlowDirection": "INCOMING",
+    "accountNumber": "40802810000870003498",
+    "operationType": "17",
+    "docNo": "54002",
+    "chargeDate": "2026-01-24",
+    "drawDate": "2026-01-24",
+    "operationIdempotencyKey": "idem-broker-p2-001",
+    "operationDocId": "doc-broker-p2-001",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Перевод брокерских процентов по облигациям",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИНВЕСТИЦИОНННЫЙ БРОКЕР",
+      "inn": "9000000056",
+      "kpp": "770000015",
+      "account": "30606810500000000002",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    },
+    "recipient": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525787",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810100000000787"
+    }
+  },
+  "expected": {
+    "ruleName": "BROKER_BOND_INTEREST_INCOMING_4_23_6",
+    "markupItems": [
+      {
+        "taxBaseCode": "1"
+      }
+    ]
+  }
+}

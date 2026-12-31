@@ -1,0 +1,37 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-hlynov-cash-withdrawal-n002",
+    "traceId": "trace-hlynov-cash-withdrawal-n002",
+    "operationIdempotencyKey": "TEST-HLYNOV-CASH-WITHDRAWAL-N002",
+    "operationDocId": "TEST-HLYNOV-CASH-WITHDRAWAL-DOC-N002",
+    "docNo": "HLYNOV-CASH-N002",
+    "inn": "900000000031",
+    "amount": 830.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810100000020002",
+    "operationType": "17",
+    "chargeDate": "2026-01-25",
+    "drawDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Комиссия за снятие наличных",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Налогоплательщик",
+      "inn": "900000000031",
+      "account": "40702810100000020002"
+    },
+    "recipient": {
+      "name": "АО КБ Хлынов",
+      "inn": "9000000007",
+      "account": "30232810400000122089"
+    },
+    "kbk": null
+  },
+  "description": "N2: счет получателя 30232, но назначение платежа без точной фразы",
+  "ruleName": "FALLBACK_TO_DEFAULT",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}

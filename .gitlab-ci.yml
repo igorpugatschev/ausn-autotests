@@ -1,0 +1,21 @@
+stages:
+  - validate
+  - test
+
+default:
+  image: python:3.12
+  before_script:
+    - python -m pip install --disable-pip-version-check -r requirements.txt
+
+quality:
+  stage: validate
+  script:
+    - python -m ruff check src tests scripts
+    - python -m ruff format src tests scripts --check
+    - python -m mypy src tests
+    - python scripts/tools/audit_gate.py --full
+
+unit-static-coverage:
+  stage: test
+  script:
+    - python -m pytest tests/unit tests/static -q --basetemp=.reports/pytest-tmp-$CI_JOB_ID --cov=src --cov-fail-under=70

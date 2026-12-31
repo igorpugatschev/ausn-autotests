@@ -1,0 +1,62 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "loan-interest-001",
+    "traceId": "trace-loan-interest-001",
+    "inn": "9000000051",
+    "amount": "15000.00",
+    "docNo": "789",
+    "drawDate": "2026-01-25",
+    "currencyCode": "RUB",
+    "exchangeRate": null,
+    "foreignCurrencyAmount": null,
+    "payer": {
+      "name": "ООО Ромашка",
+      "inn": "9000000051",
+      "corAccount": "30101810400000000225",
+      "account": "40702810100000054321",
+      "bic": "044525974",
+      "kpp": "770000013",
+      "bankName": "АО Тинькофф Банк"
+    },
+    "recipient": {
+      "name": "ПАО Сбербанк",
+      "inn": "9000000050",
+      "corAccount": "30101810400000000225",
+      "account": "47427810900000000001",
+      "bic": "044525225",
+      "kpp": null,
+      "bankName": "ПАО Сбербанк"
+    },
+    "chargeDate": "2026-01-25",
+    "uin": null,
+    "paymentPurpose": "Погашение процентов по кредитному договору №123 от 01.01.2025",
+    "creatorStatus": null,
+    "kbk": null,
+    "oktmo": null,
+    "taxEvidence": null,
+    "taxPeriod": null,
+    "taxDocNumber": null,
+    "taxDocDate": null,
+    "accountNumber": "40702810100000054321",
+    "operationType": "S",
+    "cashFlowDirection": "OUTGOING",
+    "categorySource": null,
+    "markupItems": null,
+    "operationIdempotencyKey": "loan-interest-001",
+    "operationDocId": "doc-loan-interest-001"
+  },
+  "description": "Reference test from ausn-categorizer/src/test",
+  "ruleName": "LOAN_INTEREST_OUTGOING_4_11_2",
+  "expected": {
+    "ruleName": "LOAN_INTEREST_OUTGOING_4_11_2",
+    "markupItems": [
+      {
+        "taxBaseCode": "3",
+        "categoryCode": null,
+        "taxBaseAmount": 15000.0,
+        "foreignCurrencyAmount": null
+      }
+    ]
+  }
+}

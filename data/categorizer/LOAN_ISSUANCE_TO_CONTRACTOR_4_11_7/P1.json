@@ -1,0 +1,40 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "test-loan-p007",
+    "operationIdempotencyKey": "TEST-LOAN-ISSUANCE-TO-CONTRACTOR-P001",
+    "operationDocId": "TEST-LOAN-ISSUANCE-TO-CONTRACTOR-P001",
+    "inn": "900000000031",
+    "amount": 150000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40702810000870003499",
+    "operationType": "17",
+    "chargeDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "paymentPurpose": "Выдача займа контрагенту",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ООО Тест",
+      "inn": "900000000031",
+      "account": "40702810000870003499"
+    },
+    "recipient": {
+      "name": "ООО Контрагент",
+      "inn": "9000000100",
+      "account": "40702810000990000999"
+    },
+    "kbk": null
+  },
+  "description": "TC-LOAN_ISSUANCE_TO_CONTRACTOR-P-001: Выдача займа контрагенту",
+  "ruleName": "LOAN_ISSUANCE_TO_CONTRACTOR_4_11_7",
+  "expected": {
+    "ruleName": "LOAN_ISSUANCE_TO_CONTRACTOR_4_11_7",
+    "markupItems": [
+      {
+        "taxBaseCode": "5",
+        "categoryCode": null,
+        "taxBaseAmount": 150000.0
+      }
+    ]
+  }
+}

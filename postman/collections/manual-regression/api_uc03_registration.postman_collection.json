@@ -1,0 +1,885 @@
+{
+  "info": {
+    "_postman_id": "manual-test_uc03_registration",
+    "name": "AUSN Manual Regression - UC03 REGISTRATION",
+    "description": "Полная ручная Postman-коллекция по pytest test-cases: все сценарии, тестовые данные и автопроверки ожидаемых результатов.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });",
+          "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+          "const rawUrl = pm.request.url.toString();",
+          "const adminUrl = pm.environment.get('admin_url') || '';",
+          "const requestName = (pm.info.requestName || '').toLowerCase();",
+          "const skipAnyAuth = requestName.includes('no auth');",
+          "const skipAdminAuth = skipAnyAuth || requestName.includes('invalid token');",
+          "function applyAdminToken(token) { pm.request.headers.upsert({ key: 'Authorization', value: token }); }",
+          "if (adminUrl && rawUrl.startsWith(adminUrl) && !skipAdminAuth) {",
+          "  const cachedToken = pm.environment.get('admin_auth_token');",
+          "  const expiresAt = Number(pm.environment.get('admin_auth_expires_at') || 0);",
+          "  if (cachedToken && Date.now() < expiresAt) { applyAdminToken(cachedToken); }",
+          "  else {",
+          "    const authUrl = pm.environment.get('admin_auth_url');",
+          "    const authProvider = pm.environment.get('admin_auth_provider');",
+          "    const useAdminLogin = authProvider || (authUrl && authUrl.endsWith('/auth/login'));",
+          "    const authRequest = useAdminLogin ? {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/json' },",
+          "      body: { mode: 'raw', raw: JSON.stringify(Object.assign({",
+          "        login: pm.environment.get('admin_auth_username'),",
+          "        password: pm.environment.get('admin_auth_password')",
+          "      }, authProvider ? { provider: authProvider } : {})) }",
+          "    } : {",
+          "      url: authUrl,",
+          "      method: 'POST',",
+          "      header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "      body: { mode: 'urlencoded', urlencoded: [",
+          "        { key: 'grant_type', value: 'password' },",
+          "        { key: 'client_id', value: pm.environment.get('admin_auth_client_id') },",
+          "        { key: 'client_secret', value: pm.environment.get('admin_auth_client_secret') },",
+          "        { key: 'username', value: pm.environment.get('admin_auth_username') },",
+          "        { key: 'password', value: pm.environment.get('admin_auth_password') }",
+          "      ] }",
+          "    };",
+          "    pm.sendRequest(authRequest, function (err, res) {",
+          "      if (err || !res || res.code !== 200) { throw new Error('Admin auth failed: ' + (err || (res && res.text()))); }",
+          "      const body = res.json();",
+          "      const rawToken = body.accessToken || body.access_token;",
+          "      if (!rawToken) { throw new Error('Admin auth response does not contain accessToken'); }",
+          "      const token = rawToken.startsWith('Bearer ') ? rawToken : 'Bearer ' + rawToken;",
+          "      pm.environment.set('admin_auth_token', token);",
+          "      pm.environment.set('admin_auth_expires_at', String(Date.now() + 240000));",
+          "      applyAdminToken(token);",
+          "    });",
+          "  }",
+          "} else if (!skipAnyAuth) {",
+          "  if (!pm.request.headers.has('Authorization') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'Authorization', value: pm.environment.get('auth_token') });",
+          "  if (!pm.request.headers.has('X-Client-Data') && pm.environment.get('auth_token')) pm.request.headers.upsert({ key: 'X-Client-Data', value: pm.environment.get('auth_token') });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "TestUC03Registration",
+      "item": [
+        {
+          "name": "Registration ip success",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_ip_success`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_ip_success\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\",\n    \"inn_unregistered_ip\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 409)\",\n    \"'message' in j\",\n    \"'ERROR' not in str(j)\",\n    \"re.match('^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', j, re.IGNORECASE)\",\n    \"any((k in j for k in ('id', 'applicationId', 'status', 'uuid')))\",\n    \"re.match('^[0-9a-f]{8}-', body_resp, re.IGNORECASE)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_unregistered_ip}}\",\n      \"taxObject\": \"INCOME\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_unregistered_ip}}\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration income expenses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_income_expenses`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_income_expenses\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\",\n    \"inn_unregistered_ip\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 409)\",\n    \"'message' in j\",\n    \"'ERROR' not in str(j)\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_unregistered_ip}}\",\n      \"taxObject\": \"INCOME_EXPENSES\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_unregistered_ip}}\",\n  \"taxObject\": \"INCOME_EXPENSES\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration already processing",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_already_processing`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_already_processing\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\",\n    \"inn_registered_ip\"\n  ],\n  \"expected_statuses\": [\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 409)\",\n    \"'message' in j\",\n    \"'ERROR' not in str(j)\",\n    \"'обработ' in msg or 'уже' in msg\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_registered_ip}}\",\n      \"taxObject\": \"INCOME\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_registered_ip}}\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration expected date 2027 uses registration expected date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_expected_date_2027_uses_registration_expected_date`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_expected_date_2027_uses_registration_expected_date\",\n  \"fixtures_or_variables\": [\n    \"inn_unregistered_ip\"\n  ],\n  \"expected_statuses\": [\n    200,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 409)\"\n  ]\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_unregistered_ip}}\",\n  \"taxObject\": \"INCOME\",\n  \"registrationRequestDate\": \"2026-06-15T14:38:40+05:00\",\n  \"expectedRegisterDate\": 3,\n  \"registrationExpectedDate\": \"2027-01-01\",\n  \"permission\": \"TAXES\",\n  \"contactPersonPhone\": \"74505464151\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration missing tax object",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_missing_tax_object`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_missing_tax_object\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\",\n    \"inn_unregistered_ip\"\n  ],\n  \"expected_statuses\": [\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 400\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_unregistered_ip}}\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_unregistered_ip}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration invalid inn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_invalid_inn`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_invalid_inn\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 400\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"000\",\n      \"taxObject\": \"INCOME\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"000\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration empty body no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_empty_body_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_empty_body_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration no auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_no_auth`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_no_auth\",\n  \"fixtures_or_variables\": [\n    \"http_client\",\n    \"inn_unregistered_ip\"\n  ],\n  \"expected_statuses\": [\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code == 401\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_unregistered_ip}}\",\n      \"taxObject\": \"INCOME\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_unregistered_ip}}\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration invalid tax object value",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_invalid_tax_object_value`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_invalid_tax_object_value\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\",\n    \"inn_unregistered_ip\"\n  ],\n  \"expected_statuses\": [\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 409)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_unregistered_ip}}\",\n      \"taxObject\": \"INVALID_TYPE\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_unregistered_ip}}\",\n  \"taxObject\": \"INVALID_TYPE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration response structure",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_response_structure`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_response_structure\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\",\n    \"inn_unregistered_ip\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"uuid_pattern.match(j)\",\n    \"any((k in j for k in ('id', 'applicationId', 'uuid', 'uuid_conditional')))\",\n    \"uuid_pattern.match(body_text)\",\n    \"isinstance(j[key], str)\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_unregistered_ip}}\",\n      \"taxObject\": \"INCOME\"\n    },\n    \"uuid_pattern\": \"<re.compile('^[0-9a-f]{8}-', re.IGNORECASE)>\"\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_unregistered_ip}}\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration response time",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_response_time`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_response_time\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\",\n    \"inn_unregistered_ip\"\n  ],\n  \"expected_statuses\": [\n    200\n  ],\n  \"expected_assertions\": [\n    \"response_time_ms < 1000\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_unregistered_ip}}\",\n      \"taxObject\": \"INCOME\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_unregistered_ip}}\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration content type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_content_type`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_content_type\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\",\n    \"inn_unregistered_ip\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"'application/json' in content_type\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_unregistered_ip}}\",\n      \"taxObject\": \"INCOME\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_unregistered_ip}}\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration 10 digit inn ul",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_registered_ul}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "Bearer <auth_token_ul>"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_10_digit_inn_ul`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_10_digit_inn_ul\",\n  \"fixtures_or_variables\": [\n    \"auth_token_ul\",\n    \"http_client\",\n    \"inn_ul\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 409)\",\n    \"len(inn_ul) == 10\",\n    \"'message' in j\",\n    \"'ERROR' not in str(j)\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_registered_ul}}\",\n      \"X-Client-Data\": \"Bearer <auth_token_ul>\",\n      \"Accept\": \"application/json\",\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"{{inn_ul}}\",\n      \"taxObject\": \"INCOME\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"{{inn_ul}}\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration 12 digit inn ip",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [200, 400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              },
+              {
+                "key": "X-Client-Data",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_12_digit_inn_ip`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_12_digit_inn_ip\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    200,\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (200, 400, 409)\",\n    \"len(inn_12) == 12\",\n    \"'ERROR' not in str(response.json())\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"inn_12\": \"900000000008\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"X-Client-Data\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"900000000008\",\n      \"taxObject\": \"INCOME\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"900000000008\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration empty inn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 409];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_empty_inn`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_empty_inn\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    409\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 409)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {\n      \"inn\": \"\",\n      \"taxObject\": \"INCOME\"\n    }\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inn\": \"\",\n  \"taxObject\": \"INCOME\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registration missing both fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Автопроверки ожидаемых результатов, сгенерированные из pytest.",
+                  "const expectedStatuses = [400, 401];",
+                  "pm.test('HTTP статус входит в ожидаемый набор', function () { pm.expect(expectedStatuses).to.include(pm.response.code); });",
+                  "pm.test('Время ответа меньше 5000 мс', function () { pm.expect(pm.response.responseTime).to.be.below(5000); });",
+                  "const ct = pm.response.headers.get('Content-Type') || '';",
+                  "if (ct.includes('application/json') && pm.response.text()) pm.test('Ответ является валидным JSON', function () { pm.response.json(); });",
+                  "if (pm.response.code >= 400 && ct.includes('application/json') && pm.response.text()) { const body = pm.response.json(); pm.test('Ошибка содержит диагностическое сообщение', function () { pm.expect(JSON.stringify(body)).to.match(/message|error|errors|detail|title/i); }); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{auth_token_unregistered}}"
+              }
+            ],
+            "url": "{{base_url}}/api/v1/application/registration",
+            "description": "Источник pytest: `tests\\api\\test_uc03_registration.py` -> `TestUC03Registration.test_registration_missing_both_fields`.\n\nКоллекция включает тестовые данные, ожидаемые результаты и автопроверки во вкладке Tests.\n\nДополнительные тестовые данные и ожидания:\n```json\n{\n  \"source_file\": \"tests\\\\api\\\\test_uc03_registration.py\",\n  \"source_test\": \"TestUC03Registration.test_registration_missing_both_fields\",\n  \"fixtures_or_variables\": [\n    \"auth_token_unregistered_ip\",\n    \"http_client\"\n  ],\n  \"expected_statuses\": [\n    400,\n    401\n  ],\n  \"expected_assertions\": [\n    \"response.status_code in (400, 401)\",\n    \"any((k in j for k in ('message', 'error', 'errors', 'detail')))\"\n  ],\n  \"extracted_test_data\": {\n    \"url\": \"/api/v1/application/registration\",\n    \"headers\": {\n      \"Authorization\": \"{{auth_token_unregistered}}\",\n      \"Accept\": \"application/json\"\n    },\n    \"body\": {}\n  }\n}\n```",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

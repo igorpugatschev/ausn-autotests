@@ -1,0 +1,39 @@
+{
+  "type": "OPERATION",
+  "body": {
+    "id": "NOT_TAX_BASE_TAX_PAYMENT_4_8_2_4-004",
+    "traceId": "trace-not_tax_base_tax_payment_4_8_2_4-004",
+    "inn": "900000000031",
+    "amount": 85000.0,
+    "cashFlowDirection": "OUTGOING",
+    "accountNumber": "40802810000870003498",
+    "docNo": "TAX001",
+    "drawDate": "2026-01-23",
+    "currencyCode": "RUB",
+    "operationType": "01",
+    "paymentPurpose": "Уплата НДС за 4 квартал 2025 года. КБК 18210301000011000110",
+    "kbk": "18210301000011000110",
+    "creatorStatus": "01",
+    "categorySource": "ACCOUNTING",
+    "payer": {
+      "name": "ИП Тестовый Пользователь 05",
+      "inn": "900000000031",
+      "account": "40802810000870003498",
+      "bic": "044525225",
+      "bankName": "ПАО СБЕРБАНК",
+      "corAccount": "30101810400000000225"
+    },
+    "recipient": {
+      "name": "ИФНС России",
+      "inn": "9000000052",
+      "account": "03100643000000010000",
+      "bic": "004525988",
+      "bankName": "ГУ БАНКА РОССИИ ПО ЦФО"
+    }
+  },
+  "description": "Negative: creatorStatus='01' not in valid set",
+  "expected": {
+    "ruleName": "FALLBACK_TO_DEFAULT",
+    "markupItems": []
+  }
+}
